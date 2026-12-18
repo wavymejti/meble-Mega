@@ -5,7 +5,7 @@
 
 export const SITE = {
   // Adres strony. Po zakupie domeny zmień na np. "https://www.twojadomena.pl"
-  url: 'https://meble-mega.pages.dev',
+  url: 'https://meble-mega.pl',
 
   name: 'Meble Mega',
   tagline: 'Meble z prawdziwego drewna, robione ręcznie i z sercem',
