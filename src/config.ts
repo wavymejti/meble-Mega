@@ -38,7 +38,7 @@ export const SITE = {
   instagram: '',
 
   // Formularz wyceny: darmowy klucz z https://web3forms.com (wpisz e-mail, klucz przyjdzie mailem)
-  web3formsKey: 'UZUPEŁNIJ-KLUCZ-WEB3FORMS',
+  web3formsKey: '80f36f99-d4bc-4b3d-b639-a7b98a5543ad',
 };
 
 export const isPlaceholder = (v: string) =>
