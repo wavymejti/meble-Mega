@@ -16,10 +16,13 @@ const itemList = {
 };
 ---
 <Base title="Meble z litego drewna na zamówienie" description="Stoły, biurka, regały, witryny, szafki RTV, półki i parapety z litego drewna, robione ręcznie na wymiar. Zobacz realizacje i zamów bezpłatną wycenę." jsonLd={[itemList]}>
-  <section class="wrap section">
+  <section class="wrap section page-head">
     <nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a> / <span>Meble</span></nav>
-    <h1>Meble z litego drewna na zamówienie</h1>
-    <p class="lead">Poniżej przykłady naszych realizacji. Każdy mebel wykonamy w wymiarze i wykończeniu dopasowanym do Twojego wnętrza.</p>
+    <h1>Meble z litego dębu na zamówienie</h1>
+    <p class="lead">To nasze realizacje. Każdy z tych mebli wykonamy w wymiarze i wykończeniu dopasowanym do Twojego wnętrza.</p>
+    <ul class="cats" aria-label="Kategorie mebli">
+      {productsByCategory.map((c) => <li><a href={`#${c.slug}`}>{c.name}</a></li>)}
+    </ul>
     {productsByCategory.map((cat, ci) => (
       <section class="cat" id={cat.slug} aria-labelledby={`h-${cat.slug}`}>
         <h2 id={`h-${cat.slug}`}>{cat.name}</h2>

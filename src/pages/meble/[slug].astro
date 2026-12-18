@@ -67,22 +67,31 @@ const others = [
         ))}
       </div>
       <div class="product-info">
-        <p class="eyebrow">{product.category}</p>
+        <p class="product-cat"><a href={`/meble/#${categorySlug(product.category)}`}>{product.category}</a></p>
         <h1>{product.name}</h1>
         {product.description.map((d) => <p>{d}</p>)}
         <ul class="ticks">{product.features.map((f) => <li>{f}</li>)}</ul>
         <table class="specs">
+          <caption>Karta mebla</caption>
           <tbody>{product.specs.map((s) => <tr><th scope="row">{s.label}</th><td>{s.value}</td></tr>)}</tbody>
         </table>
         <p class="price">{product.priceFrom ? `Cena od ${product.priceFrom.toLocaleString('pl-PL')} zł` : 'Cena ustalana indywidualnie – wycena bezpłatna'}</p>
-        <a class="btn" href="#wycena">Zapytaj o ten mebel</a>
+        <div class="product-actions">
+          <a class="btn" href="#wycena">Zapytaj o ten mebel</a>
+          <a class="btn btn-line" href={`tel:${SITE.phone.replace(/\s/g, '')}`}>Zadzwoń: {SITE.phone}</a>
+        </div>
+        <ul class="assure">
+          <li>Wymiar, wykończenie i nogi dopasujemy do Twojego wnętrza</li>
+          <li>Cenę i termin znasz przed rozpoczęciem pracy</li>
+          <li>{SITE.shipping} lub odbiór w Poznaniu i Jarocinie</li>
+        </ul>
       </div>
     </div>
   </article>
 
   <section class="band">
     <div class="wrap narrow">
-      <h2>Zapytaj o wycenę – {product.name}</h2>
+      <h2>Zapytaj o wycenę: {product.name.charAt(0).toLowerCase() + product.name.slice(1)}</h2>
       <QuoteForm preselect={product.slug} />
     </div>
   </section>

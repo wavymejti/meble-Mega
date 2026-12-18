@@ -2,64 +2,133 @@
 import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import ProductCard from '../components/ProductCard.astro';
+import Planks from '../components/Planks.astro';
 import { SITE } from '../config';
-import { products } from '../data/products';
+import { products, productsByCategory } from '../data/products';
 import hero from '../assets/meble/stol-debowy-jadalnia.jpg';
-import detal from '../assets/meble/stolik-kawowy-blat-sloje.jpg';
+import natura from '../assets/meble/parapet-drewniany-debowy-front.jpg';
+
+// Na stronie głównej pokazujemy wybór; pełna lista jest w katalogu
+const featuredSlugs = [
+  'stol-debowy-do-jadalni',
+  'biurko-elektryczne-z-drewnianym-blatem',
+  'regal-na-ksiazki-drewniany',
+  'stolik-kawowy-debowy-z-polka',
+  'witryna-drewniana-przeszklona',
+  'parapet-drewniany',
+];
+const featured = featuredSlugs.map((s) => products.find((p) => p.slug === s)!).filter(Boolean);
+const tel = SITE.phone.replace(/\s/g, '');
+
+const faq = [
+  {
+    q: 'Ile kosztuje mebel z litego dębu?',
+    a: `Ceny zaczynają się od ${SITE.priceFrom} zł. Ostateczna cena zależy głównie od wymiaru, grubości drewna, rodzaju nóg i wykończenia. Wycenę przygotowujemy bezpłatnie, zanim cokolwiek zamówisz.`,
+  },
+  {
+    q: 'Jak długo czeka się na mebel?',
+    a: 'To zależy od mebla. Półka czy parapet powstają szybciej niż duży stół albo witryna. Dokładny termin podajemy w wycenie, przed rozpoczęciem pracy.',
+  },
+  {
+    q: 'Jak wygląda dostawa?',
+    a: 'Wysyłamy na terenie całej Polski. Możesz też odebrać mebel osobiście w Poznaniu lub w Jarocinie.',
+  },
+  {
+    q: 'Czy zrobicie mebel według mojego pomysłu?',
+    a: 'Tak. Każdy mebel robimy na zamówienie, więc wymiar, kształt i wykończenie dopasujemy do Twojego wnętrza. Wystarczy szkic, zdjęcie z internetu albo zwykły opis.',
+  },
+  {
+    q: 'Jak dbać o mebel z litego drewna?',
+    a: 'Wystarczy przecierać go lekko wilgotną ściereczką i nie zostawiać na nim długo rozlanej wody. Lite drewno ma tę zaletę, że po latach można je przeszlifować i odnowić – płyty z okleiną już nie.',
+  },
+];
 ---
 <Base title={SITE.name}>
-  <section class="hero">
-    <Picture src={hero} alt="Ręcznie robiony stół z litego dębu w jadalni" formats={['avif', 'webp']} widths={[700, 1200, 1800]} sizes="100vw" loading="eager" fetchpriority="high" class="hero-img" />
-    <div class="hero-overlay">
-      <div class="wrap">
-        <h1>Meble z litego drewna,<br />robione ręcznie na wymiar</h1>
-        <p>Stoły, biurka, regały, szafki i półki z litego drewna. Każdy mebel powstaje w naszej stolarni od pierwszej deski do ostatniej warstwy oleju.</p>
-        <div class="hero-cta">
-          <a class="btn" href="/kontakt/#wycena">Zamów bezpłatną wycenę</a>
-          <a class="btn btn-ghost" href="/meble/">Zobacz meble</a>
-        </div>
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="hero-panel on-forest">
+      <h1 id="hero-h">Meble z litego dębu, robione ręcznie na wymiar</h1>
+      <p>Stoły, biurka, regały, półki i parapety z prawdziwego drewna. Robimy je w Wielkopolsce i wysyłamy do całej Polski.</p>
+      <div class="hero-cta">
+        <a class="btn" href="/kontakt/#wycena">Zamów bezpłatną wycenę</a>
+        <a class="btn btn-line" href="/meble/">Zobacz realizacje</a>
       </div>
+      <dl class="facts">
+        <div><dt>Lity dąb</dt><dd>bez płyty i okleiny</dd></div>
+        <div><dt>Od {SITE.priceFrom} zł</dt><dd>wycena bezpłatna</dd></div>
+        <div><dt>Cała Polska</dt><dd>wysyłka albo odbiór osobisty</dd></div>
+      </dl>
     </div>
+    <Picture src={hero} alt="Ręcznie robiony stół z litego dębu w jadalni z kominkiem" formats={['avif', 'webp']} widths={[700, 1100, 1600]} sizes="(max-width: 960px) 100vw, 58vw" loading="eager" fetchpriority="high" class="hero-img" />
   </section>
+
+  <section class="wrap section" aria-labelledby="meble-h">
+    <div class="sec-head">
+      <h2 id="meble-h">Nasze realizacje</h2>
+      <p>Każdy z tych mebli zrobimy w Twoim wymiarze, z wybranym kolorem oleju i rodzajem nóg.</p>
+    </div>
+    <ul class="cats" aria-label="Kategorie mebli">
+      {productsByCategory.map((c) => <li><a href={`/meble/#${c.slug}`}>{c.name}</a></li>)}
+    </ul>
+    <div class="grid" style="margin-top: 36px">
+      {featured.map((p) => <ProductCard product={p} />)}
+    </div>
+    <p style="margin-top: 40px"><a class="btn btn-line" href="/meble/">Wszystkie meble ({products.length})</a></p>
+  </section>
+
+  <Planks />
 
   <section class="wrap section">
-    <h2>Nasze meble</h2>
-    <p class="lead">Każdy projekt dopasowujemy do wnętrza: wymiar, kolor oleju, rodzaj nóg i układ półek. Ceny od {SITE.priceFrom} zł, wysyłka na terenie całej Polski albo odbiór w Poznaniu lub Jarocinie.</p>
-    <div class="grid">
-      {products.map((p, i) => <ProductCard product={p} eager={i === 0} />)}
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="wrap split">
-      <Picture src={detal} alt="Słoje i sęki litego drewna dębowego z bliska" formats={['avif', 'webp']} widths={[500, 900]} sizes="(max-width: 800px) 100vw, 50vw" class="rounded" />
+    <div class="split">
+      <Picture src={natura} alt="Dębowy parapet z roślinami i kotem na tle okna" formats={['avif', 'webp']} widths={[600, 1000]} sizes="(max-width: 760px) 100vw, 50vw" class="rounded" />
       <div>
-        <h2>Dlaczego lite drewno?</h2>
+        <h2>Dlaczego lity dąb?</h2>
         <ul class="ticks">
-          <li><strong>Na pokolenia.</strong> Lity dąb nie rozwarstwia się jak płyta z okleiną. Porysowany blat można zeszlifować i odnowić.</li>
+          <li><strong>Na pokolenia.</strong> Lity dąb nie rozwarstwia się jak płyta z okleiną. Porysowany blat można przeszlifować i odnowić.</li>
           <li><strong>Jedyny w swoim rodzaju.</strong> Słoje, sęki i naturalne krawędzie sprawiają, że nie ma dwóch takich samych mebli.</li>
-          <li><strong>Na wymiar.</strong> Nie musisz szukać mebla, który „prawie pasuje”. Robimy go pod Twoje wnętrze.</li>
+          <li><strong>Na wymiar.</strong> Nie szukasz mebla, który „prawie pasuje”. Robimy go pod Twoje wnętrze.</li>
           <li><strong>Bezpośrednio od stolarza.</strong> Rozmawiasz z osobą, która wykona mebel, bez pośredników.</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <section class="wrap section">
-    <h2>Jak wygląda zamówienie?</h2>
-    <ol class="steps">
-      <li><strong>Zapytanie</strong><span>Opisz, czego potrzebujesz, przez formularz lub telefon.</span></li>
-      <li><strong>Wycena i projekt</strong><span>Ustalamy wymiary, drewno i wykończenie. Wycena jest bezpłatna.</span></li>
-      <li><strong>Wykonanie</strong><span>Mebel powstaje ręcznie w naszej stolarni, zwykle w 3–6 tygodni.</span></li>
-      <li><strong>Dostawa</strong><span>Dowozimy i w razie potrzeby montujemy na miejscu.</span></li>
-    </ol>
+  <section class="band" id="jak-zamawiamy" aria-labelledby="zam-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="zam-h">Jak zamawiamy</h2>
+        <p>Cenę i termin znasz, zanim zaczniemy pracę. Wycena do niczego nie zobowiązuje.</p>
+      </div>
+      <ol class="steps">
+        <li><strong>Rozmowa</strong><span>Zadzwoń lub napisz: jaki mebel, jaki wymiar, gdzie ma stać. Zdjęcie wnętrza bardzo pomaga.</span></li>
+        <li><strong>Bezpłatna wycena</strong><span>Ustalamy szczegóły – drewno, wykończenie, nogi – i podajemy cenę oraz termin.</span></li>
+        <li><strong>Wykonanie</strong><span>Mebel powstaje ręcznie w naszym warsztacie, z litego dębu.</span></li>
+        <li><strong>Wysyłka lub odbiór</strong><span>Wysyłamy w całej Polsce albo umawiamy odbiór w Poznaniu lub Jarocinie.</span></li>
+      </ol>
+    </div>
   </section>
 
-  <section class="cta-band">
-    <div class="wrap">
-      <h2>Masz pomysł na mebel?</h2>
-      <p>Napisz, jaki wymiar i styl Cię interesuje. Przygotujemy bezpłatną wycenę.</p>
-      <a class="btn" href="/kontakt/#wycena">Zapytaj o wycenę</a>
+  <section class="wrap section narrow" aria-labelledby="faq-h">
+    <h2 id="faq-h">Najczęstsze pytania</h2>
+    <div class="faq">
+      {faq.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="cta-band on-forest">
+    <div class="wrap cta-inner">
+      <div>
+        <h2>Masz pomysł na mebel?</h2>
+        <p>Opowiedz nam o nim. Dzwoń codziennie od 8:00 do 22:00 albo zostaw zapytanie, a przygotujemy bezpłatną wycenę.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn" href={`tel:${tel}`}>Zadzwoń: {SITE.phone}</a>
+        <a class="btn btn-line" href="/kontakt/#wycena">Zapytaj o wycenę</a>
+      </div>
     </div>
   </section>
 </Base>
