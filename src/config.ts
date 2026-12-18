@@ -10,7 +10,7 @@ export const SITE = {
   name: 'Meble Mega', // UZUPEŁNIJ: pełna nazwa firmy
   tagline: 'Meble z litego drewna robione ręcznie na zamówienie',
   description:
-    'Ręcznie robione meble z litego drewna dębowego: stoły, stoliki kawowe i szafki RTV na wymiar. Rzemieślnicza stolarnia, darmowa wycena.',
+    'Ręcznie robione meble z litego drewna na wymiar: stoły, biurka, regały, witryny, szafki RTV, półki i parapety. Rzemieślnicza stolarnia, darmowa wycena.',
 
   // UZUPEŁNIJ: dane kontaktowe
   phone: '+48 600 000 000',

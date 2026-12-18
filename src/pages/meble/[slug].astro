@@ -3,7 +3,7 @@ import { Picture, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import QuoteForm from '../../components/QuoteForm.astro';
 import { SITE } from '../../config';
-import { products, type Product } from '../../data/products';
+import { products, categorySlug, type Product } from '../../data/products';
 
 export function getStaticPaths() {
   return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
@@ -25,7 +25,7 @@ const productLd: Record<string, unknown> = {
   description: product.description.join(' '),
   image: schemaImages,
   category: product.category,
-  material: 'Lite drewno dębowe',
+  material: product.material ?? 'Lite drewno dębowe',
   brand: { '@type': 'Brand', name: SITE.name },
   manufacturer: { '@id': `${SITE.url}/#firma` },
   url,
@@ -51,15 +51,19 @@ const breadcrumbs = {
   ],
 };
 
-const others = products.filter((p) => p.slug !== product.slug);
+// Najpierw meble z tej samej kategorii, potem pozostałe
+const others = [
+  ...products.filter((p) => p.slug !== product.slug && p.category === product.category),
+  ...products.filter((p) => p.category !== product.category),
+];
 ---
 <Base title={product.name} description={product.short} image={og.src} type="product" jsonLd={[productLd, breadcrumbs]}>
   <article class="wrap section">
-    <nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a> / <a href="/meble/">Meble</a> / <span>{product.name}</span></nav>
+    <nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a> / <a href="/meble/">Meble</a> / <a href={`/meble/#${categorySlug(product.category)}`}>{product.category}</a> / <span>{product.name}</span></nav>
     <div class="product">
       <div class="gallery">
         {product.photos.map((ph, i) => (
-          <Picture src={ph.src} alt={ph.alt} formats={['avif', 'webp']} widths={i === 0 ? [700, 1200] : [400, 800]} sizes={i === 0 ? '(max-width: 900px) 100vw, 58vw' : '(max-width: 900px) 50vw, 29vw'} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} class={i === 0 ? 'g-main' : 'g-thumb'} />
+          <Picture src={ph.src} alt={ph.alt} formats={['avif', 'webp']} widths={i === 0 ? [700, 1200] : [400, 800]} sizes={i === 0 ? '(max-width: 900px) 100vw, 58vw' : '(max-width: 900px) 50vw, 29vw'} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} class:list={[i === 0 ? 'g-main' : 'g-thumb', { portrait: ph.src.height > ph.src.width }]} />
         ))}
       </div>
       <div class="product-info">

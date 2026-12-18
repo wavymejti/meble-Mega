@@ -11,6 +11,49 @@ import rtvPokoj from '../assets/meble/szafka-rtv-debowa-pokoj.jpg';
 import rtvPolki from '../assets/meble/szafka-rtv-debowa-polki.jpg';
 import rtvOtwarte from '../assets/meble/szafka-rtv-debowa-otwarte-drzwi.jpg';
 import rtvBlat from '../assets/meble/szafka-rtv-debowa-blat.jpg';
+import rozsJadalnia from '../assets/meble/stol-rozsuwany-debowy-jadalnia.jpg';
+import rozsDostawka from '../assets/meble/stol-rozsuwany-debowy-dostawka.jpg';
+import rozsRozlozony from '../assets/meble/stol-rozsuwany-debowy-rozlozony.jpg';
+import biurkoStelaz from '../assets/meble/biurko-elektryczne-drewniane-czarny-stelaz.jpg';
+import biurkoCzarne from '../assets/meble/biurko-elektryczne-drewniane-czarne.jpg';
+import biurkoFotel from '../assets/meble/biurko-elektryczne-drewniane-fotel.jpg';
+import biurkoBiale from '../assets/meble/biurko-elektryczne-drewniane-bialy-stelaz.jpg';
+import biurkoBlat from '../assets/meble/biurko-elektryczne-drewniane-blat.jpg';
+import regal from '../assets/meble/regal-na-ksiazki-drewniany.jpg';
+import regalBok from '../assets/meble/regal-na-ksiazki-drewniany-bok.jpg';
+import regalPusty from '../assets/meble/regal-na-ksiazki-drewniany-pusty.jpg';
+import witryna from '../assets/meble/witryna-drewniana-szklana.jpg';
+import witrynaFront from '../assets/meble/witryna-drewniana-szklana-front.jpg';
+import witrynaPusta from '../assets/meble/witryna-drewniana-szklana-pusta.jpg';
+import polkaSciana from '../assets/meble/polka-loft-drewniana-scienna.jpg';
+import polkaSalon from '../assets/meble/polka-loft-drewniana-salon.jpg';
+import polkaWsporniki from '../assets/meble/polka-loft-drewniana-wsporniki.jpg';
+import parapet from '../assets/meble/parapet-drewniany-debowy.jpg';
+import parapetBok from '../assets/meble/parapet-drewniany-debowy-bok.jpg';
+import parapetFront from '../assets/meble/parapet-drewniany-debowy-front.jpg';
+import balkon from '../assets/meble/zabudowa-balkonu-drewniana.jpg';
+
+/** Kolejność kategorii = kolejność na stronie. */
+export const categories = [
+  'Stoły',
+  'Stoliki kawowe',
+  'Biurka',
+  'Szafki RTV i komody',
+  'Regały i witryny',
+  'Półki i parapety',
+  'Zabudowy na wymiar',
+] as const;
+export type Category = (typeof categories)[number];
+
+/** Kotwica kategorii w katalogu, np. "regaly-i-witryny" */
+export const categorySlug = (c: string) =>
+  c
+    .toLowerCase()
+    .replace(/ł/g, 'l')
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
 
 export interface Photo {
   src: ImageMetadata;
@@ -20,7 +63,9 @@ export interface Photo {
 export interface Product {
   slug: string;
   name: string;
-  category: string;
+  category: Category;
+  /** Materiał do Schema.org (Google). Domyślnie lite drewno dębowe. */
+  material?: string;
   /** Krótki opis na listę i do Google (do ~155 znaków) */
   short: string;
   /** Dłuższy opis na stronę produktu (akapity) */
@@ -32,8 +77,8 @@ export interface Product {
   photos: Photo[];
 }
 
-// UZUPEŁNIJ: wymiary, wykończenia i ceny to wartości przykładowe – popraw na prawdziwe.
-export const products: Product[] = [
+// UZUPEŁNIJ: wymiary, wykończenia, gatunki drewna i ceny to wartości przykładowe – popraw na prawdziwe.
+const list: Product[] = [
   {
     slug: 'stol-debowy-do-jadalni',
     name: 'Stół dębowy do jadalni na metalowych nogach',
@@ -127,6 +172,227 @@ export const products: Product[] = [
       { src: rtvBlat, alt: 'Blat dębowej szafki RTV – zbliżenie na rysunek drewna' },
     ],
   },
+  {
+    slug: 'stol-rozsuwany-debowy',
+    name: 'Duży stół rozsuwany z litego dębu',
+    category: 'Stoły',
+    short:
+      'Duży stół z litego dębu z wysuwaną dostawką i czarnymi stalowymi nogami. Na co dzień dla rodziny, po rozsunięciu dla gości.',
+    description: [
+      'Duży stół do jadalni z blatem z litego dębu, który w kilka sekund powiększysz o wysuwaną dostawkę. Na co dzień zajmuje mniej miejsca, a na święta i rodzinne obiady pomieści więcej osób.',
+      'Dostawka jest wykonana z tego samego drewna co blat i chowa się pod nim, dzięki czemu po złożeniu stół wygląda jak jednolita deska. Całość stoi na stabilnych stalowych nogach w kształcie płozy, malowanych proszkowo na czarno.',
+      'Długość stołu, wielkość dostawki i kolor oleju dobieramy do Twojej jadalni.',
+    ],
+    features: [
+      'Wysuwana dostawka z litego dębu',
+      'Mechanizm chowany pod blatem',
+      'Stabilne stalowe nogi w kształcie płozy',
+      'Wymiar dopasowany do jadalni',
+    ],
+    specs: [
+      { label: 'Materiał', value: 'Lity dąb, stal' },
+      { label: 'Przykładowy wymiar', value: '180 × 90 cm, po rozłożeniu 230 cm' },
+      { label: 'Wykończenie', value: 'Olejowosk naturalny' },
+      { label: 'Czas realizacji', value: 'ok. 5–7 tygodni' },
+    ],
+    priceFrom: null,
+    photos: [
+      { src: rozsJadalnia, alt: 'Duży dębowy stół na czarnych stalowych nogach w jadalni z krzesłami' },
+      { src: rozsDostawka, alt: 'Dębowy stół z wysuniętą dostawką po prawej stronie blatu' },
+      { src: rozsRozlozony, alt: 'Rozsunięty stół z litego dębu widziany pod kątem' },
+    ],
+  },
+  {
+    slug: 'biurko-elektryczne-z-drewnianym-blatem',
+    name: 'Biurko elektryczne z blatem z litego drewna',
+    category: 'Biurka',
+    short:
+      'Biurko z regulacją wysokości i blatem z litego drewna. Elektryczny stelaż czarny lub biały – pracuj na siedząco i na stojąco.',
+    description: [
+      'Biurko do domowego biura z blatem z litego drewna osadzonym na elektrycznym stelażu. Jednym przyciskiem podniesiesz blat do pracy na stojąco i opuścisz go z powrotem do pracy na siedząco.',
+      'Drewniany blat jest ciepły w dotyku i dużo trwalszy od płyty z okleiną. Stelaż dostępny w kolorze czarnym lub białym, z panelem sterowania zamontowanym pod blatem.',
+      'Szerokość i głębokość blatu dopasujemy do Twojego pokoju i sprzętu, np. dwóch monitorów.',
+    ],
+    features: [
+      'Elektryczna regulacja wysokości',
+      'Blat z litego drewna zamiast płyty',
+      'Stelaż czarny lub biały',
+      'Wymiar blatu na zamówienie',
+    ],
+    specs: [
+      { label: 'Materiał', value: 'Lite drewno, stelaż stalowy' },
+      { label: 'Przykładowy wymiar blatu', value: '140 × 70 cm' },
+      { label: 'Regulacja wysokości', value: 'elektryczna' },
+      { label: 'Kolor stelaża', value: 'czarny lub biały' },
+      { label: 'Czas realizacji', value: 'ok. 3–5 tygodni' },
+    ],
+    priceFrom: null,
+    material: 'Lite drewno, stal',
+    photos: [
+      { src: biurkoStelaz, alt: 'Biurko elektryczne z drewnianym blatem na czarnym stelażu, z monitorem i fotelem' },
+      { src: biurkoCzarne, alt: 'Drewniane biurko z regulacją wysokości na czarnym stelażu w domowym biurze' },
+      { src: biurkoFotel, alt: 'Biurko z litego drewna na czarnym stelażu i skórzany fotel biurowy' },
+      { src: biurkoBiale, alt: 'Biurko elektryczne z drewnianym blatem na białym stelażu' },
+      { src: biurkoBlat, alt: 'Blat z litego drewna biurka elektrycznego na białym stelażu z panelem sterowania' },
+    ],
+  },
+  {
+    slug: 'regal-na-ksiazki-drewniany',
+    name: 'Regał na książki z litego drewna',
+    category: 'Regały i witryny',
+    short:
+      'Wysoki regał na książki z litego drewna z otwartymi półkami i zamykaną szafką na dole. Na metalowych nóżkach, wymiar na zamówienie.',
+    description: [
+      'Wysoki regał na książki wykonany z litego drewna. Górna część to otwarte półki na książki i dekoracje, a dolna – szafka z dwojgiem drzwiczek na rzeczy, których nie chcesz mieć na widoku.',
+      'Grube półki z litego drewna nie uginają się pod ciężarem książek. Regał stoi na czarnych metalowych nóżkach, które nadają mu lekkości i ułatwiają sprzątanie.',
+      'Wysokość, szerokość i liczbę półek dopasujemy do Twojej ściany – także do wnęki lub pod skos.',
+    ],
+    features: [
+      'Grube półki z litego drewna – nie uginają się',
+      'Zamykana szafka w dolnej części',
+      'Metalowe nóżki',
+      'Wymiar i układ półek na zamówienie',
+    ],
+    specs: [
+      { label: 'Materiał', value: 'Lity dąb, stal' },
+      { label: 'Przykładowy wymiar', value: '90 × 35 cm, wys. 200 cm' },
+      { label: 'Wykończenie', value: 'Olejowosk naturalny' },
+      { label: 'Czas realizacji', value: 'ok. 4–6 tygodni' },
+    ],
+    priceFrom: null,
+    photos: [
+      { src: regal, alt: 'Regał na książki z litego drewna z otwartymi półkami i szafką na dole' },
+      { src: regalBok, alt: 'Drewniany regał z książkami na czarnych metalowych nóżkach widziany z boku' },
+      { src: regalPusty, alt: 'Pusty regał z litego drewna – widoczny rysunek drewna na tylnej ściance' },
+    ],
+  },
+  {
+    slug: 'witryna-drewniana-przeszklona',
+    name: 'Witryna z litego drewna z przeszkleniem',
+    category: 'Regały i witryny',
+    short:
+      'Przeszklona witryna z litego drewna na porcelanę i szkło, ze szklanymi półkami, szufladą i szafką. Ręcznie robiona na wymiar.',
+    description: [
+      'Witryna do salonu lub jadalni z korpusem z litego drewna i przeszkloną górną częścią. Szklane półki i szklane ścianki sprawiają, że porcelana, kieliszki i pamiątki są dobrze widoczne i nie zbierają kurzu.',
+      'W dolnej części jest szuflada i szafka z dwojgiem drzwiczek na obrusy i zastawę. Całość stoi na metalowych nóżkach.',
+      'Wymiary, liczbę półek i podział frontów dopasujemy do Twojego wnętrza. W tym samym stylu wykonamy regał lub komodę, żeby meble tworzyły komplet.',
+    ],
+    features: [
+      'Przeszklona górna część ze szklanymi półkami',
+      'Szuflada i zamykana szafka na dole',
+      'Korpus i fronty z litego drewna',
+      'Może tworzyć komplet z regałem i komodą',
+    ],
+    specs: [
+      { label: 'Materiał', value: 'Lity dąb, szkło, stal' },
+      { label: 'Przykładowy wymiar', value: '90 × 40 cm, wys. 200 cm' },
+      { label: 'Wykończenie', value: 'Olejowosk naturalny' },
+      { label: 'Czas realizacji', value: 'ok. 5–7 tygodni' },
+    ],
+    priceFrom: null,
+    material: 'Lite drewno dębowe, szkło',
+    photos: [
+      { src: witryna, alt: 'Drewniana witryna z przeszkleniem i porcelaną na szklanych półkach w salonie' },
+      { src: witrynaFront, alt: 'Witryna z litego drewna z filiżankami i dzbankiem za szkłem, widok z przodu' },
+      { src: witrynaPusta, alt: 'Pusta przeszklona witryna z litego drewna z szufladą i szafką' },
+    ],
+  },
+  {
+    slug: 'polka-loft-drewniana',
+    name: 'Półka ścienna w stylu loft',
+    category: 'Półki i parapety',
+    short:
+      'Długa półka z litej deski na czarnych stalowych wspornikach w stylu loft. Na książki i dekoracje, długość na zamówienie.',
+    description: [
+      'Półka ścienna z grubej deski z litego drewna, zawieszona na czarnych stalowych wspornikach. Surowa stal i ciepłe drewno to klasyczne połączenie stylu industrialnego i loftowego.',
+      'Wsporniki mocujemy do ściany, a półka utrzyma książki, rośliny i dekoracje – nawet przy dużej długości.',
+      'Długość, głębokość i liczbę wsporników dopasujemy do ściany, np. nad kanapą, biurkiem lub w kuchni.',
+    ],
+    features: [
+      'Gruba deska z litego drewna',
+      'Stalowe wsporniki malowane na czarno',
+      'Długość na zamówienie',
+      'Pasuje nad kanapę, biurko i do kuchni',
+    ],
+    specs: [
+      { label: 'Materiał', value: 'Lite drewno, stal' },
+      { label: 'Przykładowy wymiar', value: '200 × 25 cm, grubość 4 cm' },
+      { label: 'Wykończenie', value: 'Olejowosk naturalny' },
+      { label: 'Czas realizacji', value: 'ok. 2–3 tygodnie' },
+    ],
+    priceFrom: null,
+    material: 'Lite drewno, stal',
+    photos: [
+      { src: polkaSciana, alt: 'Długa drewniana półka loft na czarnych wspornikach z książkami i kotem' },
+      { src: polkaSalon, alt: 'Półka ścienna w stylu loft nad szarą narożną kanapą w salonie' },
+      { src: polkaWsporniki, alt: 'Drewniana półka na trzech stalowych wspornikach – zbliżenie' },
+    ],
+  },
+  {
+    slug: 'parapet-drewniany',
+    name: 'Parapet z litego drewna',
+    category: 'Półki i parapety',
+    short:
+      'Gruby parapet wewnętrzny z litego drewna, docięty do okna. Ciepły w dotyku, odporny i łatwy do odnowienia.',
+    description: [
+      'Parapet wewnętrzny z grubej deski z litego drewna. Zastępuje zimny parapet z konglomeratu lub PCV i od razu ociepla wygląd całego okna.',
+      'Wycinamy go dokładnie pod wymiar wnęki okiennej, z wysięgiem nad grzejnikiem. Wykończenie olejem chroni drewno przed wilgocią z doniczek, a porysowaną powierzchnię można po latach zeszlifować i odnowić.',
+      'Szerokość, grubość i kształt krawędzi dobieramy do okna i reszty wnętrza.',
+    ],
+    features: [
+      'Gruba deska z litego drewna',
+      'Docięty do wymiaru wnęki',
+      'Wykończenie odporne na wilgoć',
+      'Można go odnowić szlifowaniem',
+    ],
+    specs: [
+      { label: 'Materiał', value: 'Lity dąb' },
+      { label: 'Przykładowa grubość', value: 'ok. 4 cm' },
+      { label: 'Wykończenie', value: 'Olej do drewna' },
+      { label: 'Czas realizacji', value: 'ok. 2–3 tygodnie' },
+    ],
+    priceFrom: null,
+    photos: [
+      { src: parapet, alt: 'Gruby dębowy parapet z doniczkami nad grzejnikiem' },
+      { src: parapetBok, alt: 'Parapet z litego drewna widziany z boku – grubość deski' },
+      { src: parapetFront, alt: 'Drewniany parapet z roślinami i kotem na tle okna' },
+    ],
+  },
+  {
+    slug: 'zabudowa-balkonu-drewniana',
+    name: 'Drewniana zabudowa balkonu',
+    category: 'Zabudowy na wymiar',
+    short:
+      'Drewniana zabudowa balkonu na wymiar: osłona balustrady, ścianka z listew i podłoga. Prywatność i ciepły wygląd balkonu.',
+    description: [
+      'Zabudowa balkonu z drewna wykonana na wymiar. Osłona balustrady z poziomych desek daje prywatność, ścianka z listew zasłania widok od sąsiadów, a drewniana podłoga zamienia betonową płytę w przyjemne miejsce do odpoczynku.',
+      'Drewno przygotowujemy do pracy na zewnątrz, żeby dobrze znosiło deszcz, słońce i mróz.',
+      'Każdy balkon jest inny, dlatego przed wyceną mierzymy go i dobieramy zakres prac: samą osłonę, ściankę, podłogę lub komplet.',
+    ],
+    features: [
+      'Osłona balustrady z drewna',
+      'Ścianka z listew dla prywatności',
+      'Drewniana podłoga balkonowa',
+      'Drewno zabezpieczone do pracy na zewnątrz',
+    ],
+    specs: [
+      { label: 'Materiał', value: 'Drewno zabezpieczone do użytku na zewnątrz' },
+      { label: 'Zakres', value: 'osłona, ścianka, podłoga – do wyboru' },
+      { label: 'Czas realizacji', value: 'ustalany po pomiarze' },
+    ],
+    priceFrom: null,
+    material: 'Drewno',
+    photos: [
+      { src: balkon, alt: 'Balkon z drewnianą osłoną balustrady, ścianką z listew i drewnianą podłogą' },
+    ],
+  },
 ];
+
+/** Produkty ułożone według kolejności kategorii. */
+export const products: Product[] = categories.flatMap((c) => list.filter((p) => p.category === c));
+
+export const productsByCategory = categories
+  .map((name) => ({ name, slug: categorySlug(name), items: products.filter((p) => p.category === name) }))
+  .filter((c) => c.items.length > 0);
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);

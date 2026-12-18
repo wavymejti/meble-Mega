@@ -7,7 +7,7 @@ const photo = product.photos[0];
 ---
 <article class="card">
   <a href={`/meble/${product.slug}/`}>
-    <Picture src={photo.src} alt={photo.alt} formats={['avif', 'webp']} widths={[400, 700]} sizes="(max-width: 700px) 100vw, 33vw" loading={eager ? 'eager' : 'lazy'} class="card-img" />
+    <Picture src={photo.src} alt={photo.alt} formats={['avif', 'webp']} widths={[400, 700]} sizes="(max-width: 700px) 100vw, 33vw" loading={eager ? 'eager' : 'lazy'} class:list={["card-img", { portrait: photo.src.height > photo.src.width }]} />
     <div class="card-body">
       <p class="eyebrow">{product.category}</p>
       <h3>{product.name}</h3>

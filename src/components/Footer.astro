@@ -1,6 +1,6 @@
 ---
 import { SITE } from '../config';
-import { products } from '../data/products';
+import { productsByCategory } from '../data/products';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
@@ -11,7 +11,7 @@ const year = new Date().getFullYear();
     </div>
     <div>
       <p class="footer-h">Meble</p>
-      <ul>{products.map((p) => <li><a href={`/meble/${p.slug}/`}>{p.name}</a></li>)}</ul>
+      <ul>{productsByCategory.map((c) => <li><a href={`/meble/#${c.slug}`}>{c.name}</a></li>)}</ul>
     </div>
     <div>
       <p class="footer-h">Kontakt</p>
