@@ -77,7 +77,7 @@ export interface Product {
   photos: Photo[];
 }
 
-// UZUPEŁNIJ: wymiary, wykończenia, gatunki drewna i ceny to wartości przykładowe – popraw na prawdziwe.
+// UZUPEŁNIJ: wymiary, wykończenia, i ceny to wartości przykładowe – popraw na prawdziwe.
 const list: Product[] = [
   {
     slug: 'stol-debowy-do-jadalni',
@@ -204,51 +204,51 @@ const list: Product[] = [
   },
   {
     slug: 'biurko-elektryczne-z-drewnianym-blatem',
-    name: 'Biurko elektryczne z blatem z litego drewna',
+    name: 'Biurko elektryczne z blatem z litego dębu',
     category: 'Biurka',
     short:
-      'Biurko z regulacją wysokości i blatem z litego drewna. Elektryczny stelaż czarny lub biały – pracuj na siedząco i na stojąco.',
+      'Biurko z regulacją wysokości i blatem z litego dębu. Elektryczny stelaż czarny lub biały – pracuj na siedząco i na stojąco.',
     description: [
-      'Biurko do domowego biura z blatem z litego drewna osadzonym na elektrycznym stelażu. Jednym przyciskiem podniesiesz blat do pracy na stojąco i opuścisz go z powrotem do pracy na siedząco.',
-      'Drewniany blat jest ciepły w dotyku i dużo trwalszy od płyty z okleiną. Stelaż dostępny w kolorze czarnym lub białym, z panelem sterowania zamontowanym pod blatem.',
+      'Biurko do domowego biura z blatem z litego dębu osadzonym na elektrycznym stelażu. Jednym przyciskiem podniesiesz blat do pracy na stojąco i opuścisz go z powrotem do pracy na siedząco.',
+      'Dębowy blat jest ciepły w dotyku i dużo trwalszy od płyty z okleiną. Stelaż dostępny w kolorze czarnym lub białym, z panelem sterowania zamontowanym pod blatem.',
       'Szerokość i głębokość blatu dopasujemy do Twojego pokoju i sprzętu, np. dwóch monitorów.',
     ],
     features: [
       'Elektryczna regulacja wysokości',
-      'Blat z litego drewna zamiast płyty',
+      'Blat z litego dębu zamiast płyty',
       'Stelaż czarny lub biały',
       'Wymiar blatu na zamówienie',
     ],
     specs: [
-      { label: 'Materiał', value: 'Lite drewno, stelaż stalowy' },
+      { label: 'Materiał', value: 'Lity dąb, stelaż stalowy' },
       { label: 'Przykładowy wymiar blatu', value: '140 × 70 cm' },
       { label: 'Regulacja wysokości', value: 'elektryczna' },
       { label: 'Kolor stelaża', value: 'czarny lub biały' },
       { label: 'Czas realizacji', value: 'ok. 3–5 tygodni' },
     ],
     priceFrom: null,
-    material: 'Lite drewno, stal',
+    material: 'Lite drewno dębowe, stal',
     photos: [
-      { src: biurkoStelaz, alt: 'Biurko elektryczne z drewnianym blatem na czarnym stelażu, z monitorem i fotelem' },
-      { src: biurkoCzarne, alt: 'Drewniane biurko z regulacją wysokości na czarnym stelażu w domowym biurze' },
-      { src: biurkoFotel, alt: 'Biurko z litego drewna na czarnym stelażu i skórzany fotel biurowy' },
-      { src: biurkoBiale, alt: 'Biurko elektryczne z drewnianym blatem na białym stelażu' },
-      { src: biurkoBlat, alt: 'Blat z litego drewna biurka elektrycznego na białym stelażu z panelem sterowania' },
+      { src: biurkoStelaz, alt: 'Biurko elektryczne z dębowym blatem na czarnym stelażu, z monitorem i fotelem' },
+      { src: biurkoCzarne, alt: 'Dębowe biurko z regulacją wysokości na czarnym stelażu w domowym biurze' },
+      { src: biurkoFotel, alt: 'Biurko z litego dębu na czarnym stelażu i skórzany fotel biurowy' },
+      { src: biurkoBiale, alt: 'Biurko elektryczne z dębowym blatem na białym stelażu' },
+      { src: biurkoBlat, alt: 'Blat z litego dębu biurka elektrycznego na białym stelażu z panelem sterowania' },
     ],
   },
   {
     slug: 'regal-na-ksiazki-drewniany',
-    name: 'Regał na książki z litego drewna',
+    name: 'Regał na książki z litego dębu',
     category: 'Regały i witryny',
     short:
-      'Wysoki regał na książki z litego drewna z otwartymi półkami i zamykaną szafką na dole. Na metalowych nóżkach, wymiar na zamówienie.',
+      'Wysoki regał na książki z litego dębu z otwartymi półkami i zamykaną szafką na dole. Na metalowych nóżkach, wymiar na zamówienie.',
     description: [
-      'Wysoki regał na książki wykonany z litego drewna. Górna część to otwarte półki na książki i dekoracje, a dolna – szafka z dwojgiem drzwiczek na rzeczy, których nie chcesz mieć na widoku.',
-      'Grube półki z litego drewna nie uginają się pod ciężarem książek. Regał stoi na czarnych metalowych nóżkach, które nadają mu lekkości i ułatwiają sprzątanie.',
+      'Wysoki regał na książki wykonany z litego dębu. Górna część to otwarte półki na książki i dekoracje, a dolna – szafka z dwojgiem drzwiczek na rzeczy, których nie chcesz mieć na widoku.',
+      'Grube dębowe półki nie uginają się pod ciężarem książek. Regał stoi na czarnych metalowych nóżkach, które nadają mu lekkości i ułatwiają sprzątanie.',
       'Wysokość, szerokość i liczbę półek dopasujemy do Twojej ściany – także do wnęki lub pod skos.',
     ],
     features: [
-      'Grube półki z litego drewna – nie uginają się',
+      'Grube półki z litego dębu – nie uginają się',
       'Zamykana szafka w dolnej części',
       'Metalowe nóżki',
       'Wymiar i układ półek na zamówienie',
@@ -261,26 +261,26 @@ const list: Product[] = [
     ],
     priceFrom: null,
     photos: [
-      { src: regal, alt: 'Regał na książki z litego drewna z otwartymi półkami i szafką na dole' },
-      { src: regalBok, alt: 'Drewniany regał z książkami na czarnych metalowych nóżkach widziany z boku' },
-      { src: regalPusty, alt: 'Pusty regał z litego drewna – widoczny rysunek drewna na tylnej ściance' },
+      { src: regal, alt: 'Regał na książki z litego dębu z otwartymi półkami i szafką na dole' },
+      { src: regalBok, alt: 'Dębowy regał z książkami na czarnych metalowych nóżkach widziany z boku' },
+      { src: regalPusty, alt: 'Pusty regał z litego dębu – widoczny rysunek drewna na tylnej ściance' },
     ],
   },
   {
     slug: 'witryna-drewniana-przeszklona',
-    name: 'Witryna z litego drewna z przeszkleniem',
+    name: 'Witryna z litego dębu z przeszkleniem',
     category: 'Regały i witryny',
     short:
-      'Przeszklona witryna z litego drewna na porcelanę i szkło, ze szklanymi półkami, szufladą i szafką. Ręcznie robiona na wymiar.',
+      'Przeszklona witryna z litego dębu na porcelanę i szkło, ze szklanymi półkami, szufladą i szafką. Ręcznie robiona na wymiar.',
     description: [
-      'Witryna do salonu lub jadalni z korpusem z litego drewna i przeszkloną górną częścią. Szklane półki i szklane ścianki sprawiają, że porcelana, kieliszki i pamiątki są dobrze widoczne i nie zbierają kurzu.',
+      'Witryna do salonu lub jadalni z korpusem z litego dębu i przeszkloną górną częścią. Szklane półki i szklane ścianki sprawiają, że porcelana, kieliszki i pamiątki są dobrze widoczne i nie zbierają kurzu.',
       'W dolnej części jest szuflada i szafka z dwojgiem drzwiczek na obrusy i zastawę. Całość stoi na metalowych nóżkach.',
       'Wymiary, liczbę półek i podział frontów dopasujemy do Twojego wnętrza. W tym samym stylu wykonamy regał lub komodę, żeby meble tworzyły komplet.',
     ],
     features: [
       'Przeszklona górna część ze szklanymi półkami',
       'Szuflada i zamykana szafka na dole',
-      'Korpus i fronty z litego drewna',
+      'Korpus i fronty z litego dębu',
       'Może tworzyć komplet z regałem i komodą',
     ],
     specs: [
@@ -292,55 +292,55 @@ const list: Product[] = [
     priceFrom: null,
     material: 'Lite drewno dębowe, szkło',
     photos: [
-      { src: witryna, alt: 'Drewniana witryna z przeszkleniem i porcelaną na szklanych półkach w salonie' },
-      { src: witrynaFront, alt: 'Witryna z litego drewna z filiżankami i dzbankiem za szkłem, widok z przodu' },
-      { src: witrynaPusta, alt: 'Pusta przeszklona witryna z litego drewna z szufladą i szafką' },
+      { src: witryna, alt: 'Dębowa witryna z przeszkleniem i porcelaną na szklanych półkach w salonie' },
+      { src: witrynaFront, alt: 'Witryna z litego dębu z filiżankami i dzbankiem za szkłem, widok z przodu' },
+      { src: witrynaPusta, alt: 'Pusta przeszklona witryna z litego dębu z szufladą i szafką' },
     ],
   },
   {
     slug: 'polka-loft-drewniana',
-    name: 'Półka ścienna w stylu loft',
+    name: 'Dębowa półka ścienna w stylu loft',
     category: 'Półki i parapety',
     short:
-      'Długa półka z litej deski na czarnych stalowych wspornikach w stylu loft. Na książki i dekoracje, długość na zamówienie.',
+      'Długa półka z litej deski dębowej na czarnych stalowych wspornikach w stylu loft. Na książki i dekoracje, długość na zamówienie.',
     description: [
-      'Półka ścienna z grubej deski z litego drewna, zawieszona na czarnych stalowych wspornikach. Surowa stal i ciepłe drewno to klasyczne połączenie stylu industrialnego i loftowego.',
+      'Półka ścienna z grubej deski z litego dębu, zawieszona na czarnych stalowych wspornikach. Surowa stal i ciepły dąb to klasyczne połączenie stylu industrialnego i loftowego.',
       'Wsporniki mocujemy do ściany, a półka utrzyma książki, rośliny i dekoracje – nawet przy dużej długości.',
       'Długość, głębokość i liczbę wsporników dopasujemy do ściany, np. nad kanapą, biurkiem lub w kuchni.',
     ],
     features: [
-      'Gruba deska z litego drewna',
+      'Gruba deska z litego dębu',
       'Stalowe wsporniki malowane na czarno',
       'Długość na zamówienie',
       'Pasuje nad kanapę, biurko i do kuchni',
     ],
     specs: [
-      { label: 'Materiał', value: 'Lite drewno, stal' },
+      { label: 'Materiał', value: 'Lity dąb, stal' },
       { label: 'Przykładowy wymiar', value: '200 × 25 cm, grubość 4 cm' },
       { label: 'Wykończenie', value: 'Olejowosk naturalny' },
       { label: 'Czas realizacji', value: 'ok. 2–3 tygodnie' },
     ],
     priceFrom: null,
-    material: 'Lite drewno, stal',
+    material: 'Lite drewno dębowe, stal',
     photos: [
-      { src: polkaSciana, alt: 'Długa drewniana półka loft na czarnych wspornikach z książkami i kotem' },
+      { src: polkaSciana, alt: 'Długa dębowa półka loft na czarnych wspornikach z książkami i kotem' },
       { src: polkaSalon, alt: 'Półka ścienna w stylu loft nad szarą narożną kanapą w salonie' },
-      { src: polkaWsporniki, alt: 'Drewniana półka na trzech stalowych wspornikach – zbliżenie' },
+      { src: polkaWsporniki, alt: 'Dębowa półka na trzech stalowych wspornikach – zbliżenie' },
     ],
   },
   {
     slug: 'parapet-drewniany',
-    name: 'Parapet z litego drewna',
+    name: 'Parapet z litego dębu',
     category: 'Półki i parapety',
     short:
-      'Gruby parapet wewnętrzny z litego drewna, docięty do okna. Ciepły w dotyku, odporny i łatwy do odnowienia.',
+      'Gruby parapet wewnętrzny z litego dębu, docięty do okna. Ciepły w dotyku, odporny i łatwy do odnowienia.',
     description: [
-      'Parapet wewnętrzny z grubej deski z litego drewna. Zastępuje zimny parapet z konglomeratu lub PCV i od razu ociepla wygląd całego okna.',
+      'Parapet wewnętrzny z grubej deski z litego dębu. Zastępuje zimny parapet z konglomeratu lub PCV i od razu ociepla wygląd całego okna.',
       'Wycinamy go dokładnie pod wymiar wnęki okiennej, z wysięgiem nad grzejnikiem. Wykończenie olejem chroni drewno przed wilgocią z doniczek, a porysowaną powierzchnię można po latach zeszlifować i odnowić.',
       'Szerokość, grubość i kształt krawędzi dobieramy do okna i reszty wnętrza.',
     ],
     features: [
-      'Gruba deska z litego drewna',
+      'Gruba deska z litego dębu',
       'Docięty do wymiaru wnęki',
       'Wykończenie odporne na wilgoć',
       'Można go odnowić szlifowaniem',
@@ -354,36 +354,35 @@ const list: Product[] = [
     priceFrom: null,
     photos: [
       { src: parapet, alt: 'Gruby dębowy parapet z doniczkami nad grzejnikiem' },
-      { src: parapetBok, alt: 'Parapet z litego drewna widziany z boku – grubość deski' },
-      { src: parapetFront, alt: 'Drewniany parapet z roślinami i kotem na tle okna' },
+      { src: parapetBok, alt: 'Parapet z litego dębu widziany z boku – grubość deski' },
+      { src: parapetFront, alt: 'Dębowy parapet z roślinami i kotem na tle okna' },
     ],
   },
   {
     slug: 'zabudowa-balkonu-drewniana',
-    name: 'Drewniana zabudowa balkonu',
+    name: 'Dębowa zabudowa balkonu',
     category: 'Zabudowy na wymiar',
     short:
-      'Drewniana zabudowa balkonu na wymiar: osłona balustrady, ścianka z listew i podłoga. Prywatność i ciepły wygląd balkonu.',
+      'Dębowa zabudowa balkonu na wymiar: osłona balustrady, ścianka z listew i podłoga. Prywatność i ciepły wygląd balkonu.',
     description: [
-      'Zabudowa balkonu z drewna wykonana na wymiar. Osłona balustrady z poziomych desek daje prywatność, ścianka z listew zasłania widok od sąsiadów, a drewniana podłoga zamienia betonową płytę w przyjemne miejsce do odpoczynku.',
-      'Drewno przygotowujemy do pracy na zewnątrz, żeby dobrze znosiło deszcz, słońce i mróz.',
+      'Zabudowa balkonu z litego dębu wykonana na wymiar. Osłona balustrady z poziomych desek daje prywatność, ścianka z listew zasłania widok od sąsiadów, a dębowa podłoga zamienia betonową płytę w przyjemne miejsce do odpoczynku.',
+      'Dąb jest twardy i bardzo trwały, a dodatkowo zabezpieczamy go do pracy na zewnątrz, żeby dobrze znosiło deszcz, słońce i mróz.',
       'Każdy balkon jest inny, dlatego przed wyceną mierzymy go i dobieramy zakres prac: samą osłonę, ściankę, podłogę lub komplet.',
     ],
     features: [
-      'Osłona balustrady z drewna',
+      'Osłona balustrady z litego dębu',
       'Ścianka z listew dla prywatności',
-      'Drewniana podłoga balkonowa',
-      'Drewno zabezpieczone do pracy na zewnątrz',
+      'Dębowa podłoga balkonowa',
+      'Dąb zabezpieczony do pracy na zewnątrz',
     ],
     specs: [
-      { label: 'Materiał', value: 'Drewno zabezpieczone do użytku na zewnątrz' },
+      { label: 'Materiał', value: 'Lity dąb zabezpieczony do użytku na zewnątrz' },
       { label: 'Zakres', value: 'osłona, ścianka, podłoga – do wyboru' },
       { label: 'Czas realizacji', value: 'ustalany po pomiarze' },
     ],
     priceFrom: null,
-    material: 'Drewno',
     photos: [
-      { src: balkon, alt: 'Balkon z drewnianą osłoną balustrady, ścianką z listew i drewnianą podłogą' },
+      { src: balkon, alt: 'Balkon z dębową osłoną balustrady, ścianką z listew i dębową podłogą' },
     ],
   },
 ];
