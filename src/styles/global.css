@@ -76,7 +76,7 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); margin: 0 0 0.6em; }
 .product { display: grid; grid-template-columns: 7fr 5fr; gap: 44px; margin-top: 16px; }
 .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-content: start; }
 .gallery img { border-radius: var(--radius); width: 100%; aspect-ratio: 4/3; object-fit: cover; }
-.gallery .g-main { grid-column: 1 / -1; }
+.gallery > :first-child { grid-column: 1 / -1; }
 .specs { border-collapse: collapse; width: 100%; margin: 20px 0; }
 .specs th, .specs td { text-align: left; padding: 9px 4px; border-bottom: 1px solid var(--sand); }
 .specs th { color: var(--muted); font-weight: 500; width: 45%; }
