@@ -13,8 +13,7 @@ export const SITE = {
     'Meble z litego dębu na wymiar: stoły, biurka, regały, szafki RTV, półki i parapety. Ręczna robota, odbiór w Poznaniu, wysyłka w całej Polsce.',
 
   phone: '+48 665 384 498',
-  // UZUPEŁNIJ: e-mail firmy (puste = nie wyświetla się na stronie)
-  email: '',
+  email: 'kontakt@meble-mega.pl',
   // Ulica i kod są opcjonalne – puste się nie wyświetlają
   address: {
     street: '',
