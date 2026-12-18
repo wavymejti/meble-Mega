@@ -32,6 +32,10 @@ import parapet from '../assets/meble/parapet-drewniany-debowy.jpg';
 import parapetBok from '../assets/meble/parapet-drewniany-debowy-bok.jpg';
 import parapetFront from '../assets/meble/parapet-drewniany-debowy-front.jpg';
 import balkon from '../assets/meble/zabudowa-balkonu-drewniana.jpg';
+import biurkoSz from '../assets/meble/biurko-debowe-z-szuflada.jpg';
+import biurkoSzFront from '../assets/meble/biurko-debowe-z-szuflada-front.jpg';
+import biurkoSzBok from '../assets/meble/biurko-debowe-z-szuflada-bok.jpg';
+import biurkoSzProwadnice from '../assets/meble/biurko-debowe-szuflada-prowadnice.jpg';
 
 /** Kolejność kategorii = kolejność na stronie. */
 export const categories = [
@@ -234,6 +238,38 @@ const list: Product[] = [
       { src: biurkoFotel, alt: 'Biurko z litego dębu na czarnym stelażu i skórzany fotel biurowy' },
       { src: biurkoBiale, alt: 'Biurko elektryczne z dębowym blatem na białym stelażu' },
       { src: biurkoBlat, alt: 'Blat z litego dębu biurka elektrycznego na białym stelażu z panelem sterowania' },
+    ],
+  },
+  {
+    slug: 'biurko-debowe-z-szuflada',
+    name: 'Biurko z litego dębu z szufladą',
+    category: 'Biurka',
+    short:
+      'Klasyczne biurko z litego dębu z wysuwaną szufladą i smukłymi, zwężanymi nogami. Do domowego biura lub pokoju ucznia.',
+    description: [
+      'Proste, ponadczasowe biurko wykonane w całości z litego dębu – blat, rama i nogi. Smukłe nogi zwężające się ku dołowi sprawiają, że mebel wygląda lekko i pasuje do niewielkich pokoi.',
+      'Pod blatem jest pojemna szuflada na dokumenty, ładowarki i drobiazgi. Chodzi na metalowych prowadnicach, dzięki czemu wysuwa się lekko i równo.',
+      'Szerokość i głębokość blatu, wysokość oraz liczbę szuflad dopasujemy do Twojego pokoju.',
+    ],
+    features: [
+      'W całości z litego dębu',
+      'Szuflada na metalowych prowadnicach',
+      'Smukłe, zwężane nogi',
+      'Wymiar na zamówienie',
+    ],
+    specs: [
+      { label: 'Materiał', value: 'Lity dąb' },
+      { label: 'Przykładowy wymiar blatu', value: '120 × 60 cm, wys. 76 cm' },
+      { label: 'Szuflada', value: '1, na metalowych prowadnicach' },
+      { label: 'Wykończenie', value: 'Olejowosk naturalny' },
+      { label: 'Czas realizacji', value: 'ok. 3–5 tygodni' },
+    ],
+    priceFrom: null,
+    photos: [
+      { src: biurkoSz, alt: 'Biurko z litego dębu z wysuniętą szufladą przy oknie' },
+      { src: biurkoSzFront, alt: 'Dębowe biurko z szufladą i zwężanymi nogami widziane z przodu' },
+      { src: biurkoSzBok, alt: 'Biurko z litego dębu z otwartą szufladą widziane z boku' },
+      { src: biurkoSzProwadnice, alt: 'Wysunięta szuflada dębowego biurka na metalowych prowadnicach – zbliżenie' },
     ],
   },
   {
