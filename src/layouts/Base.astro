@@ -24,7 +24,8 @@ const {
 
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const ogImage = new URL(image, SITE.url).href;
-const fullTitle = title === SITE.name ? `${SITE.name} – ${SITE.tagline}` : `${title} | ${SITE.name}`;
+// Strona główna: najważniejsze frazy na początku, marka na końcu
+const fullTitle = title === SITE.name ? `Meble z litego dębu na wymiar – Poznań | ${SITE.name}` : `${title} | ${SITE.name}`;
 
 const business = {
   '@context': 'https://schema.org',
@@ -44,7 +45,12 @@ const business = {
     addressRegion: SITE.address.region,
     addressCountry: SITE.address.country,
   },
-  areaServed: SITE.areaServed,
+  areaServed: [
+    { '@type': 'City', name: 'Poznań' },
+    { '@type': 'City', name: 'Jarocin' },
+    { '@type': 'State', name: 'Wielkopolska' },
+    { '@type': 'Country', name: 'Polska' },
+  ],
   openingHours: SITE.openingHoursSchema,
   priceRange: `od ${SITE.priceFrom} zł`,
   sameAs: [SITE.facebook, SITE.instagram].filter(Boolean),
@@ -70,6 +76,7 @@ const business = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={title === SITE.name ? SITE.tagline : title} />
     <meta name="twitter:card" content="summary_large_image" />
 
     <script type="application/ld+json" set:html={JSON.stringify(business)} />

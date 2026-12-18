@@ -10,7 +10,7 @@ export const SITE = {
   name: 'Meble Mega',
   tagline: 'Meble z prawdziwego drewna, robione ręcznie i z sercem',
   description:
-    'Ręcznie robione meble z litego dębu na wymiar: stoły, biurka, regały, witryny, szafki RTV, półki i parapety. Rzemieślnicza stolarnia, darmowa wycena.',
+    'Meble z litego dębu na wymiar: stoły, biurka, regały, szafki RTV, półki i parapety. Ręczna robota, odbiór w Poznaniu, wysyłka w całej Polsce.',
 
   phone: '+48 665 384 498',
   // UZUPEŁNIJ: e-mail firmy (puste = nie wyświetla się na stronie)
