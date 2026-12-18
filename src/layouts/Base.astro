@@ -35,18 +35,18 @@ const business = {
   url: SITE.url,
   image: new URL('/og.jpg', SITE.url).href,
   telephone: SITE.phone,
-  email: SITE.email,
+  ...(SITE.email && { email: SITE.email }),
   address: {
     '@type': 'PostalAddress',
-    streetAddress: SITE.address.street,
-    postalCode: SITE.address.postalCode,
+    ...(SITE.address.street && { streetAddress: SITE.address.street }),
+    ...(SITE.address.postalCode && { postalCode: SITE.address.postalCode }),
     addressLocality: SITE.address.city,
     addressRegion: SITE.address.region,
     addressCountry: SITE.address.country,
   },
   areaServed: SITE.areaServed,
   openingHours: SITE.openingHoursSchema,
-  priceRange: '$$',
+  priceRange: `od ${SITE.priceFrom} zł`,
   sameAs: [SITE.facebook, SITE.instagram].filter(Boolean),
 };
 ---

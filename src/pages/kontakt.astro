@@ -12,12 +12,14 @@ import { SITE } from '../config';
         <p class="lead">Opisz mebel, o którym myślisz: wymiary, rodzaj drewna, miejsce w domu. Odezwiemy się z wyceną.</p>
         <address class="contact-box">
           <strong>{SITE.name}</strong><br />
-          {SITE.address.street}<br />
+          {SITE.address.street && <>{SITE.address.street}<br /></>}
           {SITE.address.postalCode} {SITE.address.city}<br /><br />
           Telefon: <a href={`tel:${SITE.phone.replace(/\s/g, '')}`}>{SITE.phone}</a><br />
-          E-mail: <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br />
-          Godziny: {SITE.openingHours}<br />
-          Obszar działania: {SITE.areaServed}
+          {SITE.email && <>E-mail: <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br /></>}
+          {SITE.openingHours}<br /><br />
+          {SITE.shipping}<br />
+          {SITE.pickup}<br />
+          Ceny od {SITE.priceFrom} zł
         </address>
       </div>
       <QuoteForm />

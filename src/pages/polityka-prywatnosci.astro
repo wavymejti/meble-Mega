@@ -7,7 +7,7 @@ import { SITE } from '../config';
     <h1>Polityka prywatności</h1>
     <!-- UZUPEŁNIJ: wzór ogólny – warto, żeby ktoś go przejrzał pod kątem Twojej firmy. -->
     <h2>Administrator danych</h2>
-    <p>Administratorem danych osobowych jest {SITE.name}, {SITE.address.street}, {SITE.address.postalCode} {SITE.address.city}{SITE.nip && `, NIP ${SITE.nip}`}. Kontakt: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    <p>Administratorem danych osobowych jest {SITE.name}, {[SITE.address.street, `${SITE.address.postalCode} ${SITE.address.city}`.trim()].filter(Boolean).join(', ')}{SITE.nip && `, NIP ${SITE.nip}`}. Kontakt: {SITE.email ? <a href={`mailto:${SITE.email}`}>{SITE.email}</a> : <a href={`tel:${SITE.phone.replace(/\s/g, '')}`}>tel. {SITE.phone}</a>}.</p>
     <h2>Jakie dane zbieramy i po co</h2>
     <p>Przez formularz wyceny zbieramy imię i nazwisko, adres e-mail, opcjonalnie numer telefonu oraz treść wiadomości. Używamy ich wyłącznie, aby odpowiedzieć na zapytanie i przygotować wycenę (art. 6 ust. 1 lit. a i b RODO).</p>
     <h2>Komu przekazujemy dane</h2>

@@ -7,25 +7,30 @@ export const SITE = {
   // Adres strony. Po zakupie domeny zmień na np. "https://www.twojadomena.pl"
   url: 'https://meble-mega.pages.dev',
 
-  name: 'Meble Mega', // UZUPEŁNIJ: pełna nazwa firmy
-  tagline: 'Meble z litego drewna robione ręcznie na zamówienie',
+  name: 'Meble Mega',
+  tagline: 'Meble z prawdziwego drewna, robione ręcznie i z sercem',
   description:
     'Ręcznie robione meble z litego dębu na wymiar: stoły, biurka, regały, witryny, szafki RTV, półki i parapety. Rzemieślnicza stolarnia, darmowa wycena.',
 
-  // UZUPEŁNIJ: dane kontaktowe
-  phone: '+48 600 000 000',
-  email: 'kontakt@example.pl',
+  phone: '+48 665 384 498',
+  // UZUPEŁNIJ: e-mail firmy (puste = nie wyświetla się na stronie)
+  email: '',
+  // Ulica i kod są opcjonalne – puste się nie wyświetlają
   address: {
-    street: 'ul. Przykładowa 1', // UZUPEŁNIJ
-    postalCode: '00-000', // UZUPEŁNIJ
-    city: 'Miasto', // UZUPEŁNIJ
-    region: 'województwo', // UZUPEŁNIJ, np. "mazowieckie"
+    street: '',
+    postalCode: '',
+    city: 'Poznań',
+    region: 'wielkopolskie',
     country: 'PL',
   },
   // Obszar dostaw / montażu (ważne dla lokalnego SEO)
-  areaServed: 'Cała Polska', // UZUPEŁNIJ
-  openingHours: 'Pn–Pt 8:00–16:00', // UZUPEŁNIJ
-  openingHoursSchema: ['Mo-Fr 08:00-16:00'],
+  areaServed: 'Cała Polska',
+  shipping: 'Wysyłka na terenie całej Polski',
+  pickup: 'Odbiór osobisty: Poznań lub Jarocin',
+  openingHours: 'Telefon: codziennie 8:00–22:00',
+  openingHoursSchema: ['Mo-Su 08:00-22:00'],
+  // Najniższa cena mebla w zł (pokazywana jako "Ceny od …")
+  priceFrom: 699,
   nip: '', // opcjonalnie
   foundingYear: '', // opcjonalnie, np. "1995"
 

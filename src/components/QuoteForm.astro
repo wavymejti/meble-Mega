@@ -1,10 +1,14 @@
 ---
-import { SITE } from '../config';
+import { SITE, isPlaceholder } from '../config';
 import { products } from '../data/products';
 interface Props { preselect?: string }
 const { preselect = '' } = Astro.props;
 const redirect = new URL('/dziekujemy/', SITE.url).href;
+// Dopóki nie ma klucza Web3Forms, zamiast formularza pokazujemy telefon
+const ready = !isPlaceholder(SITE.web3formsKey);
+const tel = SITE.phone.replace(/\s/g, '');
 ---
+{ready ? (
 <form class="quote-form" action="https://api.web3forms.com/submit" method="POST" id="wycena">
   <input type="hidden" name="access_key" value={SITE.web3formsKey} />
   <input type="hidden" name="subject" value={`Zapytanie o wycenę – ${SITE.name}`} />
@@ -44,3 +48,11 @@ const redirect = new URL('/dziekujemy/', SITE.url).href;
   <button class="btn" type="submit">Wyślij zapytanie</button>
   <p class="form-note">Odpowiadamy zwykle w ciągu 1–2 dni roboczych. Wycena jest bezpłatna i do niczego nie zobowiązuje.</p>
 </form>
+) : (
+<div class="quote-form" id="wycena">
+  <p class="footer-h">Bezpłatna wycena</p>
+  <p>Zadzwoń i opisz mebel, o którym myślisz: wymiary, miejsce w domu, kolor. Wycena jest bezpłatna i do niczego nie zobowiązuje.</p>
+  <p><a class="btn" href={`tel:${tel}`}>Zadzwoń: {SITE.phone}</a></p>
+  <p class="form-note">{SITE.openingHours}</p>
+</div>
+)}
