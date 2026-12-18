@@ -1,0 +1,65 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { SITE } from '../config';
+import { products } from '../data/products';
+import hero from '../assets/meble/stol-debowy-jadalnia.jpg';
+import detal from '../assets/meble/stolik-kawowy-blat-sloje.jpg';
+---
+<Base title={SITE.name}>
+  <section class="hero">
+    <Picture src={hero} alt="Ręcznie robiony stół z litego dębu w jadalni" formats={['avif', 'webp']} widths={[700, 1200, 1800]} sizes="100vw" loading="eager" fetchpriority="high" class="hero-img" />
+    <div class="hero-overlay">
+      <div class="wrap">
+        <h1>Meble z litego drewna,<br />robione ręcznie na wymiar</h1>
+        <p>Stoły, stoliki kawowe i szafki z dębu. Każdy mebel powstaje w naszej stolarni od pierwszej deski do ostatniej warstwy oleju.</p>
+        <div class="hero-cta">
+          <a class="btn" href="/kontakt/#wycena">Zamów bezpłatną wycenę</a>
+          <a class="btn btn-ghost" href="/meble/">Zobacz meble</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>Nasze meble</h2>
+    <p class="lead">Każdy projekt dopasowujemy do wnętrza: wymiar, kolor oleju, rodzaj nóg i układ półek.</p>
+    <div class="grid">
+      {products.map((p, i) => <ProductCard product={p} eager={i === 0} />)}
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split">
+      <Picture src={detal} alt="Słoje i sęki litego drewna dębowego z bliska" formats={['avif', 'webp']} widths={[500, 900]} sizes="(max-width: 800px) 100vw, 50vw" class="rounded" />
+      <div>
+        <h2>Dlaczego lite drewno?</h2>
+        <ul class="ticks">
+          <li><strong>Na pokolenia.</strong> Lity dąb nie rozwarstwia się jak płyta z okleiną. Porysowany blat można zeszlifować i odnowić.</li>
+          <li><strong>Jedyny w swoim rodzaju.</strong> Słoje, sęki i naturalne krawędzie sprawiają, że nie ma dwóch takich samych mebli.</li>
+          <li><strong>Na wymiar.</strong> Nie musisz szukać mebla, który „prawie pasuje”. Robimy go pod Twoje wnętrze.</li>
+          <li><strong>Bezpośrednio od stolarza.</strong> Rozmawiasz z osobą, która wykona mebel, bez pośredników.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>Jak wygląda zamówienie?</h2>
+    <ol class="steps">
+      <li><strong>Zapytanie</strong><span>Opisz, czego potrzebujesz, przez formularz lub telefon.</span></li>
+      <li><strong>Wycena i projekt</strong><span>Ustalamy wymiary, drewno i wykończenie. Wycena jest bezpłatna.</span></li>
+      <li><strong>Wykonanie</strong><span>Mebel powstaje ręcznie w naszej stolarni, zwykle w 3–6 tygodni.</span></li>
+      <li><strong>Dostawa</strong><span>Dowozimy i w razie potrzeby montujemy na miejscu.</span></li>
+    </ol>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap">
+      <h2>Masz pomysł na mebel?</h2>
+      <p>Napisz, jaki wymiar i styl Cię interesuje. Przygotujemy bezpłatną wycenę.</p>
+      <a class="btn" href="/kontakt/#wycena">Zapytaj o wycenę</a>
+    </div>
+  </section>
+</Base>

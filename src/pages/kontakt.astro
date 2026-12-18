@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import { SITE } from '../config';
+---
+<Base title="Kontakt i bezpłatna wycena" description={`Zamów bezpłatną wycenę mebla z litego drewna. ${SITE.name}, ${SITE.address.city}. Tel. ${SITE.phone}.`}>
+  <section class="wrap section">
+    <nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a> / <span>Kontakt</span></nav>
+    <h1>Kontakt i bezpłatna wycena</h1>
+    <div class="contact">
+      <div>
+        <p class="lead">Opisz mebel, o którym myślisz: wymiary, rodzaj drewna, miejsce w domu. Odezwiemy się z wyceną.</p>
+        <address class="contact-box">
+          <strong>{SITE.name}</strong><br />
+          {SITE.address.street}<br />
+          {SITE.address.postalCode} {SITE.address.city}<br /><br />
+          Telefon: <a href={`tel:${SITE.phone.replace(/\s/g, '')}`}>{SITE.phone}</a><br />
+          E-mail: <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br />
+          Godziny: {SITE.openingHours}<br />
+          Obszar działania: {SITE.areaServed}
+        </address>
+      </div>
+      <QuoteForm />
+    </div>
+  </section>
+</Base>

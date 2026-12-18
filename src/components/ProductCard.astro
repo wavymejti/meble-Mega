@@ -1,0 +1,18 @@
+---
+import { Picture } from 'astro:assets';
+import type { Product } from '../data/products';
+interface Props { product: Product; eager?: boolean }
+const { product, eager = false } = Astro.props;
+const photo = product.photos[0];
+---
+<article class="card">
+  <a href={`/meble/${product.slug}/`}>
+    <Picture src={photo.src} alt={photo.alt} formats={['avif', 'webp']} widths={[400, 700]} sizes="(max-width: 700px) 100vw, 33vw" loading={eager ? 'eager' : 'lazy'} class="card-img" />
+    <div class="card-body">
+      <p class="eyebrow">{product.category}</p>
+      <h3>{product.name}</h3>
+      <p>{product.short}</p>
+      <span class="more">Zobacz szczegóły →</span>
+    </div>
+  </a>
+</article>

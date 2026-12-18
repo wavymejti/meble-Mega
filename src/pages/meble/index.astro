@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { SITE } from '../../config';
+import { products } from '../../data/products';
+
+const itemList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  itemListElement: products.map((p, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    url: new URL(`/meble/${p.slug}/`, SITE.url).href,
+    name: p.name,
+  })),
+};
+---
+<Base title="Meble z litego drewna na zamówienie" description="Stoły dębowe, stoliki kawowe i szafki RTV z litego drewna, robione ręcznie na wymiar. Zobacz realizacje i zamów bezpłatną wycenę." jsonLd={[itemList]}>
+  <section class="wrap section">
+    <nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a> / <span>Meble</span></nav>
+    <h1>Meble z litego drewna na zamówienie</h1>
+    <p class="lead">Poniżej przykłady naszych realizacji. Każdy mebel wykonamy w wymiarze i wykończeniu dopasowanym do Twojego wnętrza.</p>
+    <div class="grid">
+      {products.map((p, i) => <ProductCard product={p} eager={i < 2} />)}
+    </div>
+  </section>
+</Base>

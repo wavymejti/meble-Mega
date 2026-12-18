@@ -1,0 +1,90 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import QuoteForm from '../../components/QuoteForm.astro';
+import { SITE } from '../../config';
+import { products, type Product } from '../../data/products';
+
+export function getStaticPaths() {
+  return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
+}
+
+const { product } = Astro.props as { product: Product };
+const url = new URL(`/meble/${product.slug}/`, SITE.url).href;
+
+// Obrazek OG i do Schema.org (JPG 1200 px – najlepiej obsługiwany przez Facebooka i Google)
+const og = await getImage({ src: product.photos[0].src, width: 1200, format: 'jpg' });
+const schemaImages = await Promise.all(
+  product.photos.map(async (ph) => new URL((await getImage({ src: ph.src, width: 1200, format: 'jpg' })).src, SITE.url).href),
+);
+
+const productLd: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: product.name,
+  description: product.description.join(' '),
+  image: schemaImages,
+  category: product.category,
+  material: 'Lite drewno dębowe',
+  brand: { '@type': 'Brand', name: SITE.name },
+  manufacturer: { '@id': `${SITE.url}/#firma` },
+  url,
+};
+if (product.priceFrom) {
+  productLd.offers = {
+    '@type': 'Offer',
+    priceCurrency: 'PLN',
+    price: product.priceFrom,
+    availability: 'https://schema.org/MadeToOrder',
+    url,
+    seller: { '@id': `${SITE.url}/#firma` },
+  };
+}
+
+const breadcrumbs = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Strona główna', item: SITE.url + '/' },
+    { '@type': 'ListItem', position: 2, name: 'Meble', item: new URL('/meble/', SITE.url).href },
+    { '@type': 'ListItem', position: 3, name: product.name, item: url },
+  ],
+};
+
+const others = products.filter((p) => p.slug !== product.slug);
+---
+<Base title={product.name} description={product.short} image={og.src} type="product" jsonLd={[productLd, breadcrumbs]}>
+  <article class="wrap section">
+    <nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a> / <a href="/meble/">Meble</a> / <span>{product.name}</span></nav>
+    <div class="product">
+      <div class="gallery">
+        {product.photos.map((ph, i) => (
+          <Picture src={ph.src} alt={ph.alt} formats={['avif', 'webp']} widths={i === 0 ? [700, 1200] : [400, 800]} sizes={i === 0 ? '(max-width: 900px) 100vw, 58vw' : '(max-width: 900px) 50vw, 29vw'} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} class={i === 0 ? 'g-main' : 'g-thumb'} />
+        ))}
+      </div>
+      <div class="product-info">
+        <p class="eyebrow">{product.category}</p>
+        <h1>{product.name}</h1>
+        {product.description.map((d) => <p>{d}</p>)}
+        <ul class="ticks">{product.features.map((f) => <li>{f}</li>)}</ul>
+        <table class="specs">
+          <tbody>{product.specs.map((s) => <tr><th scope="row">{s.label}</th><td>{s.value}</td></tr>)}</tbody>
+        </table>
+        <p class="price">{product.priceFrom ? `Cena od ${product.priceFrom.toLocaleString('pl-PL')} zł` : 'Cena ustalana indywidualnie – wycena bezpłatna'}</p>
+        <a class="btn" href="#wycena">Zapytaj o ten mebel</a>
+      </div>
+    </div>
+  </article>
+
+  <section class="band">
+    <div class="wrap narrow">
+      <h2>Zapytaj o wycenę: {product.name.toLowerCase()}</h2>
+      <QuoteForm preselect={product.slug} />
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>Zobacz też</h2>
+    <ul class="links">{others.map((p) => <li><a href={`/meble/${p.slug}/`}>{p.name}</a></li>)}</ul>
+  </section>
+</Base>
