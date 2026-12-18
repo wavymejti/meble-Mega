@@ -30,6 +30,14 @@ export const SITE = {
   openingHoursSchema: ['Mo-Su 08:00-22:00'],
   // Najniższa cena mebla w zł (pokazywana jako "Ceny od …")
   priceFrom: 699,
+  // Sprzedawca i administrator danych (działalność nierejestrowana).
+  // Celowo osobno od SITE.address: ten adres NIE trafia do danych dla Google (Schema.org),
+  // tylko do polityki prywatności i strony Kontakt.
+  owner: {
+    name: 'Mateusz Szymkowiak',
+    address: 'ul. Rzeczypospolitej 106/9, Poznań', // UZUPEŁNIJ: kod pocztowy
+    note: 'działalność nierejestrowana',
+  },
   nip: '', // opcjonalnie
   foundingYear: '', // opcjonalnie, np. "1995"
 
