@@ -1,0 +1,69 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { SITE } from '../../config';
+import { categoryPages, categoryHref } from '../../data/kategorie';
+import { productsByCategory } from '../../data/products';
+
+export function getStaticPaths() {
+  return categoryPages.map((cat) => ({ params: { kategoria: cat.slug }, props: { cat } }));
+}
+
+const { cat } = Astro.props as { cat: (typeof categoryPages)[number] };
+const url = new URL(`/meble/${cat.slug}/`, SITE.url).href;
+const tel = SITE.phone.replace(/\s/g, '');
+
+const itemList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: cat.page.h1,
+  itemListElement: cat.items.map((p, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    url: new URL(`/meble/${p.slug}/`, SITE.url).href,
+    name: p.name,
+  })),
+};
+
+const breadcrumbs = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Strona główna', item: SITE.url + '/' },
+    { '@type': 'ListItem', position: 2, name: 'Meble', item: new URL('/meble/', SITE.url).href },
+    { '@type': 'ListItem', position: 3, name: cat.name, item: url },
+  ],
+};
+
+const otherCats = productsByCategory.filter((c) => c.name !== cat.name);
+---
+<Base title={cat.page.title} description={cat.page.description} jsonLd={[itemList, breadcrumbs]}>
+  <section class="wrap section page-head">
+    <nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a> / <a href="/meble/">Meble</a> / <span>{cat.name}</span></nav>
+    <h1>{cat.page.h1}</h1>
+    {cat.page.intro.map((p, i) => <p class={i === 0 ? 'lead' : undefined}>{p}</p>)}
+    <div class="grid" style="margin-top: 36px">
+      {cat.items.map((p, i) => <ProductCard product={p} eager={i < 2} />)}
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>Inne meble z litego dębu</h2>
+    <ul class="cats" aria-label="Kategorie mebli">
+      {otherCats.map((c) => <li><a href={categoryHref(c.name)}>{c.name}</a></li>)}
+    </ul>
+  </section>
+
+  <section class="cta-band on-forest">
+    <div class="wrap cta-inner">
+      <div>
+        <h2>Zapytaj o bezpłatną wycenę</h2>
+        <p>Opisz, czego potrzebujesz: wymiar, miejsce w domu, zdjęcie wnętrza. {SITE.openingHours}. {SITE.shipping}, odbiór w Poznaniu lub Jarocinie.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn" href={`tel:${tel}`}>Zadzwoń: {SITE.phone}</a>
+        <a class="btn btn-line" href="/kontakt/#wycena">Zapytaj o wycenę</a>
+      </div>
+    </div>
+  </section>
+</Base>

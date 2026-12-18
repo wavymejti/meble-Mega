@@ -2,6 +2,7 @@
 import { Picture, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import QuoteForm from '../../components/QuoteForm.astro';
+import { categoryHref, categoryPages } from '../../data/kategorie';
 import { SITE } from '../../config';
 import { products, categorySlug, type Product } from '../../data/products';
 
@@ -41,13 +42,19 @@ if (product.priceFrom) {
   };
 }
 
+const catPage = categoryPages.find((c) => c.name === product.category);
 const breadcrumbs = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Strona główna', item: SITE.url + '/' },
     { '@type': 'ListItem', position: 2, name: 'Meble', item: new URL('/meble/', SITE.url).href },
-    { '@type': 'ListItem', position: 3, name: product.name, item: url },
+    ...(catPage
+      ? [
+          { '@type': 'ListItem', position: 3, name: product.category, item: new URL(`/meble/${catPage.slug}/`, SITE.url).href },
+          { '@type': 'ListItem', position: 4, name: product.name, item: url },
+        ]
+      : [{ '@type': 'ListItem', position: 3, name: product.name, item: url }]),
   ],
 };
 
@@ -59,7 +66,7 @@ const others = [
 ---
 <Base title={product.name} description={product.short} image={og.src} type="product" jsonLd={[productLd, breadcrumbs]}>
   <article class="wrap section">
-    <nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a> / <a href="/meble/">Meble</a> / <a href={`/meble/#${categorySlug(product.category)}`}>{product.category}</a> / <span>{product.name}</span></nav>
+    <nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a> / <a href="/meble/">Meble</a> / <a href={categoryHref(product.category)}>{product.category}</a> / <span>{product.name}</span></nav>
     <div class="product">
       <div class="gallery">
         {product.photos.map((ph, i) => (
@@ -67,7 +74,7 @@ const others = [
         ))}
       </div>
       <div class="product-info">
-        <p class="product-cat"><a href={`/meble/#${categorySlug(product.category)}`}>{product.category}</a></p>
+        <p class="product-cat"><a href={categoryHref(product.category)}>{product.category}</a></p>
         <h1>{product.name}</h1>
         {product.description.map((d) => <p>{d}</p>)}
         <ul class="ticks">{product.features.map((f) => <li>{f}</li>)}</ul>

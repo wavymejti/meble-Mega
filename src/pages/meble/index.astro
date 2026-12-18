@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ProductCard from '../../components/ProductCard.astro';
+import { categoryPages } from '../../data/kategorie';
 import { SITE } from '../../config';
 import { products, productsByCategory } from '../../data/products';
 
@@ -25,7 +26,7 @@ const itemList = {
     </ul>
     {productsByCategory.map((cat, ci) => (
       <section class="cat" id={cat.slug} aria-labelledby={`h-${cat.slug}`}>
-        <h2 id={`h-${cat.slug}`}>{cat.name}</h2>
+        <h2 id={`h-${cat.slug}`}>{categoryPages.some((c) => c.slug === cat.slug) ? <a href={`/meble/${cat.slug}/`}>{cat.name}</a> : cat.name}</h2>
         <div class="grid">
           {cat.items.map((p, i) => <ProductCard product={p} eager={ci === 0 && i < 2} />)}
         </div>
