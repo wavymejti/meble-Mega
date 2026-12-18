@@ -2,18 +2,64 @@
 import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { SITE } from '../config';
-import img from '../assets/meble/szafka-rtv-debowa-blat.jpg';
+import blat from '../assets/meble/stolik-kawowy-blat-sloje.jpg';
+import dom from '../assets/meble/parapet-drewniany-debowy-front.jpg';
+import szuflada from '../assets/meble/biurko-debowe-szuflada-prowadnice.jpg';
+
+const tel = SITE.phone.replace(/\s/g, '');
+const aboutLd = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: `O nas – ${SITE.name}`,
+  url: new URL('/o-nas/', SITE.url).href,
+  inLanguage: 'pl-PL',
+  about: { '@id': `${SITE.url}/#firma` },
+};
 ---
-<Base title="O nas – rodzinna stolarnia" description={`Poznaj ${SITE.name}: rodzinną stolarnię, która ręcznie robi meble z litego drewna dębowego na zamówienie.`}>
-  <section class="wrap section narrow">
+<Base
+  title="O nas – rodzinna stolarnia, meble z litego dębu"
+  description={`${SITE.name} to rodzinna stolarnia z Wielkopolski. Tata ręcznie robi meble z litego dębu na wymiar, a my dbamy, żeby trafiły do Twojego domu – odbiór w Poznaniu i Jarocinie, wysyłka w całej Polsce.`}
+  jsonLd={[aboutLd]}
+>
+  <section class="wrap section tight narrow page-head">
     <nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a> / <span>O nas</span></nav>
-    <h1>O nas</h1>
-    <!-- UZUPEŁNIJ: dopisz prawdziwą historię firmy (od kiedy, kto robi meble, co Was wyróżnia). -->
-    <p class="lead">{SITE.name} to rodzinna stolarnia spod Poznania. Robimy meble ręcznie, z prawdziwego drewna – i z sercem.</p>
-    <Picture src={img} alt="Blat szafki z litego dębu wykonanej w naszej stolarni" formats={['avif', 'webp']} widths={[700, 1200]} sizes="(max-width: 800px) 100vw, 760px" class="rounded" />
-    <p>Robimy stoły, biurka, regały, witryny, szafki, półki i parapety, a nawet zabudowy balkonów dla klientów z całej Polski. Meble wysyłamy na terenie całego kraju, można je też odebrać osobiście w Poznaniu lub Jarocinie. Zasady są zawsze te same: dobre drewno, solidne połączenia i dbałość o każdy szczegół.</p>
-    <p>Pracujemy z litym dębem, który jest twardy, trwały i ma piękny rysunek słojów. Gotowe meble wykańczamy naturalnymi olejami i woskami, bezpiecznymi w domu.</p>
-    <p>Nie mamy gotowego katalogu. Każdy mebel projektujemy razem z klientem, pod konkretne wnętrze i potrzeby.</p>
-    <p><a class="btn" href="/kontakt/#wycena">Porozmawiajmy o Twoim meblu</a></p>
+    <h1>Meble z litego dębu, które robi mój tata</h1>
+    <!-- UZUPEŁNIJ (opcjonalnie): od kiedy tata robi meble, skąd się to wzięło, jedna historia z warsztatu. Prawdziwy szczegół działa mocniej niż najlepszy przymiotnik. -->
+    <p class="lead">{SITE.name} to mała, rodzinna stolarnia z Wielkopolski. Tata robi meble własnymi rękami – z prawdziwego, litego dębu, deska po desce. Ja odbieram telefony, odpisuję na wiadomości i pilnuję, żeby każdy mebel bezpiecznie trafił do nowego domu.</p>
+  </section>
+
+  <section class="wrap narrow">
+    <Picture src={blat} alt="Słoje i sęki na blacie z litego dębu zrobionym ręcznie w naszej stolarni" formats={['avif', 'webp']} widths={[700, 1200]} sizes="(max-width: 800px) 100vw, 760px" class="rounded" />
+  </section>
+
+  <section class="wrap section tight narrow prose">
+    <h2>Dlaczego robimy to ręcznie</h2>
+    <p>Bo dobrego mebla nie da się zrobić w pośpiechu. Każdą deskę dębu ogląda się z bliska: jak biegną słoje, gdzie jest sęk, który kawałek pójdzie na blat, a który na nogę. Maszyna z fabryki tego nie widzi. Człowiek przy stole warsztatowym – tak.</p>
+    <p>Dlatego nie ma u nas dwóch identycznych mebli. Stół, przy którym zjesz obiad, ma rysunek drewna, którego nie ma nikt inny. Tak samo regał, parapet czy biurko.</p>
+
+    <h2>Dlaczego lity dąb, a nie płyta</h2>
+    <p>Meble z płyty z okleiną wyglądają dobrze przez kilka lat. Potem puchną od wilgoci, odklejają się na krawędziach i lądują na śmietniku. Lity dąb się tak nie starzeje. Jest twardy i ciężki, a kiedy po latach blat się porysuje, wystarczy go przeszlifować, żeby znów wyglądał jak nowy.</p>
+    <p>Robimy meble, które mają zostać w rodzinie – na dziesięciolecia, nie na sezon.</p>
+  </section>
+
+  <section class="wrap narrow">
+    <div class="split">
+      <Picture src={dom} alt="Dębowy parapet z roślinami i kotem – mebel z naszej stolarni w domu klienta" formats={['avif', 'webp']} widths={[500, 900]} sizes="(max-width: 760px) 100vw, 380px" class="rounded" />
+      <Picture src={szuflada} alt="Szuflada dębowego biurka na metalowych prowadnicach – detal wykonania" formats={['avif', 'webp']} widths={[500, 900]} sizes="(max-width: 760px) 100vw, 380px" class="rounded" />
+    </div>
+  </section>
+
+  <section class="wrap section tight narrow prose">
+    <h2>Mebel zaczyna się od rozmowy</h2>
+    <p>Nie mamy magazynu pełnego gotowych mebli. Każdy robimy na zamówienie: pod wymiar Twojej wnęki, wysokość Twojego biurka, liczbę osób przy Twoim stole. Zadzwoń albo napisz, opowiedz, czego potrzebujesz – zdjęcie pokoju bardzo pomaga. Przygotujemy bezpłatną wycenę, a cenę i termin poznasz, zanim cokolwiek zaczniemy.</p>
+
+    <h2>Gdzie nas znaleźć</h2>
+    <p>Pracujemy w Wielkopolsce. Gotowy mebel możesz odebrać osobiście w <strong>Poznaniu</strong> lub w <strong>Jarocinie</strong>, a jeśli mieszkasz dalej – wyślemy go na terenie <strong>całej Polski</strong>.</p>
+    <p>Telefon odbieramy codziennie od 8:00 do 22:00: <a href={`tel:${tel}`}>{SITE.phone}</a>. Możesz też napisać na <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    <p style="margin-top: 32px">Mateusz Szymkowiak<br /><span style="color: var(--muted)">{SITE.name}</span></p>
+    <p class="product-actions" style="margin-top: 32px">
+      <a class="btn" href="/kontakt/#wycena">Zapytaj o wycenę</a>
+      <a class="btn btn-line" href="/meble/">Zobacz nasze meble</a>
+    </p>
   </section>
 </Base>
