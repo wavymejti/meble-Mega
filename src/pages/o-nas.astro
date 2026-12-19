@@ -1,4 +1,5 @@
 ---
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { SITE } from '../config';
@@ -22,7 +23,7 @@ const aboutLd = {
   jsonLd={[aboutLd]}
 >
   <section class="wrap section tight narrow page-head">
-    <nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a> / <span>O nas</span></nav>
+    <Breadcrumbs items={[{ label: 'Strona główna', href: '/' }, { label: 'O nas' }]} />
     <h1>Meble z litego dębu, które robi mój tata</h1>
     <!-- UZUPEŁNIJ (opcjonalnie): od kiedy tata robi meble, skąd się to wzięło, jedna historia z warsztatu. Prawdziwy szczegół działa mocniej niż najlepszy przymiotnik. -->
     <p class="lead">{SITE.name} to mała, rodzinna stolarnia z Wielkopolski. Tata robi meble własnymi rękami – z prawdziwego, litego dębu, deska po desce. Ja odbieram telefony, odpisuję na wiadomości i pilnuję, żeby każdy mebel bezpiecznie trafił do nowego domu.</p>

@@ -1,10 +1,31 @@
 ---
 import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+const tel = SITE.phone.replace(/\s/g, '');
 ---
 <Base title="Dziękujemy za wiadomość" noindex>
-  <section class="wrap section narrow center">
+  <section class="wrap section narrow">
     <h1>Dziękujemy!</h1>
     <p class="lead">Twoje zapytanie dotarło do nas. Odpowiemy jeszcze dziś.</p>
-    <a class="btn" href="/meble/">Wróć do mebli</a>
+
+    <h2>Co dalej</h2>
+    <ol class="next">
+      <li><strong>Odezwiemy się</strong><span>Zadzwonimy albo odpiszemy i dopytamy o szczegóły: wymiar, wykończenie, nogi.</span></li>
+      <li><strong>Bezpłatna wycena</strong><span>Podajemy cenę i termin, zanim zaczniemy pracę. Wycena do niczego nie zobowiązuje.</span></li>
+      <li><strong>Wykonanie i dostawa</strong><span>Tata robi mebel ręcznie z litego dębu. Wysyłamy go w całej Polsce albo umawiamy odbiór w Poznaniu lub Jarocinie.</span></li>
+    </ol>
+
+    <p>Zdjęcia wnętrza albo inspiracji możesz dosłać na <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Wolisz porozmawiać? Zadzwoń: <a href={`tel:${tel}`}>{SITE.phone}</a> ({SITE.openingHours.replace(/^Telefon: /, '')}).</p>
+    <p class="actions"><a class="btn" href="/meble/">Wróć do mebli</a></p>
   </section>
 </Base>
+
+<style>
+  h2 { font-size: 1.5rem; margin-top: 1.6em; }
+  .next { list-style: none; padding: 0; margin: 0 0 32px; counter-reset: s; border-top: 2px solid var(--forest); }
+  .next li { counter-increment: s; display: grid; grid-template-columns: 2.2rem 1fr; column-gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .next li::before { content: counter(s); grid-row: span 2; font-size: 1.8rem; line-height: 1; color: var(--oak-deep); }
+  .next strong { color: var(--forest); font-weight: 600; }
+  .next span { color: var(--muted); }
+  .actions { margin-top: 28px; }
+</style>

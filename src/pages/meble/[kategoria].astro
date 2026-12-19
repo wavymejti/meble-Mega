@@ -1,4 +1,5 @@
 ---
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Base from '../../layouts/Base.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import { SITE } from '../../config';
@@ -39,7 +40,7 @@ const otherCats = productsByCategory.filter((c) => c.name !== cat.name);
 ---
 <Base title={cat.page.title} description={cat.page.description} jsonLd={[itemList, breadcrumbs]}>
   <section class="wrap section page-head">
-    <nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a> / <a href="/meble/">Meble</a> / <span>{cat.name}</span></nav>
+    <Breadcrumbs items={[{ label: 'Strona główna', href: '/' }, { label: 'Meble', href: '/meble/' }, { label: cat.name }]} />
     <h1>{cat.page.h1}</h1>
     {cat.page.intro.map((p, i) => <p class={i === 0 ? 'lead' : undefined}>{p}</p>)}
     <div class="grid" style="margin-top: 36px">

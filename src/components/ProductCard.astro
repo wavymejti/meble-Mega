@@ -4,7 +4,6 @@ import type { Product } from '../data/products';
 interface Props { product: Product; eager?: boolean }
 const { product, eager = false } = Astro.props;
 const photo = product.photos[0];
-const time = product.specs.find((s) => s.label === 'Czas realizacji')?.value;
 ---
 <article class="card">
   <a href={`/meble/${product.slug}/`}>
@@ -15,7 +14,6 @@ const time = product.specs.find((s) => s.label === 'Czas realizacji')?.value;
       {product.priceFrom && <p class="card-price">od {product.priceFrom.toLocaleString('pl-PL')} zł</p>}
       <p class="card-meta">
         <span>{product.category}</span>
-        {time && <span>Czas realizacji: {time}</span>}
       </p>
     </div>
   </a>

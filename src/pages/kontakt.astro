@@ -1,15 +1,17 @@
 ---
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Base from '../layouts/Base.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import { SITE } from '../config';
 ---
 <Base title="Kontakt i bezpłatna wycena" description={`Zamów bezpłatną wycenę mebla z litego drewna. ${SITE.name}, ${SITE.address.city}. Tel. ${SITE.phone}.`}>
   <section class="wrap section">
-    <nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a> / <span>Kontakt</span></nav>
+    <Breadcrumbs items={[{ label: 'Strona główna', href: '/' }, { label: 'Kontakt' }]} />
     <h1>Kontakt i bezpłatna wycena</h1>
     <div class="contact">
       <div>
         <p class="lead">Opisz mebel, o którym myślisz: wymiary, wykończenie, miejsce w domu. Odpowiemy tego samego dnia.</p>
+        <p class="to-form"><a href="#wycena">Przejdź do formularza ↓</a></p>
         <address class="contact-box">
           <strong>{SITE.name}</strong><br />
           {SITE.address.street && <>{SITE.address.street}<br /></>}
@@ -27,3 +29,9 @@ import { SITE } from '../config';
     </div>
   </section>
 </Base>
+
+<style>
+  .to-form { display: none; font-family: var(--sans); font-weight: 600; }
+  .to-form a { display: inline-block; padding: 10px 0; }
+  @media (max-width: 760px) { .to-form { display: block; } }
+</style>
