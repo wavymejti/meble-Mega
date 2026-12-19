@@ -4,6 +4,15 @@
    ===================================================================== */
 @import '@fontsource-variable/literata/opsz.css';
 
+/* Font zastępczy dopasowany do Literaty: zanim Literata się wczyta, Georgia zajmuje tyle samo miejsca,
+   więc tekst nie przeskakuje (CLS). Szerokości zmierzone w Chrome na polskim tekście przy rozmiarach ze strony. */
+@font-face { font-family: 'Literata fallback'; src: local('Georgia'); font-weight: 100 450;
+  size-adjust: 107.2%; ascent-override: 110%; descent-override: 28.9%; line-gap-override: 0%; }
+@font-face { font-family: 'Literata fallback'; src: local('Georgia'); font-weight: 451 549;
+  size-adjust: 108.8%; ascent-override: 108.5%; descent-override: 28.5%; line-gap-override: 0%; }
+@font-face { font-family: 'Literata fallback'; src: local('Georgia Bold'), local('Georgia-Bold'); font-weight: 550 900;
+  size-adjust: 95.8%; ascent-override: 123.2%; descent-override: 32.4%; line-gap-override: 0%; }
+
 :root {
   --forest: #1f3a2e;   /* leśna zieleń – ciemne pasy, stopka */
   --moss: #6e7f5a;     /* mech – linie, detale */
@@ -16,7 +25,7 @@
   --muted: #5a6152;
   --line: #c9d1c1;
 
-  --serif: 'Literata Variable', Literata, Georgia, serif;
+  --serif: 'Literata Variable', 'Literata fallback', Georgia, serif;
   --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --r: 4px;
   --gap: clamp(20px, 3vw, 36px);
@@ -120,7 +129,6 @@ p { margin: 0 0 1em; }
 .card p { color: var(--muted); margin-bottom: 10px; }
 .card-price { font-weight: 600; color: var(--forest); margin: 0 0 8px; }
 .card-meta { display: flex; gap: 6px 16px; flex-wrap: wrap; font-family: var(--sans); font-size: .88rem; color: var(--muted); margin: 0; }
-.card-meta span + span { padding-left: 16px; border-left: 1px solid var(--line); }
 
 /* ---------- Pas „deski”: zbliżenia prawdziwego drewna ---------- */
 .planks-sec { background: var(--forest); color: #dfe6da; padding: clamp(56px, 8vw, 96px) 0; }
@@ -263,7 +271,6 @@ p { margin: 0 0 1em; }
   .split, .product, .contact { grid-template-columns: 1fr; }
   .facts { grid-template-columns: 1fr; gap: 8px; }
   .facts div { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
-  .header-phone { display: none; }
   .site-header nav ul { gap: 4px 16px; }
   .steps { grid-template-columns: 1fr; }
   .steps li, .steps li + li { padding-left: 0; border-left: 0; border-bottom: 1px solid var(--line); padding-bottom: 20px; }
