@@ -8,8 +8,8 @@ const id = SITE.ga4Id;
 {id && (
   <div id="cookie-banner" class="cookie-banner" role="dialog" aria-live="polite" aria-label="Zgoda na pliki cookies" hidden>
     <p>
-      Za Twoją zgodą używamy plików cookies Google Analytics, żeby wiedzieć, które meble i strony Was interesują.
-      Bez zgody strona działa tak samo. <a href="/polityka-prywatnosci/#cookies">Więcej w polityce prywatności</a>.
+      Za Twoją zgodą używamy cookies Google Analytics do statystyk odwiedzin. Bez zgody strona działa tak samo.{" "}
+      <a href="/polityka-prywatnosci/#cookies">Szczegóły</a>
     </p>
     <div class="cookie-actions">
       <button type="button" class="btn btn-small btn-line" data-consent="denied">Odrzucam</button>
@@ -41,21 +41,28 @@ const id = SITE.ga4Id;
           }
         });
       }
+      // Gdy baner jest widoczny, dodajemy odstęp pod stroną, żeby nie zasłaniał stopki ani przycisków.
+      function show(v) {
+        banner.hidden = !v;
+        var pad = v ? (banner.offsetHeight + 32) + 'px' : '';
+        document.body.style.paddingBottom = pad;
+        document.documentElement.style.scrollPaddingBottom = pad;
+      }
       var saved = null;
       try { saved = localStorage.getItem(KEY); } catch (e) {}
-      if (saved === 'granted') load(); else if (!saved) banner.hidden = false;
+      if (saved === 'granted') load(); else if (!saved) show(true);
       banner.addEventListener('click', function (e) {
         var v = e.target.getAttribute && e.target.getAttribute('data-consent');
         if (!v) return;
         try { localStorage.setItem(KEY, v); } catch (e) {}
-        banner.hidden = true;
+        show(false);
         if (v === 'granted') load();
         else if (window.__mmGa) { clearGa(); location.reload(); }
       });
       document.addEventListener('click', function (e) {
         var t = e.target.closest && e.target.closest('[data-cookie-settings]');
         if (!t) return;
-        e.preventDefault(); banner.hidden = false;
+        e.preventDefault(); show(true);
         var b = banner.querySelector('button'); if (b) b.focus();
       });
     })();
@@ -68,5 +75,5 @@ const id = SITE.ga4Id;
   .cookie-banner p { margin: 0; flex: 1 1 320px; }
   .cookie-banner a { color: var(--oak-deep); }
   .cookie-actions { display: flex; gap: 10px; flex: 0 0 auto; }
-  @media (max-width: 480px) { .cookie-actions { width: 100%; } .cookie-actions .btn { flex: 1; justify-content: center; } }
+  @media (max-width: 480px) { .cookie-banner { left: 8px; right: 8px; bottom: 8px; padding: 12px 14px; gap: 10px; font-size: .875rem; line-height: 1.4; } .cookie-actions { width: 100%; } .cookie-actions .btn { flex: 1; justify-content: center; padding: 9px 12px; } }
 </style>
