@@ -65,7 +65,8 @@ const { mp4, av1 } = Astro.props;
   .film-bg.is-playing video { opacity: 1; }
   /* Przyciemnienie zielenią: biały nagłówek i jasny akapit zachowują kontrast, a dół płynnie przechodzi w tło sekcji */
   .film-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(31, 58, 46, .74) 0%, rgba(31, 58, 46, .82) 55%, var(--forest) 100%); }
-  .film-bg-toggle { position: absolute; top: 16px; right: 16px; z-index: 2; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid rgba(255, 255, 255, .55); border-radius: 50%; background: rgba(20, 34, 27, .55); color: #fff; cursor: pointer; }
+  /* top większy od przyklejonego nagłówka (72 px, a przy 761–1000 px dwa rzędy: ok. 110 px), żeby przycisk nie chował się pod nim, gdy sekcja jest na górze ekranu */
+  .film-bg-toggle { position: absolute; top: 128px; right: 16px; z-index: 2; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid rgba(255, 255, 255, .55); border-radius: 50%; background: rgba(20, 34, 27, .55); color: #fff; cursor: pointer; }
   .film-bg-toggle:focus-visible { outline-color: var(--oak-light); }
   .i-play { display: none; }
   .film-bg-toggle:not(.is-playing) .i-pause { display: none; }
