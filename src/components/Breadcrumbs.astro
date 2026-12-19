@@ -1,0 +1,21 @@
+---
+// Okruszki. Nazwy muszą się zgadzać z BreadcrumbList w JSON-LD danej strony.
+// Ostatni element (bieżąca strona) podajemy bez href.
+interface Props { items: { label: string; href?: string }[] }
+const { items } = Astro.props;
+---
+<nav class="crumbs" aria-label="Okruszki">
+  <ol>
+    {items.map((it, i) => (
+      <li>
+        {i > 0 && <span class="sep" aria-hidden="true">/</span>}
+        {it.href ? <a href={it.href}>{it.label}</a> : <span aria-current="page">{it.label}</span>}
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; }
+  .sep { margin: 0 .4em; }
+</style>

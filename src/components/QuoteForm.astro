@@ -39,13 +39,14 @@ const tel = SITE.phone.replace(/\s/g, '');
   </div>
   <div class="field">
     <label for="f-msg">Opisz, czego potrzebujesz</label>
-    <textarea id="f-msg" name="message" rows="5" required placeholder="Np. stół 200 × 100 cm do jadalni, ciemniejszy olej, dostawa do Krakowa."></textarea>
+    <textarea id="f-msg" name="message" rows="5" required placeholder="Np. stół 200 × 100 cm do jadalni, ciemniejszy olej, dostawa do Krakowa." aria-describedby="f-msg-hint"></textarea>
+    <p class="form-note field-hint" id="f-msg-hint">Zdjęcia wnętrza albo inspiracji możesz dosłać na <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
   </div>
   <label class="consent">
     <input type="checkbox" name="zgoda" value="tak" required />
     <span>Zgadzam się na przetwarzanie moich danych w celu przygotowania wyceny. Szczegóły w <a href="/polityka-prywatnosci/">polityce prywatności</a>.</span>
   </label>
-  <button class="btn" type="submit">Wyślij zapytanie</button>
+  <button class="btn" type="submit" data-label="Wyślij zapytanie">Wyślij zapytanie</button>
   <p class="form-note">Odpowiadamy tego samego dnia. Wycena jest bezpłatna i do niczego nie zobowiązuje.</p>
 </form>
 ) : (
@@ -56,3 +57,28 @@ const tel = SITE.phone.replace(/\s/g, '');
   <p class="form-note">{SITE.openingHours}</p>
 </div>
 )}
+
+<script>
+  // Po wysłaniu blokujemy przycisk, żeby nie wysłać zapytania dwa razy.
+  // Zdarzenie submit przychodzi dopiero po udanej walidacji pól w przeglądarce.
+  const form = document.querySelector<HTMLFormElement>('form.quote-form');
+  const button = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+  if (form && button) {
+    form.addEventListener('submit', () => {
+      button.disabled = true;
+      button.setAttribute('aria-busy', 'true');
+      button.textContent = 'Wysyłanie…';
+    });
+    // Powrót przyciskiem „wstecz” (bfcache) – przywracamy przycisk
+    window.addEventListener('pageshow', () => {
+      button.disabled = false;
+      button.removeAttribute('aria-busy');
+      button.textContent = button.dataset.label ?? 'Wyślij zapytanie';
+    });
+  }
+</script>
+
+<style>
+  .field-hint { margin: 6px 0 0; }
+  button[disabled] { cursor: progress; opacity: .75; }
+</style>
