@@ -105,7 +105,7 @@ const list: Product[] = [
       { label: 'Przykładowy wymiar', value: '180 × 90 cm, wys. 76 cm' },
       { label: 'Grubość blatu', value: 'ok. 4 cm' },
       { label: 'Wykończenie', value: 'Olejowosk naturalny' },
-      { label: 'Czas realizacji', value: 'ok. 4–6 tygodni' },
+      { label: 'Czas realizacji', value: 'ok. 2–3 tygodnie' },
     ],
     priceFrom: 1799,
     photos: [
@@ -134,7 +134,7 @@ const list: Product[] = [
       { label: 'Materiał', value: 'Lity dąb, stal' },
       { label: 'Przykładowy wymiar', value: '120 × 60 cm, wys. 45 cm' },
       { label: 'Wykończenie', value: 'Olej naturalny' },
-      { label: 'Czas realizacji', value: 'ok. 3–5 tygodni' },
+      { label: 'Czas realizacji', value: 'ok. 2–3 tygodnie' },
     ],
     priceFrom: 1690,
     photos: [
@@ -164,7 +164,7 @@ const list: Product[] = [
       { label: 'Materiał', value: 'Lity dąb, stal' },
       { label: 'Przykładowy wymiar', value: '180 × 45 cm, wys. 60 cm' },
       { label: 'Wykończenie', value: 'Olejowosk naturalny' },
-      { label: 'Czas realizacji', value: 'ok. 4–6 tygodni' },
+      { label: 'Czas realizacji', value: 'ok. 2–3 tygodnie' },
     ],
     priceFrom: 2099,
     photos: [
@@ -197,7 +197,7 @@ const list: Product[] = [
       { label: 'Materiał', value: 'Lity dąb, stal' },
       { label: 'Przykładowy wymiar', value: '180 × 90 cm, po rozłożeniu 230 cm' },
       { label: 'Wykończenie', value: 'Olejowosk naturalny' },
-      { label: 'Czas realizacji', value: 'ok. 5–7 tygodni' },
+      { label: 'Czas realizacji', value: 'ok. 2–3 tygodnie' },
     ],
     priceFrom: 2299,
     photos: [
@@ -228,7 +228,7 @@ const list: Product[] = [
       { label: 'Przykładowy wymiar blatu', value: '140 × 70 cm' },
       { label: 'Regulacja wysokości', value: 'elektryczna' },
       { label: 'Kolor stelaża', value: 'czarny lub biały' },
-      { label: 'Czas realizacji', value: 'ok. 3–5 tygodni' },
+      { label: 'Czas realizacji', value: 'ok. 2–3 tygodnie' },
     ],
     priceFrom: 1499,
     material: 'Lite drewno dębowe, stal',
@@ -262,7 +262,7 @@ const list: Product[] = [
       { label: 'Przykładowy wymiar blatu', value: '120 × 60 cm, wys. 76 cm' },
       { label: 'Szuflada', value: '1, na metalowych prowadnicach' },
       { label: 'Wykończenie', value: 'Olejowosk naturalny' },
-      { label: 'Czas realizacji', value: 'ok. 3–5 tygodni' },
+      { label: 'Czas realizacji', value: 'ok. 2–3 tygodnie' },
     ],
     priceFrom: 1099,
     photos: [
@@ -293,7 +293,7 @@ const list: Product[] = [
       { label: 'Materiał', value: 'Lity dąb, stal' },
       { label: 'Przykładowy wymiar', value: '90 × 35 cm, wys. 200 cm' },
       { label: 'Wykończenie', value: 'Olejowosk naturalny' },
-      { label: 'Czas realizacji', value: 'ok. 4–6 tygodni' },
+      { label: 'Czas realizacji', value: 'ok. 2–3 tygodnie' },
     ],
     priceFrom: 2999,
     photos: [
@@ -323,7 +323,7 @@ const list: Product[] = [
       { label: 'Materiał', value: 'Lity dąb, szkło, stal' },
       { label: 'Przykładowy wymiar', value: '90 × 40 cm, wys. 200 cm' },
       { label: 'Wykończenie', value: 'Olejowosk naturalny' },
-      { label: 'Czas realizacji', value: 'ok. 5–7 tygodni' },
+      { label: 'Czas realizacji', value: 'ok. 2–3 tygodnie' },
     ],
     priceFrom: 3299,
     material: 'Lite drewno dębowe, szkło',
@@ -414,7 +414,7 @@ const list: Product[] = [
     specs: [
       { label: 'Materiał', value: 'Lity dąb zabezpieczony do użytku na zewnątrz' },
       { label: 'Zakres', value: 'osłona, ścianka, podłoga – do wyboru' },
-      { label: 'Czas realizacji', value: 'ustalany po pomiarze' },
+      { label: 'Czas realizacji', value: 'ok. 2–3 tygodnie' },
     ],
     priceFrom: null,
     photos: [
