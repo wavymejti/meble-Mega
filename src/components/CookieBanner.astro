@@ -65,6 +65,14 @@ const id = SITE.ga4Id;
           setTimeout(function () { clearGa(); location.reload(); }, 300);
         }
       });
+      // Konwersje: kliknięcia w telefon i e-mail (liczone tylko po zgodzie, gdy GA jest wczytane).
+      document.addEventListener('click', function (e) {
+        if (!window.__mmGa || !e.target.closest) return;
+        var a = e.target.closest('a[href^="tel:"], a[href^="mailto:"], a[href*="/cdn-cgi/l/email-protection"]');
+        if (!a) return;
+        var tel = a.getAttribute('href').indexOf('tel:') === 0;
+        gtag('event', tel ? 'phone_click' : 'email_click', { link_location: location.pathname });
+      });
       document.addEventListener('click', function (e) {
         var t = e.target.closest && e.target.closest('[data-cookie-settings]');
         if (!t) return;
