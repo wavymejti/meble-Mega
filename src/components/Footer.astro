@@ -30,5 +30,6 @@ const year = new Date().getFullYear();
   <div class="wrap footer-bottom">
     <span>© {year} {SITE.name}</span>
     <a href="/polityka-prywatnosci/">Polityka prywatności</a>
+    {SITE.ga4Id && <a href="/polityka-prywatnosci/#cookies" data-cookie-settings>Ustawienia cookies</a>}
   </div>
 </footer>

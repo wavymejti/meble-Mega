@@ -16,7 +16,15 @@ import { SITE } from '../config';
     <p>Przez czas potrzebny do obsługi zapytania, a jeśli dojdzie do zamówienia – przez okres wymagany przepisami (np. podatkowymi).</p>
     <h2>Twoje prawa</h2>
     <p>Masz prawo dostępu do swoich danych, ich poprawienia, usunięcia, ograniczenia przetwarzania, przeniesienia oraz cofnięcia zgody w dowolnym momencie. Możesz też złożyć skargę do Prezesa UODO.</p>
-    <h2>Pliki cookies</h2>
-    <p>Strona nie używa plików cookies do śledzenia ani reklam. Do zliczania odwiedzin korzystamy z Cloudflare Web Analytics – to anonimowe statystyki (np. liczba wyświetleń stron, kraj, rodzaj urządzenia), które nie używają cookies i nie pozwalają nikogo zidentyfikować.</p>
+    <h2 id="cookies">Pliki cookies i statystyki</h2>
+    <p>Do zliczania odwiedzin korzystamy z Cloudflare Web Analytics – to anonimowe statystyki (np. liczba wyświetleń stron, kraj, rodzaj urządzenia), które nie używają cookies i nie pozwalają nikogo zidentyfikować.</p>
+    {SITE.ga4Id ? (
+      <>
+        <p>Jeśli wyrazisz zgodę w banerze, używamy też Google Analytics 4 (dostawca: Google Ireland Ltd.). Zapisuje on pliki cookies (_ga, _ga_*) i zbiera informacje o tym, jak korzystasz ze strony: odwiedzone podstrony, źródło wejścia, przybliżoną lokalizację i rodzaj urządzenia. Służy nam to wyłącznie do statystyk i ulepszania strony (art. 6 ust. 1 lit. a RODO). Nie używamy funkcji reklamowych Google. Dane mogą być przetwarzane przez Google także w USA, na podstawie programu Data Privacy Framework. Przechowujemy je maksymalnie 14 miesięcy.</p>
+        <p>Bez zgody Google Analytics się nie uruchamia. Zgodę możesz w każdej chwili zmienić lub cofnąć: <a href="#cookies" data-cookie-settings>otwórz ustawienia cookies</a>.</p>
+      </>
+    ) : (
+      <p>Strona nie używa plików cookies do śledzenia ani reklam.</p>
+    )}
   </section>
 </Base>
