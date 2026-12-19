@@ -19,6 +19,8 @@ const schemaImages = await Promise.all(
   product.photos.map(async (ph) => new URL((await getImage({ src: ph.src, width: 1200, format: 'jpg' })).src, SITE.url).href),
 );
 
+// Google wymaga w Product ceny (offers) albo opinii – bez ceny nie wysyłamy Product,
+// żeby Search Console nie zgłaszał błędów. Wpisz priceFrom w products.ts, a znacznik wróci sam.
 const productLd: Record<string, unknown> = {
   '@context': 'https://schema.org',
   '@type': 'Product',
@@ -64,7 +66,7 @@ const others = [
   ...products.filter((p) => p.category !== product.category),
 ];
 ---
-<Base title={product.name} description={product.short} image={og.src} type="product" jsonLd={[productLd, breadcrumbs]}>
+<Base title={product.name} description={product.short} image={og.src} type="product" jsonLd={product.priceFrom ? [productLd, breadcrumbs] : [breadcrumbs]}>
   <article class="wrap section">
     <nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a> / <a href="/meble/">Meble</a> / <a href={categoryHref(product.category)}>{product.category}</a> / <span>{product.name}</span></nav>
     <div class="product">
