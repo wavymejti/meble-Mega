@@ -50,14 +50,20 @@ const id = SITE.ga4Id;
       }
       var saved = null;
       try { saved = localStorage.getItem(KEY); } catch (e) {}
-      if (saved === 'granted') load(); else if (!saved) show(true);
+      if (saved === 'granted') load(); else { clearGa(); if (!saved) show(true); }
       banner.addEventListener('click', function (e) {
         var v = e.target.getAttribute && e.target.getAttribute('data-consent');
         if (!v) return;
         try { localStorage.setItem(KEY, v); } catch (e) {}
         show(false);
         if (v === 'granted') load();
-        else if (window.__mmGa) { clearGa(); location.reload(); }
+        else if (window.__mmGa) {
+          // Najpierw wyłączamy GA (inaczej przy przeładowaniu zapisze cookies ponownie), potem kasujemy cookies.
+          window['ga-disable-' + id] = true;
+          gtag('consent', 'update', { analytics_storage: 'denied' });
+          clearGa();
+          setTimeout(function () { clearGa(); location.reload(); }, 300);
+        }
       });
       document.addEventListener('click', function (e) {
         var t = e.target.closest && e.target.closest('[data-cookie-settings]');
