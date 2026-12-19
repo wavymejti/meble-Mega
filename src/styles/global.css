@@ -303,5 +303,5 @@ p { margin: 0 0 1em; }
 @keyframes drift-up { to { transform: translateY(-32px); } }
 @keyframes settle { from { transform: scale(1.06); opacity: .55; } }
 @keyframes rise { from { transform: translateY(24px); } } /* bez opacity: tekst bez przewijania (Lighthouse, Googlebot) ma pełny kontrast */
-@keyframes light-up { from { opacity: .85; } } /* min. .85, żeby tekst kroków nie spadał poniżej AA */
+@keyframes light-up { from { transform: translateY(12px); } } /* bez opacity: szary tekst kroków już przy .85 spada do 4.29:1 */
 @keyframes draw-line { from { transform: scaleX(0); } }
