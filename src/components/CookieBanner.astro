@@ -1,0 +1,79 @@
+---
+// Baner zgody na Google Analytics 4.
+// Tryb podstawowy: skrypt Google ładuje się dopiero PO kliknięciu „Akceptuję”.
+// Wybór zapisujemy w localStorage („mm-consent”), a link „Ustawienia cookies” w stopce otwiera baner ponownie.
+import { SITE } from '../config';
+const id = SITE.ga4Id;
+---
+{id && (
+  <div id="cookie-banner" class="cookie-banner" role="dialog" aria-live="polite" aria-label="Zgoda na pliki cookies" hidden>
+    <p>
+      Za Twoją zgodą używamy cookies Google Analytics do statystyk odwiedzin. Bez zgody strona działa tak samo.{" "}
+      <a href="/polityka-prywatnosci/#cookies">Szczegóły</a>
+    </p>
+    <div class="cookie-actions">
+      <button type="button" class="btn btn-small btn-line" data-consent="denied">Odrzucam</button>
+      <button type="button" class="btn btn-small" data-consent="granted">Akceptuję</button>
+    </div>
+  </div>
+  <script is:inline define:vars={{ id }}>
+    (function () {
+      var KEY = 'mm-consent';
+      var banner = document.getElementById('cookie-banner');
+      function load() {
+        if (window.__mmGa) return; window.__mmGa = true;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { dataLayer.push(arguments); };
+        gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+        gtag('js', new Date());
+        gtag('config', id);
+        var s = document.createElement('script');
+        s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+        document.head.appendChild(s);
+      }
+      function clearGa() {
+        document.cookie.split(';').forEach(function (c) {
+          var n = c.split('=')[0].trim();
+          if (n.indexOf('_ga') === 0) {
+            ['', '; domain=.' + location.hostname.replace(/^www\./, '')].forEach(function (d) {
+              document.cookie = n + '=; Max-Age=0; path=/' + d;
+            });
+          }
+        });
+      }
+      // Gdy baner jest widoczny, dodajemy odstęp pod stroną, żeby nie zasłaniał stopki ani przycisków.
+      function show(v) {
+        banner.hidden = !v;
+        var pad = v ? (banner.offsetHeight + 32) + 'px' : '';
+        document.body.style.paddingBottom = pad;
+        document.documentElement.style.scrollPaddingBottom = pad;
+      }
+      var saved = null;
+      try { saved = localStorage.getItem(KEY); } catch (e) {}
+      if (saved === 'granted') load(); else if (!saved) show(true);
+      banner.addEventListener('click', function (e) {
+        var v = e.target.getAttribute && e.target.getAttribute('data-consent');
+        if (!v) return;
+        try { localStorage.setItem(KEY, v); } catch (e) {}
+        show(false);
+        if (v === 'granted') load();
+        else if (window.__mmGa) { clearGa(); location.reload(); }
+      });
+      document.addEventListener('click', function (e) {
+        var t = e.target.closest && e.target.closest('[data-cookie-settings]');
+        if (!t) return;
+        e.preventDefault(); show(true);
+        var b = banner.querySelector('button'); if (b) b.focus();
+      });
+    })();
+  </script>
+)}
+
+<style>
+  .cookie-banner { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 50; max-width: 640px; margin-inline: auto; background: var(--paper); color: var(--steel); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 8px 28px rgba(31, 58, 46, .18); padding: 18px 20px; display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center; font-size: .95rem; line-height: 1.5; }
+  .cookie-banner[hidden] { display: none; }
+  .cookie-banner p { margin: 0; flex: 1 1 320px; }
+  .cookie-banner a { color: var(--oak-deep); }
+  .cookie-actions { display: flex; gap: 10px; flex: 0 0 auto; }
+  @media (max-width: 480px) { .cookie-banner { left: 8px; right: 8px; bottom: 8px; padding: 12px 14px; gap: 10px; font-size: .875rem; line-height: 1.4; } .cookie-actions { width: 100%; } .cookie-actions .btn { flex: 1; justify-content: center; padding: 9px 12px; } }
+</style>
