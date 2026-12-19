@@ -45,7 +45,7 @@ export const SITE = {
   instagram: '',
 
   // Google Analytics 4: identyfikator strumienia danych, np. 'G-ABC123XYZ'. Puste = brak GA i brak banera cookies.
-  ga4Id: '',
+  ga4Id: 'G-706SKB6KSN',
 
   // Formularz wyceny: darmowy klucz z https://web3forms.com (wpisz e-mail, klucz przyjdzie mailem)
   web3formsKey: '17d3434d-e92c-41c7-bde6-97ef7f843c40',
