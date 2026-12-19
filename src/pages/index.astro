@@ -5,6 +5,7 @@ import ProductCard from '../components/ProductCard.astro';
 import CategoryStrip from '../components/CategoryStrip.astro';
 import CategoryBanner from '../components/CategoryBanner.astro';
 import GrainFilm from '../components/GrainFilm.astro';
+import FilmBackdrop from '../components/FilmBackdrop.astro';
 import { categoryHref } from '../data/kategorie';
 import { SITE } from '../config';
 import { products, type Product } from '../data/products';
@@ -142,17 +143,18 @@ const faq = [
   ))}
 
   <section class="grain on-forest" aria-labelledby="grain-h">
+    <FilmBackdrop av1="/film/sloje-1280.webm" mp4="/film/sloje-1280.mp4" />
     <div class="wrap">
       <header class="sec-center">
         <h2 id="grain-h" class="h-xl">Drewno z bliska</h2>
         <p>Lity dąb ma słoje, sęki i ciepło, którego płyta z okleiną nie podrobi.</p>
       </header>
-      <GrainFilm poster={sloje} alt="Słoje i sęki na blacie dębowego stolika kawowego – zbliżenie" video={{ av1: '/film/sloje-1280.webm', mp4: '/film/sloje-1280.mp4' }} />
+      <GrainFilm poster={sloje} alt="Słoje i sęki na blacie dębowego stolika kawowego – zbliżenie" />
       <ul class="why">
         <li><strong>Na pokolenia.</strong> Lity dąb nie rozwarstwia się jak płyta z okleiną. Porysowany blat można przeszlifować i odnowić.</li>
         <li><strong>Jedyny w swoim rodzaju.</strong> Słoje, sęki i naturalne krawędzie sprawiają, że nie ma dwóch takich samych mebli.</li>
         <li><strong>Na wymiar.</strong> Nie szukasz mebla, który „prawie pasuje”. Robimy go pod Twoje wnętrze.</li>
-        <li><strong>Bezpośrednio od stolarza.</strong> Rozmawiasz z osobą, która wykona mebel, bez pośredników.</li>
+        <li><strong>Bez pośredników.</strong> Rozmawiasz z rodziną, która robi Twój mebel – bez sklepu i pośredników.</li>
       </ul>
     </div>
   </section>
@@ -223,7 +225,7 @@ const faq = [
   .more { text-align: center; margin: clamp(24px, 3vw, 36px) 0 0; }
 
   /* ---------- Drewno z bliska ---------- */
-  .grain { background: var(--forest); color: #dfe6da; margin-top: clamp(72px, 10vw, 128px); padding: clamp(64px, 9vw, 120px) 0; }
+  .grain { position: relative; isolation: isolate; background: var(--forest); color: #dfe6da; margin-top: clamp(72px, 10vw, 128px); padding: clamp(64px, 9vw, 120px) 0; }
   .grain .h-xl { color: #fff; }
   .grain .sec-center p { color: #c9d3c4; }
   .why { list-style: none; margin: clamp(28px, 4vw, 48px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px var(--gap); }

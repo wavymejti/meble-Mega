@@ -1,0 +1,74 @@
+---
+// Dekoracyjne, przyciemnione tło filmowe pod nagłówkiem sekcji (słoje i wióry – klip AI).
+// To tylko faktura: aria-hidden, bez altu i bez podpisu, nie udaje nagrania naszego warsztatu ani konkretnego mebla.
+// Rodzic musi mieć position: relative i isolation: isolate (tło siedzi pod treścią na z-index -1).
+// Film gra tylko na szerszych ekranach; na telefonie, przy „ogranicz ruch” i przy oszczędzaniu danych
+// zostaje zwykłe tło sekcji i nic się nie pobiera.
+interface Props {
+  mp4: string;
+  av1?: string;
+}
+const { mp4, av1 } = Astro.props;
+---
+<div class="film-bg" aria-hidden="true">
+  <video muted loop playsinline preload="none" tabindex="-1" data-film-bg>
+    {av1 && <source src={av1} type='video/webm; codecs="av01.0.05M.08"' />}
+    <source src={mp4} type="video/mp4" />
+  </video>
+</div>
+<button class="film-bg-toggle" type="button" aria-label="Zatrzymaj animację tła" data-film-bg-toggle hidden>
+  <svg class="i-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor" /></svg>
+  <svg class="i-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
+</button>
+
+<script>
+  // - nic nie pobieramy przed zdarzeniem load (LCP to zdjęcie hero),
+  // - pobieranie zaczyna się ok. jeden ekran przed sekcją, odtwarzanie, gdy tło jest na ekranie, pauza poza nim,
+  // - przycisk pauzy pokazujemy dopiero, gdy film faktycznie gra (WCAG 2.2.2).
+  const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+  const posterOnly = () =>
+    matchMedia('(max-width: 760px)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches || conn?.saveData === true;
+  const afterLoad = document.readyState === 'complete' ? Promise.resolve() : new Promise((r) => addEventListener('load', r, { once: true }));
+
+  afterLoad.then(() => {
+    for (const box of document.querySelectorAll<HTMLElement>('.film-bg')) {
+      const v = box.querySelector<HTMLVideoElement>('[data-film-bg]');
+      const btn = box.parentElement?.querySelector<HTMLButtonElement>('[data-film-bg-toggle]');
+      if (!v || !btn) continue;
+      let userPaused = false;
+      const sync = () => {
+        const playing = !v.paused;
+        box.classList.toggle('is-playing', playing);
+        btn.classList.toggle('is-playing', playing);
+        btn.setAttribute('aria-label', playing ? 'Zatrzymaj animację tła' : 'Odtwórz animację tła');
+      };
+      v.addEventListener('play', sync);
+      v.addEventListener('pause', sync);
+      btn.addEventListener('click', () => {
+        if (v.paused) { userPaused = false; v.play(); } else { userPaused = true; v.pause(); }
+      });
+      new IntersectionObserver(([e], io) => {
+        if (e.isIntersecting && !posterOnly()) { v.preload = 'auto'; if (v.paused && v.readyState === 0) v.load(); io.disconnect(); }
+      }, { rootMargin: '100% 0px' }).observe(box);
+      new IntersectionObserver(([e]) => {
+        if (e.isIntersecting && !userPaused && !posterOnly()) {
+          v.play().then(() => { btn.hidden = false; }).catch(() => {});
+        } else if (!e.isIntersecting) v.pause();
+      }, { threshold: 0.25 }).observe(box);
+    }
+  });
+</script>
+
+<style>
+  .film-bg { position: absolute; inset: 0 0 auto 0; height: clamp(320px, 38vw, 560px); z-index: -1; overflow: hidden; pointer-events: none; }
+  video { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transition: opacity .8s; }
+  .film-bg.is-playing video { opacity: 1; }
+  /* Przyciemnienie zielenią: biały nagłówek i jasny akapit zachowują kontrast, a dół płynnie przechodzi w tło sekcji */
+  .film-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(31, 58, 46, .74) 0%, rgba(31, 58, 46, .82) 55%, var(--forest) 100%); }
+  .film-bg-toggle { position: absolute; top: 16px; right: 16px; z-index: 2; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid rgba(255, 255, 255, .55); border-radius: 50%; background: rgba(20, 34, 27, .55); color: #fff; cursor: pointer; }
+  .film-bg-toggle:focus-visible { outline-color: var(--oak-light); }
+  .i-play { display: none; }
+  .film-bg-toggle:not(.is-playing) .i-pause { display: none; }
+  .film-bg-toggle:not(.is-playing) .i-play { display: block; }
+  @media (max-width: 760px) { .film-bg, .film-bg-toggle { display: none; } }
+</style>
