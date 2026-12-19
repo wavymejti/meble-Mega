@@ -2,6 +2,7 @@
 import { Picture, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import QuoteForm from '../../components/QuoteForm.astro';
+import ProductCard from '../../components/ProductCard.astro';
 import { categoryHref, categoryPages } from '../../data/kategorie';
 import { SITE } from '../../config';
 import { products, categorySlug, type Product } from '../../data/products';
@@ -60,6 +61,11 @@ const breadcrumbs = {
   ],
 };
 
+// Powiększenia do podglądu zdjęć (otwierany w <dialog>)
+const fulls = await Promise.all(
+  product.photos.map((ph) => getImage({ src: ph.src, width: Math.min(1600, ph.src.width), format: 'webp' })),
+);
+
 // Najpierw meble z tej samej kategorii, potem pozostałe
 const others = [
   ...products.filter((p) => p.slug !== product.slug && p.category === product.category),
@@ -72,23 +78,26 @@ const others = [
     <div class="product">
       <div class="gallery">
         {product.photos.map((ph, i) => (
+          <button type="button" class="g-open" data-full={fulls[i].src} data-w={fulls[i].attributes.width} data-h={fulls[i].attributes.height} aria-label={`Powiększ zdjęcie: ${ph.alt}`}>
           <Picture src={ph.src} alt={ph.alt} formats={['avif', 'webp']} widths={i === 0 ? [700, 1200] : [400, 800]} sizes={i === 0 ? '(max-width: 900px) 100vw, 58vw' : '(max-width: 900px) 50vw, 29vw'} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} class:list={[i === 0 ? 'g-main' : 'g-thumb', { portrait: ph.src.height > ph.src.width }]} />
+          </button>
         ))}
       </div>
       <div class="product-info">
         <p class="product-cat"><a href={categoryHref(product.category)}>{product.category}</a></p>
         <h1>{product.name}</h1>
-        {product.description.map((d) => <p>{d}</p>)}
-        <ul class="ticks">{product.features.map((f) => <li>{f}</li>)}</ul>
-        <table class="specs">
-          <caption>Karta mebla</caption>
-          <tbody>{product.specs.map((s) => <tr><th scope="row">{s.label}</th><td>{s.value}</td></tr>)}</tbody>
-        </table>
+        <p>{product.description[0]}</p>
         <p class="price">{product.priceFrom ? `Cena od ${product.priceFrom.toLocaleString('pl-PL')} zł` : 'Cena ustalana indywidualnie – wycena bezpłatna'}</p>
         <div class="product-actions">
           <a class="btn" href="#wycena">Zapytaj o ten mebel</a>
           <a class="btn btn-line" href={`tel:${SITE.phone.replace(/\s/g, '')}`}>Zadzwoń: {SITE.phone}</a>
         </div>
+        {product.description.slice(1).map((d) => <p>{d}</p>)}
+        <ul class="ticks">{product.features.map((f) => <li>{f}</li>)}</ul>
+        <table class="specs">
+          <caption>Karta mebla</caption>
+          <tbody>{product.specs.map((s) => <tr><th scope="row">{s.label}</th><td>{s.value}</td></tr>)}</tbody>
+        </table>
         <ul class="assure">
           <li>Wymiar, wykończenie i nogi dopasujemy do Twojego wnętrza</li>
           <li>Cenę i termin znasz przed rozpoczęciem pracy</li>
@@ -106,7 +115,38 @@ const others = [
   </section>
 
   <section class="wrap section">
-    <h2>Zobacz też</h2>
-    <ul class="links">{others.map((p) => <li><a href={`/meble/${p.slug}/`}>{p.name}</a></li>)}</ul>
+    <div class="sec-head">
+      <h2>Zobacz też</h2>
+      <p><a href="/meble/">Wszystkie meble ({products.length})</a></p>
+    </div>
+    <div class="grid">
+      {others.slice(0, 3).map((p) => <ProductCard product={p} />)}
+    </div>
   </section>
+
+  <dialog class="lightbox" aria-label="Powiększone zdjęcie">
+    <img alt="" />
+    <form method="dialog"><button class="lb-close" aria-label="Zamknij powiększenie">×</button></form>
+  </dialog>
 </Base>
+
+<script>
+  // Podgląd zdjęć: Escape, kliknięcie w tło albo przycisk zamyka; fokus wraca na miniaturę.
+  const dlg = document.querySelector<HTMLDialogElement>('.lightbox');
+  const big = dlg?.querySelector('img');
+  let opener: HTMLElement | null = null;
+  if (dlg && big) {
+    document.querySelectorAll<HTMLButtonElement>('.g-open').forEach((b) =>
+      b.addEventListener('click', () => {
+        opener = b;
+        big.src = b.dataset.full ?? '';
+        big.width = Number(b.dataset.w);
+        big.height = Number(b.dataset.h);
+        big.alt = b.querySelector('img')?.alt ?? '';
+        dlg.showModal();
+      }),
+    );
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', () => opener?.focus());
+  }
+</script>

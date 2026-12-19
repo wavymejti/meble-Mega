@@ -70,10 +70,10 @@ const faq = [
     <ul class="cats" aria-label="Kategorie mebli">
       {productsByCategory.map((c) => <li><a href={categoryHref(c.name)}>{c.name}</a></li>)}
     </ul>
-    <div class="grid" style="margin-top: 36px">
+    <div class="grid mt-l">
       {featured.map((p) => <ProductCard product={p} />)}
     </div>
-    <p style="margin-top: 40px"><a class="btn btn-line" href="/meble/">Wszystkie meble ({products.length})</a></p>
+    <p class="mt-xl"><a class="btn btn-line" href="/meble/">Wszystkie meble ({products.length})</a></p>
   </section>
 
   <Planks />

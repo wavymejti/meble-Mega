@@ -36,7 +36,8 @@ body { margin: 0; font-family: var(--serif); font-size: 1.0625rem; line-height: 
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--oak-deep); text-underline-offset: 3px; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 3px solid var(--oak); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--oak-deep); outline-offset: 3px; }
+.on-forest :focus-visible, .planks-sec :focus-visible, .cta-band :focus-visible, .site-footer :focus-visible { outline-color: var(--oak-light); }
 /* Kotwice (#wycena, #jak-zamawiamy…) nie chowają się pod przyklejonym nagłówkiem */
 [id] { scroll-margin-top: 96px; }
 
@@ -193,8 +194,7 @@ p { margin: 0 0 1em; }
 .product { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 64px); margin-top: 16px; align-items: start; }
 .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r); }
-.gallery > :first-child { grid-column: 1 / -1; }
-.product-info { position: sticky; top: 96px; }
+.gallery > :first-child, .gallery > :last-child:nth-child(even) { grid-column: 1 / -1; }
 .product-cat { font-family: var(--sans); font-size: .95rem; margin: 0 0 6px; }
 .product-info h1 { font-size: clamp(2rem, 3.6vw, 2.8rem); }
 .specs { border-collapse: collapse; width: 100%; margin: 24px 0; font-family: var(--sans); font-size: .95rem; background: var(--paper); }
@@ -207,20 +207,33 @@ p { margin: 0 0 1em; }
 .assure li { padding: 6px 0 6px 26px; position: relative; }
 .assure li::before { content: ''; position: absolute; left: 2px; top: 13px; width: 10px; height: 6px; border-left: 2px solid var(--moss); border-bottom: 2px solid var(--moss); transform: rotate(-45deg); }
 .product-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-.links { padding-left: 20px; columns: 2 260px; }
+.product-info .product-actions { margin-bottom: 28px; }
+
+/* Podgląd zdjęć produktu */
+.g-open { display: block; width: 100%; padding: 0; border: 0; background: none; border-radius: var(--r); cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
+.lightbox { padding: 0; border: 0; background: transparent; max-width: 96vw; max-height: 92vh; overflow: visible; opacity: 1; transform: none; transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out); }
+.lightbox img { max-width: min(96vw, 1600px); max-height: 92vh; width: auto; height: auto; border-radius: var(--r); }
+.lightbox::backdrop { background: rgba(20, 30, 24, .88); transition: background-color 200ms var(--ease-out); }
+@starting-style {
+  .lightbox[open] { opacity: 0; transform: scale(0.97); }
+  .lightbox[open]::backdrop { background-color: rgba(20, 30, 24, 0); }
+}
+.lb-close { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(20, 30, 24, .75); color: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer; }
+.lb-close:focus-visible { outline-color: var(--oak-light); }
 .band { background: var(--paper); padding: clamp(48px, 7vw, 80px) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 
 /* ---------- Formularz i kontakt ---------- */
 .quote-form { background: var(--paper); padding: clamp(22px, 3vw, 32px); border-radius: var(--r); border: 1px solid var(--line); font-family: var(--sans); }
 .quote-form .footer-h { font-family: var(--serif); font-size: 1.4rem; color: var(--forest); font-weight: 500; }
 .field { margin-bottom: 16px; flex: 1; }
-.field-row { display: flex; gap: 16px; flex-wrap: wrap; }
+.field-row { display: flex; gap: 0 16px; flex-wrap: wrap; }
+.field-row .field { flex: 1 1 220px; }
 .field label { display: block; font-weight: 600; margin-bottom: 6px; }
 .opt { font-weight: 400; color: var(--muted); }
-.field input, .field select, .field textarea { width: 100%; padding: 12px; border: 1px solid #b8c2af; border-radius: var(--r); font: inherit; background: #fff; color: var(--steel); }
-.field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--oak); outline-offset: 0; border-color: var(--oak); }
+.field input, .field select, .field textarea { width: 100%; padding: 12px; border: 1px solid var(--moss); border-radius: var(--r); font: inherit; background: #fff; color: var(--steel); }
+.field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--oak-deep); outline-offset: 0; border-color: var(--oak-deep); }
 .consent { display: flex; gap: 10px; font-size: .92rem; margin: 6px 0 18px; align-items: flex-start; }
-.consent input { margin-top: 5px; accent-color: var(--forest); }
+.consent input { flex: none; width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--forest); }
 .form-note { font-size: .88rem; color: var(--muted); margin: 14px 0 0; }
 .contact { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
 .contact-box { font-style: normal; border-top: 2px solid var(--forest); padding-top: 18px; font-family: var(--sans); }
@@ -245,11 +258,11 @@ p { margin: 0 0 1em; }
   .hero-img { height: auto; min-height: 0; aspect-ratio: 4 / 3; }
   .steps { grid-template-columns: 1fr 1fr; }
   .steps li:nth-child(3) { padding-left: 0; border-left: 0; }
-  .product-info { position: static; }
 }
 @media (max-width: 760px) {
   .split, .product, .contact { grid-template-columns: 1fr; }
-  .facts { grid-template-columns: 1fr 1fr; }
+  .facts { grid-template-columns: 1fr; gap: 8px; }
+  .facts div { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
   .header-phone { display: none; }
   .site-header nav ul { gap: 4px 16px; }
   .steps { grid-template-columns: 1fr; }
@@ -257,4 +270,8 @@ p { margin: 0 0 1em; }
   .site-header { position: static; }
   [id] { scroll-margin-top: 16px; } /* nagłówek nie jest tu przyklejony */
 }
+.mt-m { margin-top: 32px; }
+.mt-l { margin-top: 36px; }
+.mt-xl { margin-top: 40px; }
+.muted { color: var(--muted); }
 .section.tight { padding-top: clamp(32px, 5vw, 48px); padding-bottom: clamp(32px, 5vw, 48px); }

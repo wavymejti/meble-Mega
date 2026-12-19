@@ -42,7 +42,7 @@ const otherCats = productsByCategory.filter((c) => c.name !== cat.name);
     <nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a> / <a href="/meble/">Meble</a> / <span>{cat.name}</span></nav>
     <h1>{cat.page.h1}</h1>
     {cat.page.intro.map((p, i) => <p class={i === 0 ? 'lead' : undefined}>{p}</p>)}
-    <div class="grid" style="margin-top: 36px">
+    <div class="grid mt-l">
       {cat.items.map((p, i) => <ProductCard product={p} eager={i < 2} />)}
     </div>
   </section>
