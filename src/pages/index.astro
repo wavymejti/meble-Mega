@@ -1,25 +1,84 @@
 ---
-import { categoryHref } from '../data/kategorie';
 import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import ProductCard from '../components/ProductCard.astro';
-import Planks from '../components/Planks.astro';
+import CategoryStrip from '../components/CategoryStrip.astro';
+import CategoryBanner from '../components/CategoryBanner.astro';
+import GrainFilm from '../components/GrainFilm.astro';
+import { categoryHref } from '../data/kategorie';
 import { SITE } from '../config';
-import { products, productsByCategory } from '../data/products';
+import { products, type Product } from '../data/products';
+import type { ImageMetadata } from 'astro';
 import hero from '../assets/meble/stol-debowy-jadalnia.jpg';
-import natura from '../assets/meble/parapet-drewniany-debowy-front.jpg';
+import rozsRozlozony from '../assets/meble/stol-rozsuwany-debowy-rozlozony.jpg';
+import biurkoCzarne from '../assets/meble/biurko-elektryczne-drewniane-czarne.jpg';
+import regalBok from '../assets/meble/regal-na-ksiazki-drewniany-bok.jpg';
+import witrynaFront from '../assets/meble/witryna-drewniana-szklana-front.jpg';
+import polkaSalon from '../assets/meble/polka-loft-drewniana-salon.jpg';
+import parapetFront from '../assets/meble/parapet-drewniany-debowy-front.jpg';
+import sloje from '../assets/meble/stolik-kawowy-blat-sloje.jpg';
 
-// Na stronie głównej pokazujemy wybór; pełna lista jest w katalogu
-const featuredSlugs = [
-  'stol-debowy-do-jadalni',
-  'biurko-elektryczne-z-drewnianym-blatem',
-  'regal-na-ksiazki-drewniany',
-  'stolik-kawowy-debowy-z-polka',
-  'witryna-drewniana-przeszklona',
-  'parapet-drewniany',
-];
-const featured = featuredSlugs.map((s) => products.find((p) => p.slug === s)!).filter(Boolean);
+const bySlug = (slug: string) => products.find((p) => p.slug === slug)!;
+const featured = bySlug('stol-debowy-do-jadalni');
 const tel = SITE.phone.replace(/\s/g, '');
+
+// Sekcje strony głównej. Każdy mebel występuje tu dokładnie raz (wyróżniony stół jest w hero).
+// Podtytuły skrócone z opisów kategorii w src/data/kategorie.ts – tylko prawda.
+const sections: {
+  id: string;
+  title: string;
+  sub: string;
+  banner: { href: string; label: string; images: { src: ImageMetadata; alt: string }[]; mobile?: ImageMetadata };
+  items: Product[];
+  more: { href: string; label: string };
+}[] = [
+  {
+    id: 'stoly',
+    title: 'Stoły i stoliki kawowe',
+    sub: 'Do jadalni, kuchni i salonu – także rozsuwane. Blat z szerokich lamel litego dębu, więc każdy stół wygląda trochę inaczej.',
+    banner: { href: categoryHref('Stoły'), label: 'Stoły dębowe na wymiar', images: [{ src: rozsRozlozony, alt: 'Rozsunięty stół z litego dębu widziany pod kątem' }] },
+    items: [bySlug('stol-rozsuwany-debowy'), bySlug('stolik-kawowy-debowy-z-polka')],
+    more: { href: categoryHref('Stoły'), label: 'Wszystkie stoły' },
+  },
+  {
+    id: 'biurka',
+    title: 'Biurka',
+    sub: 'Elektryczne z regulacją wysokości albo klasyczne z szufladą – zawsze z blatem z litego dębu, dopasowanym do pokoju i sprzętu.',
+    banner: { href: categoryHref('Biurka'), label: 'Biurka z litego dębu', images: [{ src: biurkoCzarne, alt: 'Dębowe biurko z regulacją wysokości na czarnym stelażu w domowym biurze' }] },
+    items: [bySlug('biurko-elektryczne-z-drewnianym-blatem'), bySlug('biurko-debowe-z-szuflada')],
+    more: { href: categoryHref('Biurka'), label: 'Wszystkie biurka' },
+  },
+  {
+    id: 'regaly',
+    title: 'Regały, witryny i szafki RTV',
+    sub: 'Grube dębowe półki nie uginają się pod książkami, a przeszklona witryna pokaże porcelanę bez zbierania kurzu.',
+    banner: {
+      href: categoryHref('Regały i witryny'),
+      label: 'Regały i witryny z litego dębu',
+      images: [
+        { src: regalBok, alt: 'Dębowy regał z książkami na czarnych metalowych nóżkach widziany z boku' },
+        { src: witrynaFront, alt: 'Witryna z litego dębu z filiżankami i dzbankiem za szkłem, widok z przodu' },
+      ],
+    },
+    items: [bySlug('regal-na-ksiazki-drewniany'), bySlug('witryna-drewniana-przeszklona'), bySlug('szafka-rtv-debowa')],
+    more: { href: categoryHref('Regały i witryny'), label: 'Wszystkie regały i witryny' },
+  },
+  {
+    id: 'polki',
+    title: 'Półki, parapety i zabudowy',
+    sub: 'Półki ścienne na stalowych wspornikach, parapety docięte pod wnękę okienną i zabudowy robione dokładnie na wymiar.',
+    banner: {
+      href: categoryHref('Półki i parapety'),
+      label: 'Półki i parapety dębowe',
+      images: [
+        { src: polkaSalon, alt: 'Półka ścienna w stylu loft nad szarą narożną kanapą w salonie' },
+        { src: parapetFront, alt: 'Dębowy parapet z roślinami i kotem na tle okna' },
+      ],
+    },
+    items: [bySlug('polka-loft-drewniana'), bySlug('parapet-drewniany'), bySlug('zabudowa-balkonu-drewniana')],
+    more: { href: categoryHref('Półki i parapety'), label: 'Wszystkie półki i parapety' },
+  },
+];
 
 const faq = [
   {
@@ -45,71 +104,77 @@ const faq = [
 ];
 ---
 <Base title={SITE.name}>
-  <section class="hero" aria-labelledby="hero-h">
-    <div class="hero-panel on-forest">
-      <h1 id="hero-h">Meble z litego dębu, robione ręcznie na wymiar</h1>
-      <p>Stoły, biurka, regały, półki i parapety z prawdziwego drewna. Robimy je w Wielkopolsce i wysyłamy do całej Polski.</p>
-      <div class="hero-cta">
-        <a class="btn" href="/kontakt/#wycena">Zamów bezpłatną wycenę</a>
-        <a class="btn btn-line" href="/meble/">Zobacz realizacje</a>
-      </div>
-      <dl class="facts">
-        <div><dt>Lity dąb</dt><dd>bez płyty i okleiny</dd></div>
-        <div><dt>Od {SITE.priceFrom} zł</dt><dd>wycena bezpłatna</dd></div>
-        <div><dt>Cała Polska</dt><dd>wysyłka albo odbiór osobisty</dd></div>
-      </dl>
-    </div>
-    <Picture src={hero} alt="Ręcznie robiony stół z litego dębu w jadalni z kominkiem" formats={['avif', 'webp']} widths={[700, 1100, 1600]} sizes="(max-width: 960px) 100vw, 58vw" loading="eager" fetchpriority="high" class="hero-img" />
-  </section>
+  <CategoryStrip />
 
-  <section class="wrap section" aria-labelledby="meble-h">
-    <div class="sec-head">
-      <h2 id="meble-h">Nasze realizacje</h2>
-      <p>Każdy z tych mebli zrobimy w Twoim wymiarze, z wybranym kolorem oleju i rodzajem nóg.</p>
-    </div>
-    <ul class="cats" aria-label="Kategorie mebli">
-      {productsByCategory.map((c) => <li><a href={categoryHref(c.name)}>{c.name}</a></li>)}
-    </ul>
-    <div class="grid mt-l">
-      {featured.map((p) => <ProductCard product={p} />)}
-    </div>
-    <p class="mt-xl"><a class="btn btn-line" href="/meble/">Wszystkie meble ({products.length})</a></p>
-  </section>
-
-  <Planks />
-
-  <section class="wrap section">
-    <div class="split">
-      <Picture src={natura} alt="Dębowy parapet z roślinami i kotem na tle okna" formats={['avif', 'webp']} widths={[600, 1000]} sizes="(max-width: 760px) 100vw, 50vw" class="rounded" />
-      <div>
-        <h2>Dlaczego lity dąb?</h2>
-        <ul class="ticks">
-          <li><strong>Na pokolenia.</strong> Lity dąb nie rozwarstwia się jak płyta z okleiną. Porysowany blat można przeszlifować i odnowić.</li>
-          <li><strong>Jedyny w swoim rodzaju.</strong> Słoje, sęki i naturalne krawędzie sprawiają, że nie ma dwóch takich samych mebli.</li>
-          <li><strong>Na wymiar.</strong> Nie szukasz mebla, który „prawie pasuje”. Robimy go pod Twoje wnętrze.</li>
-          <li><strong>Bezpośrednio od stolarza.</strong> Rozmawiasz z osobą, która wykona mebel, bez pośredników.</li>
+  <!-- Hero: wyróżniony mebel w karcie. Wszystko widoczne od razu, zdjęcie ładowane jako pierwsze. -->
+  <section class="wrap hero-wrap" aria-labelledby="hero-h">
+    <div class="hero-card">
+      <div class="hero-text">
+        <p class="eyebrow">Rodzinna stolarnia z Wielkopolski</p>
+        <h1 id="hero-h">Meble z litego dębu, robione ręcznie na wymiar</h1>
+        <p class="hero-feat">Na zdjęciu: {featured.name.charAt(0).toLowerCase() + featured.name.slice(1)}{featured.priceFrom && <>, <strong>od {featured.priceFrom.toLocaleString('pl-PL')} zł</strong></>}.</p>
+        <div class="hero-cta">
+          <a class="btn" href="/kontakt/#wycena">Bezpłatna wycena</a>
+          <a class="btn btn-line" href={`/meble/${featured.slug}/`}>Zobacz stół</a>
+        </div>
+        <ul class="hero-facts">
+          <li>Lity dąb, bez płyty i okleiny</li>
+          <li>Zwykle 2–3 tygodnie</li>
+          <li>Wysyłka w całej Polsce</li>
         </ul>
       </div>
+      <Picture src={hero} alt="Ręcznie robiony stół z litego dębu w jadalni z kominkiem" formats={['avif', 'webp']} widths={[600, 900, 1300, 1700]} sizes="(max-width: 900px) 100vw, 720px" loading="eager" fetchpriority="high" class="hero-photo" />
+    </div>
+  </section>
+
+  {sections.map((sec) => (
+    <section class="wrap cat-sec" id={sec.id} aria-labelledby={`${sec.id}-h`}>
+      <header class="sec-center">
+        <h2 id={`${sec.id}-h`} class="h-xl">{sec.title}</h2>
+        <p>{sec.sub}</p>
+      </header>
+      <CategoryBanner {...sec.banner} />
+      <div class="cat-grid">
+        {sec.items.map((p) => <ProductCard product={p} />)}
+      </div>
+      <p class="more"><a class="btn btn-line" href={sec.more.href}>{sec.more.label}</a></p>
+    </section>
+  ))}
+
+  <section class="grain on-forest" aria-labelledby="grain-h">
+    <div class="wrap">
+      <header class="sec-center">
+        <h2 id="grain-h" class="h-xl">Drewno z bliska</h2>
+        <p>Lity dąb ma słoje, sęki i ciepło, którego płyta z okleiną nie podrobi.</p>
+      </header>
+      <GrainFilm poster={sloje} alt="Słoje i sęki na blacie dębowego stolika kawowego – zbliżenie" />
+      <ul class="why">
+        <li><strong>Na pokolenia.</strong> Lity dąb nie rozwarstwia się jak płyta z okleiną. Porysowany blat można przeszlifować i odnowić.</li>
+        <li><strong>Jedyny w swoim rodzaju.</strong> Słoje, sęki i naturalne krawędzie sprawiają, że nie ma dwóch takich samych mebli.</li>
+        <li><strong>Na wymiar.</strong> Nie szukasz mebla, który „prawie pasuje”. Robimy go pod Twoje wnętrze.</li>
+        <li><strong>Bezpośrednio od stolarza.</strong> Rozmawiasz z osobą, która wykona mebel, bez pośredników.</li>
+      </ul>
     </div>
   </section>
 
   <section class="band" id="jak-zamawiamy" aria-labelledby="zam-h">
     <div class="wrap">
-      <div class="sec-head">
-        <h2 id="zam-h">Jak zamawiamy</h2>
+      <header class="sec-center">
+        <h2 id="zam-h" class="h-xl">Jak zamawiamy</h2>
         <p>Cenę i termin znasz, zanim zaczniemy pracę. Wycena do niczego nie zobowiązuje.</p>
-      </div>
+      </header>
       <ol class="steps">
         <li><strong>Rozmowa</strong><span>Zadzwoń lub napisz: jaki mebel, jaki wymiar, gdzie ma stać. Zdjęcie wnętrza bardzo pomaga.</span></li>
         <li><strong>Bezpłatna wycena</strong><span>Ustalamy szczegóły – drewno, wykończenie, nogi – i podajemy cenę oraz termin.</span></li>
         <li><strong>Wykonanie</strong><span>Mebel powstaje ręcznie w naszym warsztacie, z litego dębu.</span></li>
         <li><strong>Wysyłka lub odbiór</strong><span>Wysyłamy w całej Polsce albo umawiamy odbiór w Poznaniu lub Jarocinie.</span></li>
       </ol>
+      <p class="more"><a class="btn" href="/kontakt/#wycena">Zamów bezpłatną wycenę</a></p>
     </div>
   </section>
 
   <section class="wrap section narrow" aria-labelledby="faq-h">
-    <h2 id="faq-h">Najczęstsze pytania</h2>
+    <h2 id="faq-h" class="h-xl">Najczęstsze pytania</h2>
     <div class="faq">
       {faq.map((f) => (
         <details>
@@ -133,3 +198,58 @@ const faq = [
     </div>
   </section>
 </Base>
+
+<style>
+  /* ---------- Hero: karta z wyróżnionym meblem ---------- */
+  .hero-wrap { padding-top: clamp(20px, 3vw, 36px); }
+  .hero-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); background: #fff; border-radius: var(--r-l); overflow: hidden; min-height: min(78svh, 640px); }
+  .hero-text { padding: clamp(28px, 4.5vw, 64px); display: flex; flex-direction: column; justify-content: center; }
+  .eyebrow { font-family: var(--sans); font-size: .9rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--moss); margin: 0 0 14px; }
+  h1 { font-size: clamp(2.2rem, 3.6vw, 3.2rem); }
+  .hero-feat { font-size: 1.15rem; color: var(--muted); max-width: 36ch; }
+  .hero-feat strong { color: var(--forest); font-weight: 600; white-space: nowrap; }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin: 8px 0 28px; }
+  .hero-facts { list-style: none; margin: 0; padding: 18px 0 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px 22px; font-family: var(--sans); font-size: .9rem; color: var(--muted); }
+  .hero-facts li { position: relative; padding-left: 14px; }
+  .hero-facts li::before { content: ''; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--oak); }
+  .hero-card :global(.hero-photo) { width: 100%; height: 100%; object-fit: cover; }
+
+  /* ---------- Sekcje kategorii: tytuł → baner → karty → „wszystkie” ---------- */
+  .cat-sec { padding-top: clamp(64px, 9vw, 120px); }
+  .sec-center { text-align: center; max-width: 760px; margin: 0 auto clamp(24px, 3vw, 40px); }
+  .sec-center p { color: var(--muted); font-size: 1.12rem; margin: 0 auto; max-width: 56ch; }
+  .h-xl { font-size: clamp(2rem, 4.6vw, 3.5rem); margin-bottom: .3em; }
+  .cat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--gap); margin-top: var(--gap); }
+  .more { text-align: center; margin: clamp(24px, 3vw, 36px) 0 0; }
+
+  /* ---------- Drewno z bliska ---------- */
+  .grain { background: var(--forest); color: #dfe6da; margin-top: clamp(72px, 10vw, 128px); padding: clamp(64px, 9vw, 120px) 0; }
+  .grain .h-xl { color: #fff; }
+  .grain .sec-center p { color: #c9d3c4; }
+  .why { list-style: none; margin: clamp(28px, 4vw, 48px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px var(--gap); }
+  .why li { border-top: 1px solid rgba(255, 255, 255, .2); padding-top: 16px; }
+  .why strong { display: block; color: var(--oak-light); font-weight: 500; font-size: 1.25rem; margin-bottom: 6px; }
+
+  /* ---------- Jak zamawiamy ---------- */
+  .band { padding: clamp(64px, 9vw, 120px) 0; }
+
+  @media (max-width: 960px) {
+    .why { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 900px) {
+    .hero-card { grid-template-columns: 1fr; min-height: 0; }
+    .hero-card :global(picture) { order: -1; }
+    .hero-card :global(.hero-photo) { aspect-ratio: 4 / 3; height: auto; }
+  }
+  @media (max-width: 760px) {
+    .hero-wrap { padding-left: 0; padding-right: 0; padding-top: 0; }
+    .hero-card { border-radius: 0; }
+    .sec-center { text-align: left; }
+    .more { text-align: left; }
+    .why { grid-template-columns: 1fr; }
+    /* Karty mebli: przewijane w bok jak na telefonie, widać brzeg następnej */
+    .cat-grid { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin-left: calc(-1 * var(--gap)); margin-right: calc(-1 * var(--gap)); padding: 0 var(--gap) 8px; scroll-padding: 0 var(--gap); scrollbar-width: none; }
+    .cat-grid::-webkit-scrollbar { display: none; }
+    .cat-grid > :global(.card) { flex: 0 0 84%; scroll-snap-align: start; }
+  }
+</style>

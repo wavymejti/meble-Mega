@@ -12,10 +12,17 @@ const tel = SITE.phone.replace(/\s/g, '');
 ---
 <header class="site-header">
   <div class="wrap header-inner">
-    <a href="/" class="logo" aria-label={`${SITE.name} – strona główna`}>
-      <Logo />
-      <span>{SITE.name}</span>
-    </a>
+    <!-- Na telefonie przyklejony jest tylko ten rząd (logo, Zadzwoń, Wycena); menu pod nim odjeżdża -->
+    <div class="header-bar">
+      <a href="/" class="logo" aria-label={`${SITE.name} – strona główna`}>
+        <Logo />
+        <span>{SITE.name}</span>
+      </a>
+      <div class="header-actions">
+        <a class="header-phone" href={`tel:${tel}`} aria-label={`Zadzwoń: ${SITE.phone}`}><span class="long">{SITE.phone}</span><span class="short">Zadzwoń</span></a>
+        <a class="btn btn-small" href="/kontakt/#wycena"><span class="long">Bezpłatna wycena</span><span class="short">Wycena</span></a>
+      </div>
+    </div>
     <nav aria-label="Menu główne">
       <ul>
         {links.map((l) => (
@@ -23,31 +30,30 @@ const tel = SITE.phone.replace(/\s/g, '');
         ))}
       </ul>
     </nav>
-    <!-- Na telefonie: jeden rząd z logo, menu pod spodem -->
-    <div class="header-actions">
-      <a class="header-phone" href={`tel:${tel}`} aria-label={`Zadzwoń: ${SITE.phone}`}><span class="long">{SITE.phone}</span><span class="short">Zadzwoń</span></a>
-      <a class="btn btn-small" href="/kontakt/#wycena"><span class="long">Bezpłatna wycena</span><span class="short">Wycena</span></a>
-    </div>
   </div>
 </header>
 
 <style>
-  nav { margin-left: auto; }
-  .header-actions { display: flex; align-items: center; gap: 24px; margin-left: auto; }
+  /* Desktop: logo | menu | telefon + wycena w jednym rzędzie, cały nagłówek przyklejony */
+  .header-bar { display: contents; }
+  .logo { order: 0; }
+  nav { order: 1; margin-left: auto; }
+  .header-actions { order: 2; display: flex; align-items: center; gap: 24px; margin-left: auto; }
   .logo span { white-space: nowrap; }
   .short { display: none; }
   .header-phone { font-family: var(--sans); color: var(--steel); text-decoration: none; }
 
   @media (max-width: 760px) {
-    .header-inner { display: grid; grid-template-columns: auto auto; justify-content: space-between; gap: 6px 12px; padding-top: 12px; padding-bottom: 4px; }
+    /* Nagłówek i jego wnętrze „znikają” z układu, więc pasek przykleja się do całej strony */
+    .site-header, .header-inner { display: contents; }
+    .header-bar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px var(--gap); background: var(--sage); border-bottom: 1px solid var(--line); }
+    nav { margin: 0; padding: 0 var(--gap); border-bottom: 1px solid var(--line); }
     .logo { font-size: 1.15rem; gap: 8px; }
     .logo :global(svg) { width: 30px; height: 30px; }
-    .header-actions { margin-left: 0; }
-    nav { grid-column: 1 / -1; grid-row: 2; margin-left: 0; }
     nav ul { justify-content: space-between; gap: 0 12px; }
     /* Wyższe pola dotyku dla linków menu */
     nav a:not(.btn) { display: inline-block; padding: 10px 0; }
-    .header-actions { gap: 8px; }
+    .header-actions { gap: 8px; margin-left: 0; }
     .header-phone, .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 12px; font-family: var(--sans); font-size: .92rem; }
     .header-phone { border: 1px solid var(--forest); border-radius: var(--r); color: var(--forest); text-decoration: none; }
     .long { display: none; }
@@ -60,7 +66,7 @@ const tel = SITE.phone.replace(/\s/g, '');
   @media (max-width: 340px) {
     .logo { font-size: .95rem; }
     .logo :global(svg) { width: 26px; height: 26px; }
-    .header-inner { column-gap: 8px; }
+    .header-bar { gap: 8px; }
     .header-actions { gap: 6px; }
     .header-phone, .btn { padding: 0 8px; font-size: .85rem; }
     nav ul { font-size: .88rem; gap: 0 8px; }
