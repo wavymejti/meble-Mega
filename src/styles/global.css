@@ -100,6 +100,7 @@ p { margin: 0 0 1em; }
 .card-body { padding-top: 16px; }
 .card h3 { font-size: 1.35rem; margin-bottom: 6px; }
 .card p { color: var(--muted); margin-bottom: 10px; }
+.card-price { font-weight: 600; color: var(--forest); margin: 0 0 8px; }
 .card-meta { display: flex; gap: 6px 16px; flex-wrap: wrap; font-family: var(--sans); font-size: .88rem; color: var(--muted); margin: 0; }
 .card-meta span + span { padding-left: 16px; border-left: 1px solid var(--line); }
 

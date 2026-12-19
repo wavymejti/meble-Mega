@@ -12,6 +12,7 @@ const time = product.specs.find((s) => s.label === 'Czas realizacji')?.value;
     <div class="card-body">
       <h3>{product.name}</h3>
       <p>{product.short}</p>
+      {product.priceFrom && <p class="card-price">od {product.priceFrom.toLocaleString('pl-PL')} zł</p>}
       <p class="card-meta">
         <span>{product.category}</span>
         {time && <span>Czas realizacji: {time}</span>}
