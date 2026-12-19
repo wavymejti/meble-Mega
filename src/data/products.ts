@@ -107,7 +107,7 @@ const list: Product[] = [
       { label: 'Wykończenie', value: 'Olejowosk naturalny' },
       { label: 'Czas realizacji', value: 'ok. 4–6 tygodni' },
     ],
-    priceFrom: 3900,
+    priceFrom: 1799,
     photos: [
       { src: stolJadalnia, alt: 'Dębowy stół na czarnych metalowych nogach w jadalni z kominkiem' },
       { src: stolDetal, alt: 'Zbliżenie na narożnik grubego blatu stołu z litego dębu' },
@@ -166,7 +166,7 @@ const list: Product[] = [
       { label: 'Wykończenie', value: 'Olejowosk naturalny' },
       { label: 'Czas realizacji', value: 'ok. 4–6 tygodni' },
     ],
-    priceFrom: 3490,
+    priceFrom: 2099,
     photos: [
       { src: rtvBok, alt: 'Szafka RTV z litego dębu z drzwiczkami i otwartymi półkami' },
       { src: rtvFront, alt: 'Dębowa szafka RTV na metalowych nóżkach widziana z przodu' },
@@ -199,7 +199,7 @@ const list: Product[] = [
       { label: 'Wykończenie', value: 'Olejowosk naturalny' },
       { label: 'Czas realizacji', value: 'ok. 5–7 tygodni' },
     ],
-    priceFrom: 5900,
+    priceFrom: 2299,
     photos: [
       { src: rozsJadalnia, alt: 'Duży dębowy stół na czarnych stalowych nogach w jadalni z krzesłami' },
       { src: rozsDostawka, alt: 'Dębowy stół z wysuniętą dostawką po prawej stronie blatu' },
@@ -230,7 +230,7 @@ const list: Product[] = [
       { label: 'Kolor stelaża', value: 'czarny lub biały' },
       { label: 'Czas realizacji', value: 'ok. 3–5 tygodni' },
     ],
-    priceFrom: 2590,
+    priceFrom: 1499,
     material: 'Lite drewno dębowe, stal',
     photos: [
       { src: biurkoStelaz, alt: 'Biurko elektryczne z dębowym blatem na czarnym stelażu, z monitorem i fotelem' },
@@ -264,7 +264,7 @@ const list: Product[] = [
       { label: 'Wykończenie', value: 'Olejowosk naturalny' },
       { label: 'Czas realizacji', value: 'ok. 3–5 tygodni' },
     ],
-    priceFrom: 2290,
+    priceFrom: 1099,
     photos: [
       { src: biurkoSz, alt: 'Biurko z litego dębu z wysuniętą szufladą przy oknie' },
       { src: biurkoSzFront, alt: 'Dębowe biurko z szufladą i zwężanymi nogami widziane z przodu' },
@@ -295,7 +295,7 @@ const list: Product[] = [
       { label: 'Wykończenie', value: 'Olejowosk naturalny' },
       { label: 'Czas realizacji', value: 'ok. 4–6 tygodni' },
     ],
-    priceFrom: 3990,
+    priceFrom: 2999,
     photos: [
       { src: regal, alt: 'Regał na książki z litego dębu z otwartymi półkami i szafką na dole' },
       { src: regalBok, alt: 'Dębowy regał z książkami na czarnych metalowych nóżkach widziany z boku' },
@@ -325,7 +325,7 @@ const list: Product[] = [
       { label: 'Wykończenie', value: 'Olejowosk naturalny' },
       { label: 'Czas realizacji', value: 'ok. 5–7 tygodni' },
     ],
-    priceFrom: 4990,
+    priceFrom: 3299,
     material: 'Lite drewno dębowe, szkło',
     photos: [
       { src: witryna, alt: 'Dębowa witryna z przeszkleniem i porcelaną na szklanych półkach w salonie' },
