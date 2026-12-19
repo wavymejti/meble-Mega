@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import twardeSpacje from './integrations/twarde-spacje.mjs';
 import { SITE } from './src/config.ts';
 
 export default defineConfig({
@@ -10,5 +11,6 @@ export default defineConfig({
     sitemap({
       filter: (page) => !page.includes('/dziekujemy/'),
     }),
+    twardeSpacje(),
   ],
 });
