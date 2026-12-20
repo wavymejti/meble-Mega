@@ -1,0 +1,247 @@
+---
+/**
+ * Panel dla taty: przy każdym meblu zdjęcie i pola do wpisania prawdziwych danych.
+ * Wpisy zapisują się w telefonie (localStorage), a przycisk „Wyślij” wysyła je e-mailem przez Web3Forms.
+ * Strona jest ukryta: noindex, poza sitemapą, bez linków z reszty strony.
+ */
+import { Picture } from 'astro:assets';
+import { products } from '../data/products';
+import { SITE } from '../config';
+
+const spec = (p: (typeof products)[number], label: string) =>
+  p.specs.find((s) => s.label === label)?.value ?? '';
+---
+
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Panel mebli – Meble Mega</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style>
+      :root {
+        --forest: #1f3a2e; --sage: #e6eae1; --paper: #f7f8f4; --oak: #b9824a;
+        --oak-deep: #7a4e24; --steel: #23241f; --muted: #5a6152; --line: #c9d1c1;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; font: 18px/1.5 system-ui, -apple-system, sans-serif; background: var(--sage); color: var(--steel); }
+      header { background: var(--forest); color: #fff; padding: 20px 16px; }
+      header h1 { margin: 0 0 6px; font-size: 1.4rem; }
+      header p { margin: 0; opacity: .9; font-size: 1rem; }
+      main { max-width: 720px; margin: 0 auto; padding: 16px; }
+      .help { background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+      .help ol { margin: 8px 0 0; padding-left: 22px; }
+      .progress { font-weight: 600; margin: 0 0 16px; }
+      details { background: #fff; border-radius: 12px; margin-bottom: 14px; overflow: hidden; }
+      summary { list-style: none; display: flex; gap: 12px; align-items: center; padding: 12px; cursor: pointer; }
+      summary::-webkit-details-marker { display: none; }
+      summary picture img { width: 96px; height: 72px; object-fit: cover; border-radius: 8px; display: block; }
+      summary .t { flex: 1; font-weight: 600; line-height: 1.3; }
+      summary .st { font-size: .85rem; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: var(--paper); color: var(--muted); white-space: nowrap; }
+      details.done summary .st { background: var(--forest); color: #fff; }
+      .body { padding: 0 14px 18px; }
+      .big img { width: 100%; height: auto; border-radius: 8px; display: block; margin-bottom: 12px; }
+      fieldset { border: 0; padding: 0; margin: 0 0 14px; }
+      legend, label > span { display: block; font-weight: 600; margin-bottom: 4px; }
+      .hint { color: var(--muted); font-size: .9rem; font-weight: 400; }
+      .row { display: grid; grid-template-columns: 1fr auto 1fr auto; gap: 8px; align-items: center; }
+      input[type=text], input[type=number], textarea {
+        width: 100%; font: inherit; padding: 12px; border: 2px solid var(--line); border-radius: 8px; background: #fff;
+      }
+      input:focus, textarea:focus { outline: 3px solid var(--oak); outline-offset: 1px; }
+      textarea { min-height: 90px; }
+      label { display: block; margin-bottom: 14px; }
+      .radios { display: flex; gap: 10px; flex-wrap: wrap; }
+      .radios label { display: flex; gap: 8px; align-items: center; margin: 0; padding: 10px 14px; border: 2px solid var(--line); border-radius: 8px; background: #fff; }
+      .radios input { width: 22px; height: 22px; }
+      .done-box { display: flex; gap: 10px; align-items: center; padding: 12px; background: var(--paper); border-radius: 8px; font-weight: 600; }
+      .done-box input { width: 26px; height: 26px; }
+      .send { position: sticky; bottom: 0; background: var(--sage); padding: 12px 0 16px; }
+      button { font: inherit; font-weight: 700; width: 100%; padding: 16px; border: 0; border-radius: 10px; background: var(--oak); color: var(--steel); cursor: pointer; }
+      button.second { background: #fff; border: 2px solid var(--forest); color: var(--forest); margin-top: 8px; }
+      #msg { margin: 10px 0 0; font-weight: 600; min-height: 1.5em; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Meble na stronie – dane do uzupełnienia</h1>
+      <p>Dla każdego mebla wpisz prawdziwe wymiary, cenę i wykończenie.</p>
+    </header>
+    <main>
+      <div class="help">
+        <strong>Jak to działa:</strong>
+        <ol>
+          <li>Kliknij mebel, żeby go otworzyć.</li>
+          <li>Popraw lub wpisz dane. Wszystko zapisuje się samo, możesz skończyć później.</li>
+          <li>Na końcu zaznacz „Gotowe” i kliknij <strong>Wyślij do Mateusza</strong> na dole.</li>
+        </ol>
+      </div>
+      <p class="progress" id="progress"></p>
+
+      <form id="panel">
+        {products.map((p) => (
+          <details data-slug={p.slug}>
+            <summary>
+              <Picture src={p.photos[0].src} alt="" formats={['webp']} widths={[192]} sizes="96px" loading="lazy" />
+              <span class="t">{p.name}</span>
+              <span class="st">do zrobienia</span>
+            </summary>
+            <div class="body">
+              <div class="big">
+                <Picture src={p.photos[0].src} alt={p.photos[0].alt} formats={['webp']} widths={[700]} sizes="(max-width: 720px) 100vw, 700px" loading="lazy" />
+              </div>
+
+              <label><span>Nazwa mebla</span>
+                <input type="text" name="nazwa" value={p.name} /></label>
+
+              <fieldset><legend>Długość / szerokość (cm) <span class="hint">od – do</span></legend>
+                <div class="row"><input type="number" inputmode="numeric" name="szer_od" /><span>do</span><input type="number" inputmode="numeric" name="szer_do" /><span>cm</span></div></fieldset>
+              <fieldset><legend>Głębokość (cm) <span class="hint">od – do</span></legend>
+                <div class="row"><input type="number" inputmode="numeric" name="gl_od" /><span>do</span><input type="number" inputmode="numeric" name="gl_do" /><span>cm</span></div></fieldset>
+              <fieldset><legend>Wysokość (cm) <span class="hint">od – do</span></legend>
+                <div class="row"><input type="number" inputmode="numeric" name="wys_od" /><span>do</span><input type="number" inputmode="numeric" name="wys_do" /><span>cm</span></div></fieldset>
+              <label><span>Grubość blatu (cm) <span class="hint">jeśli dotyczy</span></span>
+                <input type="text" inputmode="decimal" name="blat" /></label>
+
+              <label><span>Cena od (zł)</span>
+                <input type="number" inputmode="numeric" name="cena" value={p.priceFrom ?? ''} /></label>
+              <label><span>Wykończenie</span>
+                <input type="text" name="wykonczenie" value={spec(p, 'Wykończenie')} /></label>
+              <label><span>Materiał</span>
+                <input type="text" name="material" value={spec(p, 'Materiał')} /></label>
+              <label><span>Czas realizacji</span>
+                <input type="text" name="czas" value={spec(p, 'Czas realizacji')} /></label>
+
+              <fieldset><legend>Czy mebel na zdjęciu wygląda tak, jak go robisz?</legend>
+                <div class="radios">
+                  <label><input type="radio" name={`zdjecie-${p.slug}`} value="tak" />Tak</label>
+                  <label><input type="radio" name={`zdjecie-${p.slug}`} value="nie" />Nie, coś się różni</label>
+                </div></fieldset>
+
+              <label><span>Uwagi <span class="hint">co jeszcze trzeba wiedzieć, np. inne kolory, nogi, dopłaty</span></span>
+                <textarea name="uwagi"></textarea></label>
+
+              <label class="done-box"><input type="checkbox" name="gotowe" />Gotowe – sprawdziłem ten mebel</label>
+            </div>
+          </details>
+        ))}
+
+        <div class="send">
+          <button type="button" id="send">Wyślij do Mateusza</button>
+          <button type="button" class="second" id="copy">Skopiuj jako tekst</button>
+          <p id="msg" role="status"></p>
+        </div>
+      </form>
+    </main>
+
+    <script define:vars={{ key: SITE.web3formsKey }}>
+      const KEY = 'meble-mega-panel-v1';
+      const data = JSON.parse(localStorage.getItem(KEY) || '{}');
+      const cards = [...document.querySelectorAll('details[data-slug]')];
+
+      const fieldsOf = (card) => [...card.querySelectorAll('input, textarea')];
+      const nameOf = (el) => (el.type === 'radio' ? 'zdjecie' : el.name);
+
+      // Wczytaj zapisane wartości
+      for (const card of cards) {
+        const saved = data[card.dataset.slug];
+        if (!saved) continue;
+        for (const el of fieldsOf(card)) {
+          const v = saved[nameOf(el)];
+          if (v === undefined) continue;
+          if (el.type === 'checkbox') el.checked = v === true;
+          else if (el.type === 'radio') el.checked = el.value === v;
+          else el.value = v;
+        }
+      }
+
+      const collect = (card) => {
+        const o = {};
+        for (const el of fieldsOf(card)) {
+          if (el.type === 'checkbox') o[el.name] = el.checked;
+          else if (el.type === 'radio') { if (el.checked) o.zdjecie = el.value; }
+          else o[el.name] = el.value.trim();
+        }
+        return o;
+      };
+
+      const refresh = () => {
+        let done = 0;
+        for (const card of cards) {
+          const ok = card.querySelector('[name=gotowe]').checked;
+          card.classList.toggle('done', ok);
+          card.querySelector('.st').textContent = ok ? 'gotowe' : 'do zrobienia';
+          if (ok) done++;
+        }
+        document.getElementById('progress').textContent = `Gotowe: ${done} z ${cards.length} mebli`;
+      };
+
+      document.getElementById('panel').addEventListener('input', (e) => {
+        const card = e.target.closest('details[data-slug]');
+        if (!card) return;
+        data[card.dataset.slug] = collect(card);
+        localStorage.setItem(KEY, JSON.stringify(data));
+        refresh();
+      });
+      refresh();
+
+      const range = (a, b) => (a && b ? `${a}–${b} cm` : a || b ? `${a || b} cm` : '—');
+      const asText = () =>
+        cards
+          .map((card) => {
+            const o = collect(card);
+            return [
+              `■ ${o.nazwa}  [${card.dataset.slug}]${o.gotowe ? '  ✔ gotowe' : ''}`,
+              `  Długość/szerokość: ${range(o.szer_od, o.szer_do)}`,
+              `  Głębokość: ${range(o.gl_od, o.gl_do)}`,
+              `  Wysokość: ${range(o.wys_od, o.wys_do)}`,
+              `  Grubość blatu: ${o.blat || '—'}`,
+              `  Cena od: ${o.cena ? o.cena + ' zł' : '—'}`,
+              `  Wykończenie: ${o.wykonczenie || '—'}`,
+              `  Materiał: ${o.material || '—'}`,
+              `  Czas realizacji: ${o.czas || '—'}`,
+              `  Zdjęcie zgodne z meblem: ${o.zdjecie || '—'}`,
+              `  Uwagi: ${o.uwagi || '—'}`,
+            ].join('\n');
+          })
+          .join('\n\n');
+
+      const msg = document.getElementById('msg');
+
+      document.getElementById('send').addEventListener('click', async (e) => {
+        const btn = e.currentTarget;
+        btn.disabled = true;
+        msg.textContent = 'Wysyłanie…';
+        try {
+          const r = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({
+              access_key: key,
+              subject: 'Panel mebli – dane od taty',
+              from_name: 'Panel mebli',
+              message: asText(),
+              dane_json: JSON.stringify(Object.fromEntries(cards.map((c) => [c.dataset.slug, collect(c)]))),
+            }),
+          });
+          const j = await r.json();
+          msg.textContent = j.success ? 'Wysłane! Mateusz dostał wszystko e-mailem.' : 'Nie udało się wysłać. Spróbuj jeszcze raz albo kliknij „Skopiuj jako tekst” i wyślij SMS-em.';
+        } catch {
+          msg.textContent = 'Brak internetu. Wpisy są zapisane – spróbuj wysłać później.';
+        }
+        btn.disabled = false;
+      });
+
+      document.getElementById('copy').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(asText());
+          msg.textContent = 'Skopiowane. Wklej w SMS-ie, WhatsAppie albo w e-mailu.';
+        } catch {
+          msg.textContent = 'Nie udało się skopiować.';
+        }
+      });
+    </script>
+  </body>
+</html>
