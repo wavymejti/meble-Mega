@@ -221,9 +221,9 @@ const list: Product[] = [
     ],
     priceFrom: 2299,
     photos: [
+      { src: rozsRozlozony, alt: 'Rozsunięty stół z litego dębu widziany pod kątem' },
       { src: rozsJadalnia, alt: 'Duży dębowy stół na czarnych stalowych nogach w jadalni z krzesłami' },
       { src: rozsDostawka, alt: 'Dębowy stół z wysuniętą dostawką po prawej stronie blatu' },
-      { src: rozsRozlozony, alt: 'Rozsunięty stół z litego dębu widziany pod kątem' },
     ],
   },
   {
