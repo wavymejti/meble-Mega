@@ -20,11 +20,11 @@ export interface CategoryPage {
 const pages: Partial<Record<Category, CategoryPage>> = {
   Stoły: {
     h1: 'Stoły dębowe na wymiar',
-    title: 'Stoły dębowe na wymiar z litego drewna',
+    title: 'Stoły dębowe na wymiar, lity dąb',
     description:
       'Stoły z litego dębu do jadalni i kuchni, robione ręcznie na wymiar – także rozsuwane. Odbiór w Poznaniu lub Jarocinie, wysyłka w całej Polsce.',
     intro: [
-      'Robimy stoły do jadalni i kuchni z litego drewna dębowego – bez płyty i okleiny. Blat sklejamy z szerokich lamel, więc widać na nim naturalne słoje i sęki, a każdy stół wygląda trochę inaczej.',
+      'Robimy stoły do jadalni i kuchni z litego dębu – bez płyty i okleiny. Blat sklejamy z szerokich lamel, więc widać na nim naturalne słoje i sęki, a każdy stół wygląda trochę inaczej.',
       'Długość, szerokość, grubość blatu, kolor oleju i rodzaj nóg dobieramy do Twojego wnętrza. Jeśli na co dzień potrzebujesz mniejszego stołu, a od święta większego, zrobimy wersję rozsuwaną z dostawką z tego samego drewna.',
     ],
   },

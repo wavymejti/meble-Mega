@@ -90,7 +90,7 @@ const list: Product[] = [
     short:
       'Stół z litego dębu z grubym blatem i czarnymi stalowymi nogami w kształcie litery U. Robiony na wymiar do jadalni i kuchni.',
     description: [
-      'Masywny stół do jadalni z blatu z litego drewna dębowego, sklejanego z szerokich lamel. Naturalny rysunek słojów i sęków sprawia, że każdy egzemplarz jest jedyny w swoim rodzaju.',
+      'Masywny stół do jadalni z blatu z litego dębu, sklejanego z szerokich lamel. Naturalny rysunek słojów i sęków sprawia, że każdy egzemplarz jest jedyny w swoim rodzaju.',
       'Blat osadzamy na solidnych stalowych nogach w kształcie litery U, malowanych proszkowo na czarno. Połączenie ciepłego drewna i surowego metalu pasuje zarówno do nowoczesnych, jak i klasycznych wnętrz.',
       'Wymiary, grubość blatu, kolor oleju i kształt nóg dobieramy do Twojego wnętrza.',
     ],
@@ -148,7 +148,7 @@ const list: Product[] = [
     name: 'Szafka RTV z litego dębu',
     category: 'Szafki RTV i komody',
     short:
-      'Niska szafka RTV z litego drewna dębowego z drzwiczkami, otwartymi półkami i metalowymi nóżkami. Wymiar na zamówienie.',
+      'Niska szafka RTV z litego dębu z drzwiczkami, otwartymi półkami i metalowymi nóżkami. Wymiar na zamówienie.',
     description: [
       'Szafka pod telewizor wykonana w całości z litego dębu. Łączy zamykane schowki z otwartymi półkami na sprzęt, książki i dekoracje.',
       'Fronty mają widoczny, żywy rysunek drewna, a całość stoi na smukłych, czarnych metalowych nóżkach, dzięki czemu mebel wygląda lekko.',
