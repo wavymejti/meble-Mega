@@ -37,6 +37,17 @@ import biurkoSzFront from '../assets/meble/biurko-debowe-z-szuflada-front.jpg';
 import biurkoSzBok from '../assets/meble/biurko-debowe-z-szuflada-bok.jpg';
 import biurkoSzProwadnice from '../assets/meble/biurko-debowe-szuflada-prowadnice.jpg';
 
+import komodaG from '../assets/meble/komoda-debowa-z-galkami.jpg';
+import komodaGBok from '../assets/meble/komoda-debowa-z-galkami-bok.jpg';
+import komodaGSzuflady from '../assets/meble/komoda-debowa-z-galkami-szuflady.jpg';
+import komodaM from '../assets/meble/komoda-debowa-masywna.jpg';
+import komodaMBok from '../assets/meble/komoda-debowa-masywna-bok.jpg';
+import komodaMSkos from '../assets/meble/komoda-debowa-masywna-skos.jpg';
+import komodaMBlat from '../assets/meble/komoda-debowa-masywna-blat.jpg';
+import stolV from '../assets/meble/stol-debowy-skosne-nogi.jpg';
+import stolVDetal from '../assets/meble/stol-debowy-skosne-nogi-detal.jpg';
+import stolVJadalnia from '../assets/meble/stol-debowy-skosne-nogi-jadalnia.jpg';
+
 /** Kolejność kategorii = kolejność na stronie. */
 export const categories = [
   'Stoły',
@@ -392,6 +403,97 @@ const list: Product[] = [
       { src: parapet, alt: 'Gruby dębowy parapet z doniczkami nad grzejnikiem' },
       { src: parapetBok, alt: 'Parapet z litego dębu widziany z boku – grubość deski' },
       { src: parapetFront, alt: 'Dębowy parapet z roślinami i kotem na tle okna' },
+    ],
+  },
+  {
+    slug: 'stol-debowy-na-skosnych-nogach',
+    name: 'Stół dębowy na skośnych stalowych nogach',
+    category: 'Stoły',
+    short:
+      'Stół z litego dębu na czarnych stalowych nogach ustawionych skośnie w kształt litery V. Robiony na wymiar do jadalni i kuchni.',
+    description: [
+      'Stół do jadalni z grubym blatem z litego dębu, sklejanym z szerokich lamel. Na blacie widać naturalne słoje i sęki, więc każdy egzemplarz wygląda trochę inaczej.',
+      'Każda noga to dwa stalowe płaskowniki zbiegające się ku dołowi w kształt litery V, malowane proszkowo na czarno. Skośne nogi dodają stołowi lekkości i zostawiają wygodne miejsce na krzesła.',
+      'Wymiary, grubość blatu i odcień wykończenia dobieramy do Twojego wnętrza.',
+    ],
+    features: [
+      'Gruby blat z litego dębu',
+      'Skośne stalowe nogi w kształcie litery V',
+      'Wykończenie twardym woskiem olejnym Osmo',
+      'Wymiar na zamówienie',
+    ],
+    specs: [
+      { label: 'Materiał', value: 'Lity dąb, stal' },
+      { label: 'Przykładowy wymiar', value: '180 × 90 cm, wys. 76 cm' },
+      { label: 'Wykończenie', value: 'Wosk twardy olejny Osmo' },
+      { label: 'Czas realizacji', value: 'ok. 2–3 tygodnie' },
+    ],
+    priceFrom: 1899,
+    photos: [
+      { src: stolV, alt: 'Stół z litego dębu na czarnych skośnych nogach z krzesłami w jadalni' },
+      { src: stolVDetal, alt: 'Stalowe nogi stołu w kształcie litery V pod grubym dębowym blatem' },
+      { src: stolVJadalnia, alt: 'Dębowy stół na skośnych nogach przy oknie w jadalni' },
+    ],
+  },
+  {
+    slug: 'komoda-debowa-z-galkami',
+    name: 'Komoda dębowa z szufladami i mosiężnymi gałkami',
+    category: 'Szafki RTV i komody',
+    short:
+      'Komoda z litego dębu z trzema szufladami, dwiema szafkami i mosiężnymi gałkami, na skośnych drewnianych nóżkach. Wymiar na zamówienie.',
+    description: [
+      'Komoda w całości z litego dębu. Na środku ma trzy szuflady, a po bokach dwie szafki zamykane drzwiczkami. Fronty dobieramy tak, żeby rysunek słojów był dobrze widoczny.',
+      'Małe okrągłe gałki w kolorze mosiądzu i skośne drewniane nóżki nadają jej lekki wygląd w stylu lat 60.',
+      'Szerokość, wysokość i podział na szuflady i szafki dopasujemy do Twojego pokoju.',
+    ],
+    features: [
+      'Korpus i fronty z litego dębu',
+      'Trzy szuflady i dwie szafki',
+      'Mosiężne gałki',
+      'Skośne nóżki z dębu',
+    ],
+    specs: [
+      { label: 'Materiał', value: 'Lity dąb' },
+      { label: 'Przykładowy wymiar', value: '160 × 45 cm, wys. 85 cm' },
+      { label: 'Wykończenie', value: 'Wosk twardy olejny Osmo' },
+      { label: 'Czas realizacji', value: 'ok. 2–3 tygodnie' },
+    ],
+    priceFrom: 3299,
+    photos: [
+      { src: komodaG, alt: 'Komoda z litego dębu z trzema szufladami, dwiema szafkami i mosiężnymi gałkami' },
+      { src: komodaGBok, alt: 'Dębowa komoda na skośnych nóżkach przy oknie' },
+      { src: komodaGSzuflady, alt: 'Fronty szuflad dębowej komody z wyraźnym rysunkiem słojów' },
+    ],
+  },
+  {
+    slug: 'komoda-debowa-masywna',
+    name: 'Masywna komoda dębowa z czarnymi uchwytami',
+    category: 'Szafki RTV i komody',
+    short:
+      'Masywna komoda z litego dębu z grubym blatem, trzema szufladami, dwiema szafkami i czarnymi uchwytami. Wymiar na zamówienie.',
+    description: [
+      'Komoda z litego dębu o mocnej, prostej formie. Gruby blat wystaje lekko poza korpus, a nogi są przedłużeniem grubych narożnych słupków.',
+      'Trzy szuflady na środku i dwie szafki po bokach mają długie czarne metalowe uchwyty, które dobrze kontrastują z jasnym dębem.',
+      'Szerokość, wysokość i podział frontów dopasujemy do Twojego wnętrza.',
+    ],
+    features: [
+      'Gruby blat z litego dębu',
+      'Trzy szuflady i dwie szafki',
+      'Czarne metalowe uchwyty',
+      'Solidna konstrukcja na narożnych słupkach',
+    ],
+    specs: [
+      { label: 'Materiał', value: 'Lity dąb, stal' },
+      { label: 'Przykładowy wymiar', value: '170 × 45 cm, wys. 85 cm' },
+      { label: 'Wykończenie', value: 'Wosk twardy olejny Osmo' },
+      { label: 'Czas realizacji', value: 'ok. 2–3 tygodnie' },
+    ],
+    priceFrom: 3599,
+    photos: [
+      { src: komodaM, alt: 'Masywna komoda z litego dębu z czarnymi uchwytami' },
+      { src: komodaMBok, alt: 'Dębowa komoda z grubym blatem widziana z boku' },
+      { src: komodaMSkos, alt: 'Komoda z litego dębu z trzema szufladami i dwiema szafkami' },
+      { src: komodaMBlat, alt: 'Zbliżenie na gruby dębowy blat komody i czarny uchwyt szuflady' },
     ],
   },
   {

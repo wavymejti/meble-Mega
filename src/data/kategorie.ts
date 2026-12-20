@@ -38,6 +38,16 @@ const pages: Partial<Record<Category, CategoryPage>> = {
       'Robimy dwa rodzaje biurek: z blatem dębowym na elektrycznym stelażu do pracy na siedząco i na stojąco oraz klasyczne biurka w całości z drewna, z szufladą. Szerokość i głębokość blatu dopasujemy do pokoju i sprzętu.',
     ],
   },
+  'Szafki RTV i komody': {
+    h1: 'Komody i szafki RTV z litego dębu',
+    title: 'Komody i szafki RTV z litego dębu na wymiar',
+    description:
+      'Komody z szufladami i szafki RTV z litego dębu, robione ręcznie na wymiar. Odbiór w Poznaniu lub Jarocinie, wysyłka w całej Polsce.',
+    intro: [
+      'Komody i szafki pod telewizor robimy w całości z litego dębu – korpus, fronty i blat. Na frontach dobrze widać naturalny rysunek słojów.',
+      'Szerokość, wysokość, liczbę szuflad i szafek oraz rodzaj uchwytów dopasujemy do Twojego pokoju. Komodę, szafkę RTV i regał możemy zrobić w jednym stylu, żeby tworzyły komplet.',
+    ],
+  },
   'Regały i witryny': {
     h1: 'Regały i witryny z litego dębu',
     title: 'Regały na książki i witryny z litego dębu',

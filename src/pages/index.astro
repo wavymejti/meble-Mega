@@ -18,6 +18,7 @@ import witrynaFront from '../assets/meble/witryna-drewniana-szklana-front.jpg';
 import polkaSalon from '../assets/meble/polka-loft-drewniana-salon.jpg';
 import parapetFront from '../assets/meble/parapet-drewniany-debowy-front.jpg';
 import sloje from '../assets/meble/stolik-kawowy-blat-sloje.jpg';
+import komodaMasywna from '../assets/meble/komoda-debowa-masywna.jpg';
 
 const bySlug = (slug: string) => products.find((p) => p.slug === slug)!;
 const featured = bySlug('stol-debowy-do-jadalni');
@@ -38,7 +39,7 @@ const sections: {
     title: 'Stoły i stoliki kawowe',
     sub: 'Do jadalni, kuchni i salonu – także rozsuwane. Blat z szerokich lamel litego dębu, więc każdy stół wygląda trochę inaczej.',
     banner: { href: categoryHref('Stoły'), label: 'Stoły dębowe na wymiar', images: [{ src: rozsRozlozony, alt: 'Rozsunięty stół z litego dębu widziany pod kątem' }] },
-    items: [bySlug('stol-rozsuwany-debowy'), bySlug('stolik-kawowy-debowy-z-polka')],
+    items: [bySlug('stol-rozsuwany-debowy'), bySlug('stol-debowy-na-skosnych-nogach'), bySlug('stolik-kawowy-debowy-z-polka')],
     more: { href: categoryHref('Stoły'), label: 'Wszystkie stoły' },
   },
   {
@@ -51,7 +52,7 @@ const sections: {
   },
   {
     id: 'regaly',
-    title: 'Regały, witryny i szafki RTV',
+    title: 'Regały i witryny',
     sub: 'Grube dębowe półki nie uginają się pod książkami, a przeszklona witryna pokaże porcelanę bez zbierania kurzu.',
     banner: {
       href: categoryHref('Regały i witryny'),
@@ -61,8 +62,16 @@ const sections: {
         { src: witrynaFront, alt: 'Witryna z litego dębu z filiżankami i dzbankiem za szkłem, widok z przodu' },
       ],
     },
-    items: [bySlug('regal-na-ksiazki-drewniany'), bySlug('witryna-drewniana-przeszklona'), bySlug('szafka-rtv-debowa')],
+    items: [bySlug('regal-na-ksiazki-drewniany'), bySlug('witryna-drewniana-przeszklona')],
     more: { href: categoryHref('Regały i witryny'), label: 'Wszystkie regały i witryny' },
+  },
+  {
+    id: 'komody',
+    title: 'Komody i szafki RTV',
+    sub: 'Szuflady, szafki i półki pod telewizor z litego dębu. Szerokość i podział frontów dopasujemy do Twojego pokoju.',
+    banner: { href: categoryHref('Szafki RTV i komody'), label: 'Komody i szafki RTV z litego dębu', images: [{ src: komodaMasywna, alt: 'Masywna komoda z litego dębu z czarnymi uchwytami' }] },
+    items: [bySlug('komoda-debowa-z-galkami'), bySlug('komoda-debowa-masywna'), bySlug('szafka-rtv-debowa')],
+    more: { href: categoryHref('Szafki RTV i komody'), label: 'Wszystkie komody i szafki RTV' },
   },
   {
     id: 'polki',
