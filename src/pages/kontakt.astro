@@ -16,7 +16,7 @@ import { SITE } from '../config';
           <strong>{SITE.name}</strong><br />
           {SITE.address.street && <>{SITE.address.street}<br /></>}
           {SITE.address.postalCode} {SITE.address.city}<br /><br />
-          Telefon: <a href={`tel:${SITE.phone.replace(/\s/g, '')}`}>{SITE.phone}</a> (codziennie 8:00–22:00)<br />
+          Telefon: <a href={`tel:${SITE.phone.replace(/\s/g, '')}`}>{SITE.phone}</a> ({SITE.hours})<br />
           {SITE.email && <>E-mail: <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br /></>}
           <br />
           {SITE.shipping}<br />
