@@ -25,7 +25,7 @@ const pages: Partial<Record<Category, CategoryPage>> = {
       'Stoły z litego dębu do jadalni i kuchni, robione ręcznie na wymiar – także rozsuwane. Odbiór w Poznaniu lub Jarocinie, wysyłka w całej Polsce.',
     intro: [
       'Robimy stoły do jadalni i kuchni z litego dębu – bez płyty i okleiny. Blat sklejamy z szerokich lamel, więc widać na nim naturalne słoje i sęki, a każdy stół wygląda trochę inaczej.',
-      'Długość, szerokość, grubość blatu, kolor oleju i rodzaj nóg dobieramy do Twojego wnętrza. Jeśli na co dzień potrzebujesz mniejszego stołu, a od święta większego, zrobimy wersję rozsuwaną z dostawką z tego samego drewna.',
+      'Długość, szerokość, grubość blatu, odcień wykończenia i rodzaj nóg dobieramy do Twojego wnętrza. Jeśli na co dzień potrzebujesz mniejszego stołu, a od święta większego, zrobimy wersję rozsuwaną z dostawką z tego samego drewna.',
     ],
   },
   Biurka: {
@@ -55,7 +55,7 @@ const pages: Partial<Record<Category, CategoryPage>> = {
       'Dębowe półki ścienne w stylu loft i parapety z litego dębu, docięte na wymiar. Ręczna robota, odbiór w Poznaniu lub Jarocinie, wysyłka w całej Polsce.',
     intro: [
       'Z grubych desek z litego dębu robimy półki ścienne na stalowych wspornikach oraz parapety wewnętrzne docięte dokładnie pod wnękę okienną.',
-      'Dąb wykańczamy olejem, który podkreśla słoje i chroni drewno, a porysowaną powierzchnię można po latach zeszlifować i odnowić. Długość, głębokość i grubość dobieramy do ściany lub okna.',
+      'Dąb wykańczamy twardym woskiem Osmo, który podkreśla słoje i chroni drewno, a porysowaną powierzchnię można po latach zeszlifować i odnowić. Długość, głębokość i grubość dobieramy do ściany lub okna.',
     ],
   },
 };
