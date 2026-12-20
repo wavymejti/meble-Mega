@@ -609,3 +609,8 @@ export const productsByCategory = categories
   .filter((c) => c.items.length > 0);
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
+
+/** Najniższa cena „od” spośród mebli z ceną – liczona sama, żeby „Ceny od …” i priceRange w Schema zgadzały się z kartami. */
+export const lowestPrice = Math.min(
+  ...products.map((p) => p.priceFrom).filter((n): n is number => typeof n === 'number'),
+);

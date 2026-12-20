@@ -8,7 +8,7 @@ import GrainFilm from '../components/GrainFilm.astro';
 import FilmBackdrop from '../components/FilmBackdrop.astro';
 import { categoryHref } from '../data/kategorie';
 import { SITE } from '../config';
-import { products, type Product } from '../data/products';
+import { products, lowestPrice, type Product } from '../data/products';
 import type { ImageMetadata } from 'astro';
 import hero from '../assets/meble/stol-debowy-jadalnia.jpg';
 import rozsRozlozony from '../assets/meble/stol-rozsuwany-debowy-rozlozony.jpg';
@@ -93,7 +93,7 @@ const sections: {
 const faq = [
   {
     q: 'Ile kosztuje mebel z litego dębu?',
-    a: `Ceny zaczynają się od ${SITE.priceFrom} zł. Ostateczna cena zależy głównie od wymiaru, grubości drewna, rodzaju nóg i wykończenia. Wycenę przygotowujemy bezpłatnie, zanim cokolwiek zamówisz.`,
+    a: `Ceny zaczynają się od ${lowestPrice} zł. Ostateczna cena zależy głównie od wymiaru, grubości drewna, rodzaju nóg i wykończenia. Wycenę przygotowujemy bezpłatnie, zanim cokolwiek zamówisz.`,
   },
   {
     q: 'Jak długo czeka się na mebel?',

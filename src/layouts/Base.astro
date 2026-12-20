@@ -1,5 +1,6 @@
 ---
 import { SITE } from '../config';
+import { lowestPrice } from '../data/products';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CookieBanner from '../components/CookieBanner.astro';
@@ -53,7 +54,7 @@ const business = {
     { '@type': 'Country', name: 'Polska' },
   ],
   openingHours: SITE.openingHoursSchema,
-  priceRange: `od ${SITE.priceFrom} zł`,
+  priceRange: `od ${lowestPrice} zł`,
   sameAs: [SITE.facebook, SITE.instagram].filter(Boolean),
 };
 ---

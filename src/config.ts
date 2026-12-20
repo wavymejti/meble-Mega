@@ -32,8 +32,6 @@ export const SITE = {
   hours: HOURS,
   openingHours: `Telefon: ${HOURS}`,
   openingHoursSchema: ['Mo-Su 08:00-22:00'],
-  // Najniższa cena mebla w zł (pokazywana jako "Ceny od …")
-  priceFrom: 699,
   // Sprzedawca i administrator danych.
   // Celowo osobno od SITE.address: ten adres NIE trafia do danych dla Google (Schema.org),
   // tylko do polityki prywatności i strony Kontakt.

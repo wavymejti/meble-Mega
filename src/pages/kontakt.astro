@@ -3,6 +3,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Base from '../layouts/Base.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import { SITE } from '../config';
+import { lowestPrice } from '../data/products';
 ---
 <Base title="Kontakt i bezpłatna wycena" description={`Zamów bezpłatną wycenę mebla z litego dębu. ${SITE.name}, ${SITE.address.city}. Tel. ${SITE.phone}.`}>
   <section class="wrap section">
@@ -21,7 +22,7 @@ import { SITE } from '../config';
           <br />
           {SITE.shipping}<br />
           {SITE.pickup}<br />
-          Ceny od {SITE.priceFrom} zł
+          Ceny od {lowestPrice} zł
         </address>
         <p class="form-note">Sprzedawca: {SITE.owner.name}, {SITE.owner.address}.</p>
       </div>
