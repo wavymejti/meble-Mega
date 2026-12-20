@@ -32,10 +32,10 @@ const pages: Partial<Record<Category, CategoryPage>> = {
     h1: 'Biurka z litego dębu na wymiar',
     title: 'Biurka z litego dębu na wymiar',
     description:
-      'Biurka z litego dębu na wymiar: elektryczne z regulacją wysokości albo klasyczne z szufladą. Ręczna robota, odbiór w Poznaniu, wysyłka w całej Polsce.',
+      'Biurka z litego dębu na wymiar: elektryczne z regulacją wysokości albo klasyczne z szufladami. Ręczna robota, odbiór w Poznaniu, wysyłka w całej Polsce.',
     intro: [
       'Biurko z litego dębu jest ciepłe w dotyku i dużo trwalsze od płyty z okleiną, a porysowany blat można po latach przeszlifować i odnowić.',
-      'Robimy dwa rodzaje biurek: z blatem dębowym na elektrycznym stelażu do pracy na siedząco i na stojąco oraz klasyczne biurka w całości z drewna, z szufladą. Szerokość i głębokość blatu dopasujemy do pokoju i sprzętu.',
+      'Robimy dwa rodzaje biurek: z blatem dębowym na elektrycznym stelażu do pracy na siedząco i na stojąco oraz klasyczne biurka w całości z drewna, z jedną lub dwiema szufladami. Szerokość i głębokość blatu dopasujemy do pokoju i sprzętu.',
     ],
   },
   'Szafki RTV i komody': {

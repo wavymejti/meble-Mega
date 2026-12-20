@@ -48,6 +48,10 @@ import stolV from '../assets/meble/stol-debowy-skosne-nogi.jpg';
 import stolVDetal from '../assets/meble/stol-debowy-skosne-nogi-detal.jpg';
 import stolVJadalnia from '../assets/meble/stol-debowy-skosne-nogi-jadalnia.jpg';
 
+import biurko2 from '../assets/meble/biurko-debowe-dwie-szuflady.jpg';
+import biurko2Front from '../assets/meble/biurko-debowe-dwie-szuflady-front.jpg';
+import biurko2Otwarte from '../assets/meble/biurko-debowe-dwie-szuflady-otwarte.jpg';
+
 /** Kolejność kategorii = kolejność na stronie. */
 export const categories = [
   'Stoły',
@@ -494,6 +498,36 @@ const list: Product[] = [
       { src: komodaMBok, alt: 'Dębowa komoda z grubym blatem widziana z boku' },
       { src: komodaMSkos, alt: 'Komoda z litego dębu z trzema szufladami i dwiema szafkami' },
       { src: komodaMBlat, alt: 'Zbliżenie na gruby dębowy blat komody i czarny uchwyt szuflady' },
+    ],
+  },
+  {
+    slug: 'biurko-debowe-z-dwiema-szufladami',
+    name: 'Biurko dębowe z dwiema szufladami na ramowych nogach',
+    category: 'Biurka',
+    short:
+      'Biurko z litego dębu z dwiema szufladami bez uchwytów i nogami z zamkniętych dębowych ram. Do domowego biura i pokoju ucznia.',
+    description: [
+      'Biurko w całości z litego dębu – blat, szuflady i nogi. Po obu stronach nogi tworzą zamkniętą prostokątną ramę, dzięki czemu biurko stoi stabilnie i ma prostą, nowoczesną formę.',
+      'Pod blatem są dwie szuflady bez wystających uchwytów, więc fronty tworzą gładką, jednolitą linię z widocznym rysunkiem drewna.',
+      'Szerokość i głębokość blatu, wysokość oraz liczbę szuflad dopasujemy do Twojego pokoju.',
+    ],
+    features: [
+      'Blat, szuflady i nogi z litego dębu',
+      'Dwie szuflady z gładkimi frontami',
+      'Nogi z zamkniętych dębowych ram',
+      'Wymiar na zamówienie',
+    ],
+    specs: [
+      { label: 'Materiał', value: 'Lity dąb' },
+      { label: 'Przykładowy wymiar', value: '120 × 60 cm, wys. 76 cm' },
+      { label: 'Wykończenie', value: 'Wosk twardy olejny Osmo' },
+      { label: 'Czas realizacji', value: 'ok. 2–3 tygodnie' },
+    ],
+    priceFrom: 1399,
+    photos: [
+      { src: biurko2, alt: 'Biurko z litego dębu z dwiema szufladami przy oknie' },
+      { src: biurko2Front, alt: 'Dębowe biurko z dwiema szufladami i nogami w kształcie ramy, widok z przodu' },
+      { src: biurko2Otwarte, alt: 'Dębowe biurko z wysuniętą szufladą' },
     ],
   },
   {
