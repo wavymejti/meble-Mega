@@ -1,6 +1,6 @@
 ---
 import { SITE } from '../config';
-import { lowestPrice } from '../data/products';
+import { lowestPrice, highestPrice } from '../data/products';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CookieBanner from '../components/CookieBanner.astro';
@@ -29,6 +29,7 @@ const ogImage = new URL(image, SITE.url).href;
 // Strona główna: najważniejsze frazy na początku, marka na końcu
 const fullTitle = title === SITE.name ? `Meble z litego dębu na wymiar – Poznań | ${SITE.name}` : `${title} | ${SITE.name}`;
 
+const sameAs = [SITE.facebook, SITE.instagram].filter(Boolean);
 const business = {
   '@context': 'https://schema.org',
   '@type': 'FurnitureStore',
@@ -54,8 +55,9 @@ const business = {
     { '@type': 'Country', name: 'Polska' },
   ],
   openingHours: SITE.openingHoursSchema,
-  priceRange: `od ${lowestPrice} zł`,
-  sameAs: [SITE.facebook, SITE.instagram].filter(Boolean),
+  priceRange: `${lowestPrice}–${highestPrice} zł`,
+  // sameAs tylko, gdy w config.ts są prawdziwe profile – bez pustej tablicy
+  ...(sameAs.length ? { sameAs } : {}),
 };
 ---
 <!doctype html>

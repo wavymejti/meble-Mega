@@ -614,3 +614,8 @@ export const getProduct = (slug: string) => products.find((p) => p.slug === slug
 export const lowestPrice = Math.min(
   ...products.map((p) => p.priceFrom).filter((n): n is number => typeof n === 'number'),
 );
+
+/** Najwyższa cena „od” – do priceRange w Schema („650–4500 zł”). */
+export const highestPrice = Math.max(
+  ...products.map((p) => p.priceFrom).filter((n): n is number => typeof n === 'number'),
+);
