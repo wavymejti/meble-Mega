@@ -3,6 +3,9 @@
 //  Miejsca oznaczone "UZUPEŁNIJ" to dane przykładowe.
 // =====================================================================
 
+// Godziny w jednym zapisie (brandbook: „codziennie 8:00–22:00”)
+const HOURS = 'codziennie 8:00–22:00';
+
 export const SITE = {
   // Adres strony. Po zakupie domeny zmień na np. "https://www.twojadomena.pl"
   url: 'https://meble-mega.pl',
@@ -26,7 +29,8 @@ export const SITE = {
   areaServed: 'Cała Polska',
   shipping: 'Wysyłka na terenie całej Polski',
   pickup: 'Odbiór osobisty: Poznań lub Jarocin',
-  openingHours: 'Telefon: codziennie 8:00–22:00',
+  hours: HOURS,
+  openingHours: `Telefon: ${HOURS}`,
   openingHoursSchema: ['Mo-Su 08:00-22:00'],
   // Najniższa cena mebla w zł (pokazywana jako "Ceny od …")
   priceFrom: 699,

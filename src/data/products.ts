@@ -76,12 +76,12 @@ export interface Product {
   description: string[];
   features: string[];
   specs: { label: string; value: string }[];
-  /** Cena "od" w zł (orientacyjna, rynkowa – do potwierdzenia z tatą). null = tylko wycena indywidualna. */
+  /** Cena "od" w zł (zatwierdzona przez właściciela). null = tylko wycena indywidualna. */
   priceFrom: number | null;
   photos: Photo[];
 }
 
-// UZUPEŁNIJ: wymiary, wykończenia, i ceny to wartości przykładowe – popraw na prawdziwe.
+// Ceny „od” są zatwierdzone. UZUPEŁNIJ: wymiary to wartości przykładowe, nazwa wykończenia (olejowosk / olej) do ustalenia.
 const list: Product[] = [
   {
     slug: 'stol-debowy-do-jadalni',
