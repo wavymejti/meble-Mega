@@ -1,0 +1,204 @@
+---
+/**
+ * Koszyk zapytań: działa jak koszyk sklepu, ale zamiast płatności wysyła zamówienie do potwierdzenia
+ * (przez Web3Forms, jak formularz wyceny). Koszyk jest zapisany w przeglądarce (localStorage „mm-koszyk”).
+ */
+import { getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+import { products } from '../data/products';
+
+const catalog = Object.fromEntries(
+  await Promise.all(
+    products
+      .filter((p) => p.priceFrom)
+      .map(async (p) => {
+        const img = await getImage({ src: p.photos[0].src, width: 240, format: 'webp' });
+        return [p.slug, { name: p.name, price: p.priceFrom, url: `/meble/${p.slug}/`, img: img.src }];
+      }),
+  ),
+);
+const redirect = new URL('/dziekujemy/?zamowienie=1', SITE.url).href;
+---
+<Base title="Koszyk" description="Twój koszyk w Meble Mega." noindex>
+  <section class="wrap section">
+    <h1>Koszyk</h1>
+
+    <div id="empty" class="empty" hidden>
+      <p class="lead">Koszyk jest pusty.</p>
+      <p><a class="btn" href="/meble/">Zobacz meble</a></p>
+    </div>
+
+    <div id="full" class="cart" hidden>
+      <div>
+        <ul id="items" class="items" aria-label="Meble w koszyku"></ul>
+        <p class="total">Razem <span>od <strong id="total"></strong> zł</span></p>
+        <p class="note">Każdy mebel robimy na wymiar, więc przed rozpoczęciem pracy potwierdzamy cenę, wymiar i termin. Teraz nic nie płacisz. Odpowiadamy tego samego dnia.</p>
+      </div>
+
+      <form class="quote-form order" action="https://api.web3forms.com/submit" method="POST" id="zamowienie">
+        <h2>Dane do zamówienia</h2>
+        <input type="hidden" name="access_key" value={SITE.web3formsKey} />
+        <input type="hidden" name="subject" value={`Zamówienie z koszyka – ${SITE.name}`} />
+        <input type="hidden" name="from_name" value={`Strona ${SITE.name}`} />
+        <input type="hidden" name="redirect" value={redirect} />
+        <input type="hidden" name="zamowienie" id="f-order" />
+        <input type="hidden" name="razem" id="f-total" />
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <div class="field">
+          <label for="o-name">Imię i nazwisko</label>
+          <input id="o-name" name="name" type="text" required autocomplete="name" />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="o-phone">Telefon</label>
+            <input id="o-phone" name="phone" type="tel" required autocomplete="tel" />
+          </div>
+          <div class="field">
+            <label for="o-email">E-mail</label>
+            <input id="o-email" name="email" type="email" required autocomplete="email" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="o-delivery">Dostawa</label>
+          <select id="o-delivery" name="dostawa">
+            <option>Wysyłka</option>
+            <option>Odbiór w Poznaniu</option>
+            <option>Odbiór w Jarocinie</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="o-city">Miejscowość <span class="opt">(do wyceny wysyłki)</span></label>
+          <input id="o-city" name="miejscowosc" type="text" autocomplete="address-level2" />
+        </div>
+        <div class="field">
+          <label for="o-msg">Uwagi <span class="opt">(opcjonalnie)</span></label>
+          <textarea id="o-msg" name="message" rows="3" placeholder="Np. termin, piętro, pytania o wykończenie."></textarea>
+        </div>
+        <label class="consent">
+          <input type="checkbox" name="zgoda" value="tak" required />
+          <span>Zgadzam się na przetwarzanie moich danych w celu potwierdzenia zamówienia. Szczegóły w <a href="/polityka-prywatnosci/">polityce prywatności</a>.</span>
+        </label>
+        <button class="btn" type="submit" data-label="Wyślij zamówienie do potwierdzenia">Wyślij zamówienie do potwierdzenia</button>
+        <p class="form-note">Po wysłaniu zadzwonimy albo odpiszemy z ostateczną ceną i terminem. Zamówienie jest wiążące dopiero, gdy je potwierdzisz.</p>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script is:inline define:vars={{ catalog }}>
+  const KEY = 'mm-koszyk';
+  const fmt = (n) => n.toLocaleString('pl-PL');
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]').filter((i) => catalog[i.slug]); } catch { return []; } };
+  const save = (c) => { localStorage.setItem(KEY, JSON.stringify(c)); window.dispatchEvent(new Event('mm-koszyk')); };
+  let cart = load();
+
+  const list = document.getElementById('items');
+  const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+
+  function render() {
+    document.getElementById('empty').hidden = cart.length > 0;
+    document.getElementById('full').hidden = cart.length === 0;
+    list.innerHTML = cart.map((it, i) => {
+      const p = catalog[it.slug];
+      return `<li class="item">
+        <a href="${p.url}" class="thumb"><img src="${p.img}" alt="" width="120" height="80" loading="lazy"></a>
+        <div class="info">
+          <a href="${p.url}" class="name">${esc(p.name)}</a>
+          <p class="each">od ${fmt(p.price)} zł / szt.</p>
+          <label class="note-label" for="n-${i}">Twój wymiar lub uwagi <span class="opt">(opcjonalnie)</span></label>
+          <input id="n-${i}" class="item-note" data-i="${i}" type="text" value="${esc(it.note || '')}" placeholder="Np. 200 × 90 cm">
+        </div>
+        <div class="qty" role="group" aria-label="Ilość: ${esc(p.name)}">
+          <button type="button" data-act="minus" data-i="${i}" aria-label="Mniej">−</button>
+          <output aria-live="polite">${it.qty}</output>
+          <button type="button" data-act="plus" data-i="${i}" aria-label="Więcej">+</button>
+        </div>
+        <p class="line">od ${fmt(p.price * it.qty)} zł</p>
+        <button type="button" class="remove" data-act="remove" data-i="${i}">Usuń</button>
+      </li>`;
+    }).join('');
+    const total = cart.reduce((s, it) => s + catalog[it.slug].price * it.qty, 0);
+    document.getElementById('total').textContent = fmt(total);
+    document.getElementById('f-total').value = `od ${fmt(total)} zł`;
+    document.getElementById('f-order').value = cart
+      .map((it) => `${it.qty} × ${catalog[it.slug].name} (od ${fmt(catalog[it.slug].price)} zł)${it.note ? ' – ' + it.note : ''}`)
+      .join('\n');
+  }
+
+  list.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-act]');
+    if (!b) return;
+    const i = Number(b.dataset.i);
+    if (b.dataset.act === 'plus') cart[i].qty = Math.min(20, cart[i].qty + 1);
+    if (b.dataset.act === 'minus') cart[i].qty = Math.max(1, cart[i].qty - 1);
+    if (b.dataset.act === 'remove') {
+      const p = catalog[cart[i].slug];
+      window.gtag?.('event', 'remove_from_cart', { currency: 'PLN', value: p.price, items: [{ item_id: cart[i].slug, item_name: p.name, price: p.price }] });
+      cart.splice(i, 1);
+    }
+    save(cart);
+    render();
+    if (b.dataset.act === 'remove') document.querySelector('.item .name, #empty a')?.focus();
+  });
+  list.addEventListener('input', (e) => {
+    const n = e.target.closest('.item-note');
+    if (!n) return;
+    cart[Number(n.dataset.i)].note = n.value.slice(0, 200);
+    save(cart);
+    const total = document.getElementById('f-order');
+    total.value = cart.map((it) => `${it.qty} × ${catalog[it.slug].name} (od ${fmt(catalog[it.slug].price)} zł)${it.note ? ' – ' + it.note : ''}`).join('\n');
+  });
+
+  render();
+
+  const form = document.getElementById('zamowienie');
+  const button = form.querySelector('button[type="submit"]');
+  const ga = (name) => window.gtag?.('event', name, {
+    currency: 'PLN',
+    value: cart.reduce((s, it) => s + catalog[it.slug].price * it.qty, 0),
+    items: cart.map((it) => ({ item_id: it.slug, item_name: catalog[it.slug].name, price: catalog[it.slug].price, quantity: it.qty })),
+  });
+  form.addEventListener('focusin', () => ga('begin_checkout'), { once: true });
+  form.addEventListener('submit', () => {
+    ga('generate_lead');
+    button.disabled = true;
+    button.textContent = 'Wysyłanie…';
+  });
+  window.addEventListener('pageshow', () => { button.disabled = false; button.textContent = button.dataset.label; });
+</script>
+
+<style>
+  .cart { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; margin-top: 24px; }
+  .items { list-style: none; padding: 0; margin: 0; border-top: 2px solid var(--forest); }
+  :global(.item) { display: grid; grid-template-columns: 120px 1fr auto; grid-template-areas: 'thumb info qty' 'thumb info line' 'thumb info remove'; gap: 4px 16px; padding: 18px 0; border-bottom: 1px solid var(--line); align-items: start; }
+  :global(.item .thumb) { grid-area: thumb; }
+  :global(.item .thumb img) { width: 120px; height: 80px; object-fit: cover; border-radius: var(--r); display: block; }
+  :global(.item .info) { grid-area: info; min-width: 0; }
+  :global(.item .name) { font-weight: 600; color: var(--forest); text-decoration: none; font-size: 1.08rem; }
+  :global(.item .name:hover) { text-decoration: underline; }
+  :global(.item .each) { margin: 2px 0 8px; color: var(--muted); font-family: var(--sans); font-size: .9rem; }
+  :global(.item .note-label) { display: block; font-family: var(--sans); font-size: .85rem; color: var(--muted); margin-bottom: 4px; }
+  :global(.item .item-note) { width: 100%; font: inherit; font-family: var(--sans); font-size: .95rem; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r); background: #fff; }
+  :global(.item .qty) { grid-area: qty; display: flex; align-items: center; border: 1px solid var(--line); border-radius: var(--r); background: #fff; }
+  :global(.item .qty button) { width: 40px; height: 40px; border: 0; background: none; font-size: 1.2rem; cursor: pointer; color: var(--forest); }
+  :global(.item .qty output) { min-width: 24px; text-align: center; font-family: var(--sans); font-weight: 600; }
+  :global(.item .line) { grid-area: line; margin: 6px 0 0; text-align: right; font-family: var(--sans); font-weight: 600; color: var(--forest); white-space: nowrap; }
+  :global(.item .remove) { grid-area: remove; justify-self: end; border: 0; background: none; padding: 6px 0; color: var(--oak-deep); text-decoration: underline; font-family: var(--sans); font-size: .9rem; cursor: pointer; }
+  .total { display: flex; justify-content: space-between; align-items: baseline; margin: 18px 0 8px; font-family: var(--sans); font-size: 1.1rem; }
+  .total span { font-size: 1.35rem; color: var(--forest); }
+  .note { color: var(--muted); font-size: .95rem; }
+  .order h2 { font-size: 1.5rem; margin-top: 0; }
+  .opt { color: var(--muted); font-weight: 400; }
+  .order button[disabled] { cursor: progress; opacity: .75; }
+  @media (max-width: 900px) {
+    .cart { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    :global(.item) { grid-template-columns: 88px 1fr; grid-template-areas: 'thumb info' 'qty line' 'remove remove'; }
+    :global(.item .thumb img) { width: 88px; height: 66px; }
+    :global(.item .line) { align-self: center; }
+    :global(.item .remove) { justify-self: start; }
+  }
+</style>

@@ -90,9 +90,19 @@ const others = [
         <p>{product.description[0]}</p>
         <p class="price">{product.priceFrom ? `Cena od ${product.priceFrom.toLocaleString('pl-PL')} zł` : 'Cena ustalana indywidualnie – wycena bezpłatna'}</p>
         <div class="product-actions">
-          <a class="btn" href="#wycena">Zapytaj o ten mebel</a>
-          <a class="btn btn-line" href={`tel:${SITE.phone.replace(/\s/g, '')}`}>Zadzwoń: {SITE.phone}</a>
+          {product.priceFrom ? (
+            <>
+              <button type="button" class="btn add-cart" data-slug={product.slug} data-name={product.name} data-price={product.priceFrom}>Dodaj do koszyka</button>
+              <a class="btn btn-line" href="#wycena">Zapytaj o ten mebel</a>
+            </>
+          ) : (
+            <>
+              <a class="btn" href="#wycena">Zapytaj o ten mebel</a>
+              <a class="btn btn-line" href={`tel:${SITE.phone.replace(/\s/g, '')}`}>Zadzwoń: {SITE.phone}</a>
+            </>
+          )}
         </div>
+        {product.priceFrom && <p class="cart-status" role="status"></p>}
         {product.description.slice(1).map((d) => <p>{d}</p>)}
         <ul class="ticks">{product.features.map((f) => <li>{f}</li>)}</ul>
         <table class="specs">
@@ -132,6 +142,28 @@ const others = [
 </Base>
 
 <script>
+  // Koszyk zapytań: dodanie mebla zapisuje go w przeglądarce, nagłówek pokazuje liczbę.
+  const add = document.querySelector<HTMLButtonElement>('.add-cart');
+  const status = document.querySelector<HTMLElement>('.cart-status');
+  if (add && status) {
+    add.addEventListener('click', () => {
+      const KEY = 'mm-koszyk';
+      let cart: { slug: string; qty: number; note?: string }[] = [];
+      try { cart = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch {}
+      const slug = add.dataset.slug!;
+      const found = cart.find((i) => i.slug === slug);
+      if (found) found.qty = Math.min(20, found.qty + 1);
+      else cart.push({ slug, qty: 1 });
+      localStorage.setItem(KEY, JSON.stringify(cart));
+      window.dispatchEvent(new Event('mm-koszyk'));
+      const price = Number(add.dataset.price);
+      (window as any).gtag?.('event', 'add_to_cart', { currency: 'PLN', value: price, items: [{ item_id: slug, item_name: add.dataset.name, price, quantity: 1 }] });
+      const n = found ? found.qty : 1;
+      status.innerHTML = `Dodano do koszyka${n > 1 ? ` (${n} szt.)` : ''}. <a href="/koszyk/">Przejdź do koszyka</a>`;
+      add.textContent = 'Dodaj kolejny';
+    });
+  }
+
   // Podgląd zdjęć: Escape, kliknięcie w tło albo przycisk zamyka; fokus wraca na miniaturę.
   const dlg = document.querySelector<HTMLDialogElement>('.lightbox');
   const big = dlg?.querySelector('img');

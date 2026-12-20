@@ -196,6 +196,7 @@ p { margin: 0 0 1em; }
 .assure li::before { content: ''; position: absolute; left: 2px; top: 13px; width: 10px; height: 6px; border-left: 2px solid var(--moss); border-bottom: 2px solid var(--moss); transform: rotate(-45deg); }
 .product-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .product-info .product-actions { margin-bottom: 28px; }
+.product-info .cart-status:not(:empty) { margin: -16px 0 24px; font-family: var(--sans); font-size: .95rem; }
 
 /* Podgląd zdjęć produktu */
 .g-open { display: block; width: 100%; padding: 0; border: 0; background: none; border-radius: var(--r); cursor: zoom-in; -webkit-tap-highlight-color: transparent; }

@@ -9,7 +9,7 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/dziekujemy/') && !page.includes('/panel/'),
+      filter: (page) => !page.includes('/dziekujemy/') && !page.includes('/panel/') && !page.includes('/koszyk/'),
     }),
     twardeSpacje(),
   ],

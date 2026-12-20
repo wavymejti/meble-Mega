@@ -10,6 +10,7 @@ import { SITE } from '../config';
     <p>Administratorem danych osobowych jest {SITE.owner.name}, prowadzący sprzedaż pod marką {SITE.name}, adres do korespondencji: {SITE.owner.address}{SITE.nip && `, NIP ${SITE.nip}`}. Kontakt: {SITE.email ? <a href={`mailto:${SITE.email}`}>{SITE.email}</a> : <a href={`tel:${SITE.phone.replace(/\s/g, '')}`}>tel. {SITE.phone}</a>}.</p>
     <h2>Jakie dane zbieramy i po co</h2>
     <p>Przez formularz wyceny zbieramy imię i nazwisko, adres e-mail, opcjonalnie numer telefonu oraz treść wiadomości. Używamy ich wyłącznie, aby odpowiedzieć na zapytanie i przygotować wycenę (art. 6 ust. 1 lit. a i b RODO).</p>
+    <p>Przy zamówieniu z koszyka zbieramy dodatkowo numer telefonu, sposób dostawy, miejscowość i listę wybranych mebli – po to, żeby potwierdzić z Tobą cenę, wymiar i termin. Zawartość koszyka jest zapisana tylko w pamięci Twojej przeglądarki (nie w pliku cookie) i znika po wysłaniu zamówienia.</p>
     <h2>Komu przekazujemy dane</h2>
     <p>Wiadomości z formularza są przesyłane przez usługę Web3Forms, która dostarcza je na naszą skrzynkę e-mail. Strona jest hostowana w Cloudflare. Nie sprzedajemy ani nie udostępniamy danych w celach marketingowych.</p>
     <h2>Jak długo przechowujemy dane</h2>

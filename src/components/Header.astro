@@ -20,7 +20,8 @@ const tel = SITE.phone.replace(/\s/g, '');
       </a>
       <div class="header-actions">
         <a class="header-phone" href={`tel:${tel}`} aria-label={`Zadzwoń: ${SITE.phone}`}><span class="long">{SITE.phone}</span><span class="short">Zadzwoń</span></a>
-        <a class="btn btn-small" href="/kontakt/#wycena"><span class="long">Bezpłatna wycena</span><span class="short">Wycena</span></a>
+        <a class="header-cart" href="/koszyk/" hidden>Koszyk <span class="cart-count"></span></a>
+        <a class="btn btn-small quote-btn" href="/kontakt/#wycena"><span class="long">Bezpłatna wycena</span><span class="short">Wycena</span></a>
       </div>
     </div>
     <nav aria-label="Menu główne">
@@ -32,6 +33,22 @@ const tel = SITE.phone.replace(/\s/g, '');
     </nav>
   </div>
 </header>
+<script is:inline>
+  // Licznik koszyka w nagłówku (koszyk zapytań, localStorage „mm-koszyk”)
+  (() => {
+    const link = document.querySelector('.header-cart');
+    const count = link && link.querySelector('.cart-count');
+    const update = () => {
+      let n = 0;
+      try { n = JSON.parse(localStorage.getItem('mm-koszyk') || '[]').reduce((s, i) => s + (i.qty || 0), 0); } catch {}
+      link.hidden = n === 0;
+      count.textContent = `(${n})`;
+      link.setAttribute('aria-label', `Koszyk: ${n} szt.`);
+      document.documentElement.classList.toggle('has-cart', n > 0);
+    };
+    if (link) { update(); window.addEventListener('mm-koszyk', update); window.addEventListener('storage', update); window.addEventListener('pageshow', update); }
+  })();
+</script>
 
 <style>
   /* Desktop: logo | menu | telefon + wycena w jednym rzędzie, cały nagłówek przyklejony */
@@ -42,6 +59,9 @@ const tel = SITE.phone.replace(/\s/g, '');
   .logo span { white-space: nowrap; }
   .short { display: none; }
   .header-phone { font-family: var(--sans); color: var(--steel); text-decoration: none; }
+  .header-cart { font-family: var(--sans); font-weight: 600; color: var(--forest); text-decoration: none; white-space: nowrap; }
+  .header-cart:hover { text-decoration: underline; }
+  .header-cart[hidden] { display: none; }
 
   @media (max-width: 760px) {
     /* Nagłówek i jego wnętrze „znikają” z układu, więc pasek przykleja się do całej strony */
@@ -57,6 +77,9 @@ const tel = SITE.phone.replace(/\s/g, '');
     .header-phone, .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 12px; font-family: var(--sans); font-size: .92rem; }
     .header-phone { border: 1px solid var(--forest); border-radius: var(--r); color: var(--forest); text-decoration: none; }
     .long { display: none; }
+    .header-cart { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 12px; border: 1px solid var(--forest); border-radius: var(--r); font-size: .92rem; }
+    /* Na telefonie, gdy coś jest w koszyku, zamiast „Wycena” pokazujemy koszyk */
+    :global(.has-cart) .quote-btn { display: none; }
     .short { display: inline; }
   }
   @media (max-width: 370px) {

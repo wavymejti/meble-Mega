@@ -7,6 +7,13 @@ const tel = SITE.phone.replace(/\s/g, '');
   <section class="wrap section narrow">
     <h1>Dziękujemy!</h1>
     <p class="lead">Twoje zapytanie dotarło do nas. Odpowiemy jeszcze dziś.</p>
+    <script is:inline>
+      // Po wysłaniu zamówienia z koszyka czyścimy koszyk i zmieniamy pierwsze zdanie
+      if (new URLSearchParams(location.search).has('zamowienie')) {
+        localStorage.removeItem('mm-koszyk');
+        document.querySelector('.lead').textContent = 'Twoje zamówienie dotarło do nas. Odpowiemy jeszcze dziś z ceną i terminem.';
+      }
+    </script>
 
     <h2>Co dalej</h2>
     <ol class="next">
