@@ -81,7 +81,7 @@ export interface Product {
   photos: Photo[];
 }
 
-// Ceny „od” są zatwierdzone. UZUPEŁNIJ: wymiary to wartości przykładowe, wykończenie: wosk twardy Osmo.
+// Ceny „od” są zatwierdzone. UZUPEŁNIJ: wymiary to wartości przykładowe, wykończenie: wosk twardy olejny Osmo.
 const list: Product[] = [
   {
     slug: 'stol-debowy-do-jadalni',
@@ -97,14 +97,14 @@ const list: Product[] = [
     features: [
       'Lity dąb – bez płyty i okleiny',
       'Wymiar dopasowany do pomieszczenia',
-      'Wykończenie twardym woskiem Osmo, łatwe do odświeżenia',
+      'Wykończenie twardym woskiem olejnym Osmo, łatwe do odświeżenia',
       'Stalowe nogi malowane proszkowo',
     ],
     specs: [
       { label: 'Materiał', value: 'Lity dąb, stal' },
       { label: 'Przykładowy wymiar', value: '180 × 90 cm, wys. 76 cm' },
       { label: 'Grubość blatu', value: 'ok. 4 cm' },
-      { label: 'Wykończenie', value: 'Wosk twardy Osmo' },
+      { label: 'Wykończenie', value: 'Wosk twardy olejny Osmo' },
       { label: 'Czas realizacji', value: 'ok. 2–3 tygodnie' },
     ],
     priceFrom: 1799,
@@ -121,7 +121,7 @@ const list: Product[] = [
       'Stolik kawowy z litego dębu z naturalną krawędzią, dolną półką i stalową ramą. Ręcznie wykonany do salonu.',
     description: [
       'Stolik kawowy z blatem z litego dębu, z zachowaną naturalną, nieregularną krawędzią drewna. Dolna półka z tego samego drewna daje miejsce na książki i czasopisma.',
-      'Konstrukcję tworzy prostokątna rama ze stali malowanej na czarno. Drewno wykańczamy twardym woskiem Osmo, który podkreśla słoje i chroni blat.',
+      'Konstrukcję tworzy prostokątna rama ze stali malowanej na czarno. Drewno wykańczamy twardym woskiem olejnym Osmo, który podkreśla słoje i chroni blat.',
       'Wykonujemy w dowolnym wymiarze – dopasujemy go do Twojej kanapy i salonu.',
     ],
     features: [
@@ -133,7 +133,7 @@ const list: Product[] = [
     specs: [
       { label: 'Materiał', value: 'Lity dąb, stal' },
       { label: 'Przykładowy wymiar', value: '120 × 60 cm, wys. 45 cm' },
-      { label: 'Wykończenie', value: 'Wosk twardy Osmo' },
+      { label: 'Wykończenie', value: 'Wosk twardy olejny Osmo' },
       { label: 'Czas realizacji', value: 'ok. 2–3 tygodnie' },
     ],
     priceFrom: 1690,
@@ -163,7 +163,7 @@ const list: Product[] = [
     specs: [
       { label: 'Materiał', value: 'Lity dąb, stal' },
       { label: 'Przykładowy wymiar', value: '180 × 45 cm, wys. 60 cm' },
-      { label: 'Wykończenie', value: 'Wosk twardy Osmo' },
+      { label: 'Wykończenie', value: 'Wosk twardy olejny Osmo' },
       { label: 'Czas realizacji', value: 'ok. 2–3 tygodnie' },
     ],
     priceFrom: 2099,
@@ -196,7 +196,7 @@ const list: Product[] = [
     specs: [
       { label: 'Materiał', value: 'Lity dąb, stal' },
       { label: 'Przykładowy wymiar', value: '180 × 90 cm, po rozłożeniu 230 cm' },
-      { label: 'Wykończenie', value: 'Wosk twardy Osmo' },
+      { label: 'Wykończenie', value: 'Wosk twardy olejny Osmo' },
       { label: 'Czas realizacji', value: 'ok. 2–3 tygodnie' },
     ],
     priceFrom: 2299,
@@ -261,7 +261,7 @@ const list: Product[] = [
       { label: 'Materiał', value: 'Lity dąb' },
       { label: 'Przykładowy wymiar blatu', value: '120 × 60 cm, wys. 76 cm' },
       { label: 'Szuflada', value: '1, na metalowych prowadnicach' },
-      { label: 'Wykończenie', value: 'Wosk twardy Osmo' },
+      { label: 'Wykończenie', value: 'Wosk twardy olejny Osmo' },
       { label: 'Czas realizacji', value: 'ok. 2–3 tygodnie' },
     ],
     priceFrom: 1099,
@@ -292,7 +292,7 @@ const list: Product[] = [
     specs: [
       { label: 'Materiał', value: 'Lity dąb, stal' },
       { label: 'Przykładowy wymiar', value: '90 × 35 cm, wys. 200 cm' },
-      { label: 'Wykończenie', value: 'Wosk twardy Osmo' },
+      { label: 'Wykończenie', value: 'Wosk twardy olejny Osmo' },
       { label: 'Czas realizacji', value: 'ok. 2–3 tygodnie' },
     ],
     priceFrom: 2999,
@@ -322,7 +322,7 @@ const list: Product[] = [
     specs: [
       { label: 'Materiał', value: 'Lity dąb, szkło, stal' },
       { label: 'Przykładowy wymiar', value: '90 × 40 cm, wys. 200 cm' },
-      { label: 'Wykończenie', value: 'Wosk twardy Osmo' },
+      { label: 'Wykończenie', value: 'Wosk twardy olejny Osmo' },
       { label: 'Czas realizacji', value: 'ok. 2–3 tygodnie' },
     ],
     priceFrom: 3299,
@@ -353,7 +353,7 @@ const list: Product[] = [
     specs: [
       { label: 'Materiał', value: 'Lity dąb, stal' },
       { label: 'Przykładowy wymiar', value: '200 × 25 cm, grubość 4 cm' },
-      { label: 'Wykończenie', value: 'Wosk twardy Osmo' },
+      { label: 'Wykończenie', value: 'Wosk twardy olejny Osmo' },
       { label: 'Czas realizacji', value: 'ok. 2–3 tygodnie' },
     ],
     priceFrom: 699,
@@ -372,7 +372,7 @@ const list: Product[] = [
       'Gruby parapet wewnętrzny z litego dębu, docięty do okna. Ciepły w dotyku, odporny i łatwy do odnowienia.',
     description: [
       'Parapet wewnętrzny z grubej deski z litego dębu. Zastępuje zimny parapet z konglomeratu lub PCV i od razu ociepla wygląd całego okna.',
-      'Wycinamy go dokładnie pod wymiar wnęki okiennej, z wysięgiem nad grzejnikiem. Twardy wosk Osmo chroni drewno przed wilgocią z doniczek, a porysowaną powierzchnię można po latach zeszlifować i odnowić.',
+      'Wycinamy go dokładnie pod wymiar wnęki okiennej, z wysięgiem nad grzejnikiem. Wosk twardy olejny Osmo chroni drewno przed wilgocią z doniczek, a porysowaną powierzchnię można po latach zeszlifować i odnowić.',
       'Szerokość, grubość i kształt krawędzi dobieramy do okna i reszty wnętrza.',
     ],
     features: [
@@ -384,7 +384,7 @@ const list: Product[] = [
     specs: [
       { label: 'Materiał', value: 'Lity dąb' },
       { label: 'Przykładowa grubość', value: 'ok. 4 cm' },
-      { label: 'Wykończenie', value: 'Wosk twardy Osmo' },
+      { label: 'Wykończenie', value: 'Wosk twardy olejny Osmo' },
       { label: 'Czas realizacji', value: 'ok. 2–3 tygodnie' },
     ],
     priceFrom: 799,

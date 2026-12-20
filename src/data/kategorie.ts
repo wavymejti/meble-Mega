@@ -55,7 +55,7 @@ const pages: Partial<Record<Category, CategoryPage>> = {
       'Dębowe półki ścienne w stylu loft i parapety z litego dębu, docięte na wymiar. Ręczna robota, odbiór w Poznaniu lub Jarocinie, wysyłka w całej Polsce.',
     intro: [
       'Z grubych desek z litego dębu robimy półki ścienne na stalowych wspornikach oraz parapety wewnętrzne docięte dokładnie pod wnękę okienną.',
-      'Dąb wykańczamy twardym woskiem Osmo, który podkreśla słoje i chroni drewno, a porysowaną powierzchnię można po latach zeszlifować i odnowić. Długość, głębokość i grubość dobieramy do ściany lub okna.',
+      'Dąb wykańczamy twardym woskiem olejnym Osmo, który podkreśla słoje i chroni drewno, a porysowaną powierzchnię można po latach zeszlifować i odnowić. Długość, głębokość i grubość dobieramy do ściany lub okna.',
     ],
   },
 };
