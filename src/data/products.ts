@@ -52,6 +52,10 @@ import biurko2 from '../assets/meble/biurko-debowe-dwie-szuflady.jpg';
 import biurko2Front from '../assets/meble/biurko-debowe-dwie-szuflady-front.jpg';
 import biurko2Otwarte from '../assets/meble/biurko-debowe-dwie-szuflady-otwarte.jpg';
 
+import biurko3 from '../assets/meble/biurko-debowe-na-kozlach.jpg';
+import biurko3Bok from '../assets/meble/biurko-debowe-na-kozlach-bok.jpg';
+import biurko3Front from '../assets/meble/biurko-debowe-na-kozlach-front.jpg';
+
 /** Kolejność kategorii = kolejność na stronie. */
 export const categories = [
   'Stoły',
@@ -528,6 +532,36 @@ const list: Product[] = [
       { src: biurko2, alt: 'Biurko z litego dębu z dwiema szufladami przy oknie' },
       { src: biurko2Front, alt: 'Dębowe biurko z dwiema szufladami i nogami w kształcie ramy, widok z przodu' },
       { src: biurko2Otwarte, alt: 'Dębowe biurko z wysuniętą szufladą' },
+    ],
+  },
+  {
+    slug: 'biurko-debowe-na-kozlach',
+    name: 'Biurko dębowe na kozłach z półkami',
+    category: 'Biurka',
+    short:
+      'Duże biurko z litego dębu na dwóch dębowych kozłach z półkami u dołu. Szeroki blat do pracy, rysowania i szycia.',
+    description: [
+      'Biurko w całości z litego dębu: szeroki blat oparty na dwóch kozłach z rozstawionymi nogami. Prosta konstrukcja daje dużo miejsca na nogi i krzesło.',
+      'W każdym kozle jest dolna półka z dębu – na książki, segregatory albo pudełko z drobiazgami.',
+      'Długość i głębokość blatu oraz wysokość biurka dopasujemy do Twojego pokoju.',
+    ],
+    features: [
+      'Blat i kozły z litego dębu',
+      'Dwie dolne półki w kozłach',
+      'Dużo miejsca na nogi',
+      'Wymiar na zamówienie',
+    ],
+    specs: [
+      { label: 'Materiał', value: 'Lity dąb' },
+      { label: 'Przykładowy wymiar', value: '160 × 80 cm, wys. 76 cm' },
+      { label: 'Wykończenie', value: 'Wosk twardy olejny Osmo' },
+      { label: 'Czas realizacji', value: 'ok. 2–3 tygodnie' },
+    ],
+    priceFrom: 1599,
+    photos: [
+      { src: biurko3, alt: 'Duże biurko z litego dębu na dwóch kozłach z dolnymi półkami' },
+      { src: biurko3Bok, alt: 'Dębowe biurko na kozłach widziane pod kątem' },
+      { src: biurko3Front, alt: 'Biurko z litego dębu na kozłach, widok z przodu' },
     ],
   },
   {

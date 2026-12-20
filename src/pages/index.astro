@@ -45,9 +45,9 @@ const sections: {
   {
     id: 'biurka',
     title: 'Biurka',
-    sub: 'Elektryczne z regulacją wysokości albo klasyczne z szufladami – zawsze z blatem z litego dębu, dopasowanym do pokoju i sprzętu.',
+    sub: 'Elektryczne z regulacją wysokości albo klasyczne, z szufladami lub na kozłach – zawsze z blatem z litego dębu, dopasowanym do pokoju i sprzętu.',
     banner: { href: categoryHref('Biurka'), label: 'Biurka z litego dębu', images: [{ src: biurkoCzarne, alt: 'Dębowe biurko z regulacją wysokości na czarnym stelażu w domowym biurze' }] },
-    items: [bySlug('biurko-elektryczne-z-drewnianym-blatem'), bySlug('biurko-debowe-z-szuflada'), bySlug('biurko-debowe-z-dwiema-szufladami')],
+    items: [bySlug('biurko-elektryczne-z-drewnianym-blatem'), bySlug('biurko-debowe-z-szuflada'), bySlug('biurko-debowe-z-dwiema-szufladami'), bySlug('biurko-debowe-na-kozlach')],
     more: { href: categoryHref('Biurka'), label: 'Wszystkie biurka' },
   },
   {
@@ -231,6 +231,8 @@ const faq = [
   .sec-center p { color: var(--muted); font-size: 1.12rem; margin: 0 auto; max-width: 56ch; }
   .h-xl { font-size: clamp(2rem, 4.6vw, 3.5rem); margin-bottom: .3em; }
   .cat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--gap); margin-top: var(--gap); }
+  /* 4 meble: 2 × 2 zamiast 3 + 1 sierota */
+  .cat-grid:has(> :nth-child(4):last-child) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); max-width: 900px; margin-inline: auto; }
   .more { text-align: center; margin: clamp(24px, 3vw, 36px) 0 0; }
 
   /* ---------- Drewno z bliska ---------- */
