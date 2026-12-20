@@ -100,7 +100,7 @@ export interface Product {
   photos: Photo[];
 }
 
-// Ceny „od” są zatwierdzone. UZUPEŁNIJ: wymiary to wartości przykładowe, wykończenie: wosk twardy olejny Osmo.
+// Ceny, wymiary i grubości od właściciela (panel /panel/, 20.12.2026). Brak wymiaru = „na zamówienie”.
 const list: Product[] = [
   {
     slug: 'stol-debowy-do-jadalni',
@@ -121,8 +121,8 @@ const list: Product[] = [
     ],
     specs: [
       { label: 'Materiał', value: 'Lity dąb, stal' },
-      { label: 'Przykładowy wymiar', value: '180 × 90 cm, wys. 76 cm' },
-      { label: 'Grubość blatu', value: 'ok. 4 cm' },
+      { label: 'Standardowy wymiar', value: '160 × 80 cm, wys. 72 cm' },
+      { label: 'Grubość blatu', value: '4 cm' },
       { label: 'Wykończenie', value: 'Wosk twardy olejny Osmo' },
       { label: 'Czas realizacji', value: 'ok. 2–3 tygodnie' },
     ],
@@ -151,11 +151,11 @@ const list: Product[] = [
     ],
     specs: [
       { label: 'Materiał', value: 'Lity dąb, stal' },
-      { label: 'Przykładowy wymiar', value: '120 × 60 cm, wys. 45 cm' },
+      { label: 'Wymiar', value: 'na zamówienie' },
       { label: 'Wykończenie', value: 'Wosk twardy olejny Osmo' },
       { label: 'Czas realizacji', value: 'ok. 2–3 tygodnie' },
     ],
-    priceFrom: 1690,
+    priceFrom: 1200,
     photos: [
       { src: stolikSalon, alt: 'Dębowy stolik kawowy z półką w salonie z różową kanapą' },
       { src: stolikSloje, alt: 'Blat stolika kawowego z widocznymi słojami i sękami dębu' },
@@ -181,7 +181,7 @@ const list: Product[] = [
     ],
     specs: [
       { label: 'Materiał', value: 'Lity dąb, stal' },
-      { label: 'Przykładowy wymiar', value: '180 × 45 cm, wys. 60 cm' },
+      { label: 'Wymiar', value: 'na zamówienie' },
       { label: 'Wykończenie', value: 'Wosk twardy olejny Osmo' },
       { label: 'Czas realizacji', value: 'ok. 2–3 tygodnie' },
     ],
@@ -214,7 +214,8 @@ const list: Product[] = [
     ],
     specs: [
       { label: 'Materiał', value: 'Lity dąb, stal' },
-      { label: 'Przykładowy wymiar', value: '180 × 90 cm, po rozłożeniu 230 cm' },
+      { label: 'Standardowy wymiar', value: '180 × 80 cm, wys. 74 cm' },
+      { label: 'Grubość blatu', value: '4 cm' },
       { label: 'Wykończenie', value: 'Wosk twardy olejny Osmo' },
       { label: 'Czas realizacji', value: 'ok. 2–3 tygodnie' },
     ],
@@ -244,7 +245,7 @@ const list: Product[] = [
     ],
     specs: [
       { label: 'Materiał', value: 'Lity dąb, stelaż stalowy' },
-      { label: 'Przykładowy wymiar blatu', value: '140 × 70 cm' },
+      { label: 'Wymiar', value: 'na zamówienie' },
       { label: 'Regulacja wysokości', value: 'elektryczna' },
       { label: 'Kolor stelaża', value: 'czarny lub biały' },
       { label: 'Czas realizacji', value: 'ok. 2–3 tygodnie' },
@@ -278,12 +279,12 @@ const list: Product[] = [
     ],
     specs: [
       { label: 'Materiał', value: 'Lity dąb' },
-      { label: 'Przykładowy wymiar blatu', value: '120 × 60 cm, wys. 76 cm' },
+      { label: 'Wymiar', value: 'na zamówienie' },
       { label: 'Szuflada', value: '1, na metalowych prowadnicach' },
       { label: 'Wykończenie', value: 'Wosk twardy olejny Osmo' },
       { label: 'Czas realizacji', value: 'ok. 2–3 tygodnie' },
     ],
-    priceFrom: 1099,
+    priceFrom: 950,
     photos: [
       { src: biurkoSz, alt: 'Biurko z litego dębu z wysuniętą szufladą przy oknie' },
       { src: biurkoSzFront, alt: 'Dębowe biurko z szufladą i zwężanymi nogami widziane z przodu' },
@@ -299,22 +300,23 @@ const list: Product[] = [
       'Wysoki regał na książki z litego dębu z otwartymi półkami i zamykaną szafką na dole. Na metalowych nóżkach, wymiar na zamówienie.',
     description: [
       'Wysoki regał na książki wykonany z litego dębu. Górna część to otwarte półki na książki i dekoracje, a dolna – szafka z dwojgiem drzwiczek na rzeczy, których nie chcesz mieć na widoku.',
-      'Grube dębowe półki nie uginają się pod ciężarem książek. Regał stoi na czarnych metalowych nóżkach, które nadają mu lekkości i ułatwiają sprzątanie.',
+      'Solidne półki z litego dębu. Regał stoi na czarnych metalowych nóżkach, które nadają mu lekkości i ułatwiają sprzątanie.',
       'Wysokość, szerokość i liczbę półek dopasujemy do Twojej ściany – także do wnęki lub pod skos.',
     ],
     features: [
-      'Grube półki z litego dębu – nie uginają się',
+      'Półki z litego dębu',
       'Zamykana szafka w dolnej części',
       'Metalowe nóżki',
       'Wymiar i układ półek na zamówienie',
     ],
     specs: [
       { label: 'Materiał', value: 'Lity dąb, stal' },
-      { label: 'Przykładowy wymiar', value: '90 × 35 cm, wys. 200 cm' },
+      { label: 'Standardowy wymiar', value: '80 × 32 cm, wys. 180 cm' },
+      { label: 'Grubość drewna', value: '2 cm' },
       { label: 'Wykończenie', value: 'Wosk twardy olejny Osmo' },
       { label: 'Czas realizacji', value: 'ok. 2–3 tygodnie' },
     ],
-    priceFrom: 2999,
+    priceFrom: 3500,
     photos: [
       { src: regal, alt: 'Regał na książki z litego dębu z otwartymi półkami i szafką na dole' },
       { src: regalBok, alt: 'Dębowy regał z książkami na czarnych metalowych nóżkach widziany z boku' },
@@ -340,11 +342,12 @@ const list: Product[] = [
     ],
     specs: [
       { label: 'Materiał', value: 'Lity dąb, szkło, stal' },
-      { label: 'Przykładowy wymiar', value: '90 × 40 cm, wys. 200 cm' },
+      { label: 'Standardowy wymiar', value: '80 × 32 cm, wys. 180 cm' },
+      { label: 'Grubość drewna', value: '2 cm' },
       { label: 'Wykończenie', value: 'Wosk twardy olejny Osmo' },
       { label: 'Czas realizacji', value: 'ok. 2–3 tygodnie' },
     ],
-    priceFrom: 3299,
+    priceFrom: 4500,
     material: 'Lite drewno dębowe, szkło',
     photos: [
       { src: witryna, alt: 'Dębowa witryna z przeszkleniem i porcelaną na szklanych półkach w salonie' },
@@ -371,11 +374,12 @@ const list: Product[] = [
     ],
     specs: [
       { label: 'Materiał', value: 'Lity dąb, stal' },
-      { label: 'Przykładowy wymiar', value: '200 × 25 cm, grubość 4 cm' },
+      { label: 'Standardowy wymiar', value: '160 × 25 cm' },
+      { label: 'Grubość deski', value: '3 cm' },
       { label: 'Wykończenie', value: 'Wosk twardy olejny Osmo' },
       { label: 'Czas realizacji', value: 'ok. 2–3 tygodnie' },
     ],
-    priceFrom: 699,
+    priceFrom: 650,
     material: 'Lite drewno dębowe, stal',
     photos: [
       { src: polkaSciana, alt: 'Długa dębowa półka loft na czarnych wspornikach z książkami i kotem' },
@@ -388,27 +392,28 @@ const list: Product[] = [
     name: 'Parapet z litego dębu',
     category: 'Półki i parapety',
     short:
-      'Gruby parapet wewnętrzny z litego dębu, docięty do okna. Ciepły w dotyku, odporny i łatwy do odnowienia.',
+      'Parapet wewnętrzny z litego dębu, docięty do okna. Ciepły w dotyku, odporny i łatwy do odnowienia.',
     description: [
-      'Parapet wewnętrzny z grubej deski z litego dębu. Zastępuje zimny parapet z konglomeratu lub PCV i od razu ociepla wygląd całego okna.',
+      'Parapet wewnętrzny z deski z litego dębu. Zastępuje zimny parapet z konglomeratu lub PCV i od razu ociepla wygląd całego okna.',
       'Wycinamy go dokładnie pod wymiar wnęki okiennej, z wysięgiem nad grzejnikiem. Wosk twardy olejny Osmo chroni drewno przed wilgocią z doniczek, a porysowaną powierzchnię można po latach zeszlifować i odnowić.',
       'Szerokość, grubość i kształt krawędzi dobieramy do okna i reszty wnętrza.',
     ],
     features: [
-      'Gruba deska z litego dębu',
+      'Deska z litego dębu',
       'Docięty do wymiaru wnęki',
       'Wykończenie odporne na wilgoć',
       'Można go odnowić szlifowaniem',
     ],
     specs: [
       { label: 'Materiał', value: 'Lity dąb' },
-      { label: 'Przykładowa grubość', value: 'ok. 4 cm' },
+      { label: 'Standardowy wymiar', value: '120 × 25 cm' },
+      { label: 'Grubość', value: '2 cm' },
       { label: 'Wykończenie', value: 'Wosk twardy olejny Osmo' },
       { label: 'Czas realizacji', value: 'ok. 2–3 tygodnie' },
     ],
     priceFrom: 799,
     photos: [
-      { src: parapet, alt: 'Gruby dębowy parapet z doniczkami nad grzejnikiem' },
+      { src: parapet, alt: 'Dębowy parapet z doniczkami nad grzejnikiem' },
       { src: parapetBok, alt: 'Parapet z litego dębu widziany z boku – grubość deski' },
       { src: parapetFront, alt: 'Dębowy parapet z roślinami i kotem na tle okna' },
     ],
@@ -432,7 +437,7 @@ const list: Product[] = [
     ],
     specs: [
       { label: 'Materiał', value: 'Lity dąb, stal' },
-      { label: 'Przykładowy wymiar', value: '180 × 90 cm, wys. 76 cm' },
+      { label: 'Wymiar', value: 'na zamówienie' },
       { label: 'Wykończenie', value: 'Wosk twardy olejny Osmo' },
       { label: 'Czas realizacji', value: 'ok. 2–3 tygodnie' },
     ],
@@ -462,11 +467,12 @@ const list: Product[] = [
     ],
     specs: [
       { label: 'Materiał', value: 'Lity dąb' },
-      { label: 'Przykładowy wymiar', value: '160 × 45 cm, wys. 85 cm' },
+      { label: 'Standardowy wymiar', value: '120 × 35 cm, wys. 80 cm' },
+      { label: 'Grubość blatu', value: '2 cm' },
       { label: 'Wykończenie', value: 'Wosk twardy olejny Osmo' },
       { label: 'Czas realizacji', value: 'ok. 2–3 tygodnie' },
     ],
-    priceFrom: 3299,
+    priceFrom: 2000,
     photos: [
       { src: komodaG, alt: 'Komoda z litego dębu z trzema szufladami, dwiema szafkami i mosiężnymi gałkami' },
       { src: komodaGBok, alt: 'Dębowa komoda na skośnych nóżkach przy oknie' },
@@ -478,30 +484,31 @@ const list: Product[] = [
     name: 'Masywna komoda dębowa z czarnymi uchwytami',
     category: 'Szafki RTV i komody',
     short:
-      'Masywna komoda z litego dębu z grubym blatem, trzema szufladami, dwiema szafkami i czarnymi uchwytami. Wymiar na zamówienie.',
+      'Masywna komoda z litego dębu z trzema szufladami, dwiema szafkami i czarnymi uchwytami. Wymiar na zamówienie.',
     description: [
-      'Komoda z litego dębu o mocnej, prostej formie. Gruby blat wystaje lekko poza korpus, a nogi są przedłużeniem grubych narożnych słupków.',
+      'Komoda z litego dębu o mocnej, prostej formie. Blat wystaje lekko poza korpus, a nogi są przedłużeniem grubych narożnych słupków.',
       'Trzy szuflady na środku i dwie szafki po bokach mają długie czarne metalowe uchwyty, które dobrze kontrastują z jasnym dębem.',
       'Szerokość, wysokość i podział frontów dopasujemy do Twojego wnętrza.',
     ],
     features: [
-      'Gruby blat z litego dębu',
+      'Blat z litego dębu',
       'Trzy szuflady i dwie szafki',
       'Czarne metalowe uchwyty',
       'Solidna konstrukcja na narożnych słupkach',
     ],
     specs: [
       { label: 'Materiał', value: 'Lity dąb, stal' },
-      { label: 'Przykładowy wymiar', value: '170 × 45 cm, wys. 85 cm' },
+      { label: 'Standardowy wymiar', value: '180 × 35 cm, wys. 80 cm' },
+      { label: 'Grubość blatu', value: '2 cm' },
       { label: 'Wykończenie', value: 'Wosk twardy olejny Osmo' },
       { label: 'Czas realizacji', value: 'ok. 2–3 tygodnie' },
     ],
     priceFrom: 3599,
     photos: [
       { src: komodaM, alt: 'Masywna komoda z litego dębu z czarnymi uchwytami' },
-      { src: komodaMBok, alt: 'Dębowa komoda z grubym blatem widziana z boku' },
+      { src: komodaMBok, alt: 'Dębowa komoda z litego dębu widziana z boku' },
       { src: komodaMSkos, alt: 'Komoda z litego dębu z trzema szufladami i dwiema szafkami' },
-      { src: komodaMBlat, alt: 'Zbliżenie na gruby dębowy blat komody i czarny uchwyt szuflady' },
+      { src: komodaMBlat, alt: 'Zbliżenie na dębowy blat komody i czarny uchwyt szuflady' },
     ],
   },
   {
@@ -523,11 +530,12 @@ const list: Product[] = [
     ],
     specs: [
       { label: 'Materiał', value: 'Lity dąb' },
-      { label: 'Przykładowy wymiar', value: '120 × 60 cm, wys. 76 cm' },
+      { label: 'Standardowy wymiar', value: '120 × 52 cm, wys. 72 cm' },
+      { label: 'Grubość blatu', value: '2 cm' },
       { label: 'Wykończenie', value: 'Wosk twardy olejny Osmo' },
       { label: 'Czas realizacji', value: 'ok. 2–3 tygodnie' },
     ],
-    priceFrom: 1399,
+    priceFrom: 1400,
     photos: [
       { src: biurko2, alt: 'Biurko z litego dębu z dwiema szufladami przy oknie' },
       { src: biurko2Front, alt: 'Dębowe biurko z dwiema szufladami i nogami w kształcie ramy, widok z przodu' },
@@ -553,11 +561,11 @@ const list: Product[] = [
     ],
     specs: [
       { label: 'Materiał', value: 'Lity dąb' },
-      { label: 'Przykładowy wymiar', value: '160 × 80 cm, wys. 76 cm' },
+      { label: 'Wymiar', value: 'na zamówienie' },
       { label: 'Wykończenie', value: 'Wosk twardy olejny Osmo' },
       { label: 'Czas realizacji', value: 'ok. 2–3 tygodnie' },
     ],
-    priceFrom: 1599,
+    priceFrom: 1200,
     photos: [
       { src: biurko3, alt: 'Duże biurko z litego dębu na dwóch kozłach z dolnymi półkami' },
       { src: biurko3Bok, alt: 'Dębowe biurko na kozłach widziane pod kątem' },

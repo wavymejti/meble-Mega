@@ -54,7 +54,7 @@ const pages: Partial<Record<Category, CategoryPage>> = {
     description:
       'Regały na książki i przeszklone witryny z litego dębu, robione ręcznie na wymiar – także do wnęki. Odbiór w Poznaniu lub Jarocinie, wysyłka w całej Polsce.',
     intro: [
-      'Regały na książki i witryny robimy z litego dębu. Grube dębowe półki nie uginają się pod ciężarem książek, a przeszklona witryna pokaże porcelanę i szkło bez zbierania kurzu.',
+      'Regały na książki i witryny robimy z litego dębu. Solidne półki z litego dębu dźwigną książki, a przeszklona witryna pokaże porcelanę i szkło bez zbierania kurzu.',
       'Wysokość, szerokość, liczbę półek i podział frontów dopasujemy do Twojej ściany – także do wnęki lub pod skos. Regał, witrynę i komodę możemy zrobić w jednym stylu, żeby tworzyły komplet.',
     ],
   },
@@ -64,7 +64,7 @@ const pages: Partial<Record<Category, CategoryPage>> = {
     description:
       'Dębowe półki ścienne w stylu loft i parapety z litego dębu, docięte na wymiar. Ręczna robota, odbiór w Poznaniu lub Jarocinie, wysyłka w całej Polsce.',
     intro: [
-      'Z grubych desek z litego dębu robimy półki ścienne na stalowych wspornikach oraz parapety wewnętrzne docięte dokładnie pod wnękę okienną.',
+      'Z desek z litego dębu robimy półki ścienne na stalowych wspornikach oraz parapety wewnętrzne docięte dokładnie pod wnękę okienną.',
       'Dąb wykańczamy twardym woskiem olejnym Osmo, który podkreśla słoje i chroni drewno, a porysowaną powierzchnię można po latach zeszlifować i odnowić. Długość, głębokość i grubość dobieramy do ściany lub okna.',
     ],
   },
