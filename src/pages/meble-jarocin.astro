@@ -1,0 +1,92 @@
+---
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Base from '../layouts/Base.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { SITE } from '../config';
+import { categoryHref } from '../data/kategorie';
+import { productsByCategory, lowestPrice } from '../data/products';
+
+// Strona lokalna: tylko prawdziwe fakty (odbiór w Jarocinie, wysyłka, ceny, terminy z reszty strony).
+const url = new URL('/meble-jarocin/', SITE.url).href;
+const tel = SITE.phone.replace(/\s/g, '');
+const picks = productsByCategory.map((c) => c.items[0]);
+
+const faq = [
+  {
+    q: 'Czy mogę odebrać mebel w Jarocinie?',
+    a: 'Tak. Gotowy mebel możesz odebrać osobiście w Jarocinie albo w Poznaniu. Termin i miejsce odbioru ustalamy telefonicznie, gdy mebel jest gotowy.',
+  },
+  {
+    q: 'Ile kosztuje mebel z litego dębu?',
+    a: `Ceny zaczynają się od ${lowestPrice} zł. Każdy mebel robimy na wymiar, więc dokładną cenę podajemy w bezpłatnej wycenie – zwykle tego samego dnia.`,
+  },
+  {
+    q: 'Jak długo czeka się na mebel?',
+    a: 'Zwykle około 2–3 tygodni od ustalenia szczegółów. Dokładny termin potwierdzamy w wycenie, przed rozpoczęciem pracy.',
+  },
+  {
+    q: 'Czy zrobicie mebel na mój wymiar?',
+    a: 'Tak. Podaj wymiar, miejsce w domu i najlepiej zdjęcie wnętrza – dopasujemy szerokość, głębokość, wysokość i odcień wykończenia.',
+  },
+];
+
+const breadcrumbs = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Strona główna', item: SITE.url + '/' },
+    { '@type': 'ListItem', position: 2, name: 'Meble – Jarocin', item: url },
+  ],
+};
+---
+<Base
+  title="Meble z litego dębu – Jarocin, na wymiar"
+  description={`Meble z litego dębu na wymiar dla Jarocina i okolic: stoły, biurka, komody, regały, półki. Ręczna robota, odbiór osobisty w Jarocinie. Ceny od ${lowestPrice} zł.`}
+  jsonLd={[breadcrumbs]}
+>
+  <section class="wrap section page-head">
+    <Breadcrumbs items={[{ label: 'Strona główna', href: '/' }, { label: 'Meble – Jarocin' }]} />
+    <h1>Meble z litego dębu – Jarocin i okolice</h1>
+    <p class="lead">Stoły, biurka, komody, regały i półki z litego dębu, robione ręcznie na wymiar w naszym rodzinnym warsztacie. Gotowy mebel odbierzesz osobiście w Jarocinie.</p>
+    <p class="local-note">Wykańczamy je twardym woskiem olejnym Osmo. Ceny od {lowestPrice} zł, realizacja zwykle 2–3 tygodnie. Jeśli nie możesz przyjechać, wyślemy mebel na terenie całej Polski.</p>
+    <div class="grid mt-l">
+      {picks.map((p, i) => <ProductCard product={p} eager={i < 2} headingLevel="h2" />)}
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>Wszystkie meble</h2>
+    <ul class="cats" aria-label="Kategorie mebli">
+      {productsByCategory.map((c) => <li><a href={categoryHref(c.name)}>{c.name}</a></li>)}
+    </ul>
+  </section>
+
+  <section class="wrap section narrow" aria-labelledby="faq-h">
+    <h2 id="faq-h" class="h-xl">Pytania z Jarocina i okolic</h2>
+    <div class="faq">
+      {faq.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="cta-band on-forest">
+    <div class="wrap cta-inner">
+      <div>
+        <h2>Bezpłatna wycena</h2>
+        <p>Opisz, czego potrzebujesz: wymiar, miejsce w domu, zdjęcie wnętrza. {SITE.openingHours}. Odbiór w Jarocinie lub Poznaniu.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn" href={`tel:${tel}`}>Zadzwoń: {SITE.phone}</a>
+        <a class="btn btn-line" href="/kontakt/#wycena">Zapytaj o wycenę</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .local-note { max-width: 68ch; }
+</style>
