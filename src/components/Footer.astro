@@ -25,6 +25,7 @@ const year = new Date().getFullYear();
         {SITE.shipping}<br />
         {SITE.pickup}
       </address>
+      {SITE.googleProfile && <p class="footer-google"><a href={SITE.googleProfile} rel="noopener">Profil w Google</a> · <a href={SITE.googleReview} rel="noopener">Wystaw opinię</a></p>}
     </div>
   </div>
   <div class="wrap footer-bottom">

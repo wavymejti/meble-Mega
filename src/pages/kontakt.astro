@@ -24,6 +24,7 @@ import { lowestPrice } from '../data/products';
           {SITE.pickup}<br />
           Ceny od {lowestPrice} zł
         </address>
+        {SITE.googleProfile && <p class="google-links">Znajdziesz nas też w <a href={SITE.googleProfile} rel="noopener">Mapach Google</a>. Masz już mebel od nas? <a href={SITE.googleReview} rel="noopener">Wystaw opinię</a>.</p>}
         <p class="form-note">Sprzedawca: {SITE.owner.name}, {SITE.owner.address}.</p>
       </div>
       <QuoteForm />

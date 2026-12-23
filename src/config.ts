@@ -43,6 +43,10 @@ export const SITE = {
   foundingYear: '', // opcjonalnie, np. "1995"
 
   // Profile w sieci (zostaw puste, jeśli brak)
+  // Profil Firmy Google (obszar usług, bez adresu). Link z cid nie zawiera adresu domowego.
+  googleProfile: 'https://www.google.com/maps?cid=6964517690508366736',
+  // Krótki link do wystawienia opinii (Profil Firmy → Poproś o opinie)
+  googleReview: 'https://g.page/r/CZDTrJ7w76ZgEBM/review',
   facebook: '',
   instagram: '',
 
