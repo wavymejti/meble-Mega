@@ -19,8 +19,8 @@ export const SITE = {
   email: 'kontakt@meble-mega.pl',
   // Ulica i kod są opcjonalne – puste się nie wyświetlają
   address: {
-    street: '',
-    postalCode: '',
+    street: 'os. Rzeczypospolitej 106',
+    postalCode: '61-389',
     city: 'Poznań',
     region: 'wielkopolskie',
     country: 'PL',
@@ -33,11 +33,11 @@ export const SITE = {
   openingHours: `Telefon: ${HOURS}`,
   openingHoursSchema: ['Mo-Su 08:00-22:00'],
   // Sprzedawca i administrator danych.
-  // Celowo osobno od SITE.address: ten adres NIE trafia do danych dla Google (Schema.org),
-  // tylko do polityki prywatności i strony Kontakt.
+  // Pełny adres z numerem mieszkania – tylko polityka prywatności i Kontakt.
+  // SITE.address (bez nr mieszkania) jest publiczny: stopka, Schema.org, Profil Google (decyzja właściciela 23.12.2026).
   owner: {
     name: 'Mateusz Szymkowiak',
-    address: 'ul. Rzeczypospolitej 106/9, 61-389 Poznań',
+    address: 'os. Rzeczypospolitej 106/9, 61-389 Poznań',
   },
   nip: '', // opcjonalnie
   foundingYear: '', // opcjonalnie, np. "1995"
